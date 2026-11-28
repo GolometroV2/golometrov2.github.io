@@ -11,8 +11,15 @@ La lista da las últimas 5 jornadas de cada jugador; como el script se ejecuta c
 creciendo y es la base de datos con la que el modelo aprende de los 500 jugadores y no solo de los que
 vosotros alineáis. Usa las mismas credenciales que mister_extractor.py.
 
+Puntos por jornada (arreglo del 28/11): la racha de 5 de Mister NO va siempre alineada con las jornadas (a unos
+jugadores les falta la última, a otros les sobra la que se está jugando), así que ya no se coloca a ciegas. Por orden:
+  1. los onces de la liga (mister_fantasy_data.json), que traen los puntos de cada jornada: mandan siempre;
+  2. el total de la temporada de cada jugador guardado después de cada partido de su equipo ("totales"): los puntos de
+     un partido son la diferencia entre dos totales seguidos (y si no sumó partido, no jugó);
+  3. la racha de 5, solo si los puntos que ya se conocen confirman a qué jornada va cada valor.
 Uso:  python jugadores_mister.py                 (pide la lista a Mister)
       python jugadores_mister.py respuesta.json  (prueba con una respuesta guardada, sin conectarse)
+      python jugadores_mister.py --reparar       (arregla el historial ya guardado con los onces, sin conectarse)
 """
 
 import json
@@ -25,6 +32,7 @@ CARPETA = os.path.dirname(os.path.abspath(__file__))
 F_JUG = os.path.join(CARPETA, "jugadores.json")
 F_HIST = os.path.join(CARPETA, "jugadores_historial.json")
 F_CAL = os.path.join(CARPETA, "calendario.json")
+F_MISTER = os.path.join(CARPETA, "mister_fantasy_data.json")
 URL = "https://mister.mundodeportivo.com/ajax/sw/players"
 POSICIONES = {1: "PT", 2: "DF", 3: "MC", 4: "DL"}
 POR_PAGINA = 50
@@ -111,6 +119,98 @@ def ultima_jornada_cerrada():
         return None
 
 
+def puntos_onces(hasta):
+    """Puntos de cada jugador en cada jornada cerrada según los onces de la liga: {id: {"j": puntos o None (no jugó)}}."""
+    d = cargar(F_MISTER, {}) or {}
+    out = {}
+    for jn, ms in (d.get("matchdays") or {}).items():
+        try:
+            j = int(str(jn).lstrip("J"))
+        except ValueError:
+            continue
+        if hasta is None or j > hasta:
+            continue
+        for x in (ms or {}).values():
+            for q in (x or {}).get("players") or []:
+                pid, v = str(q.get("id")), q.get("basePoints", q.get("points"))
+                if q.get("played") and isinstance(v, (int, float)):
+                    out.setdefault(pid, {})[str(j)] = v
+                elif not q.get("played"):
+                    out.setdefault(pid, {}).setdefault(str(j), None)
+    return out
+
+
+def desplazamiento(streak, gw, anclas):
+    """A qué jornada va cada valor de la racha: el desplazamiento (de -3 a +1 sobre la última jornada cerrada) con el
+    que TODOS los puntos ya conocidos de ese jugador coinciden, si solo hay uno. Si no se puede comprobar: None."""
+    buenos = []
+    for d in (-3, -2, -1, 0, 1):
+        ok = tot = 0
+        for i, v in enumerate(streak):
+            g = str(gw - (len(streak) - 1 - i) + d)
+            if g in anclas and isinstance(v, (int, float)) and isinstance(anclas[g], (int, float)):
+                tot += 1
+                ok += anclas[g] == v
+        if tot and ok == tot:
+            buenos.append(d)
+    return buenos[0] if len(buenos) == 1 else None
+
+
+def estado_equipos():
+    """Por equipo: partidos ya jugados (en orden), y si ahora mismo está jugando uno."""
+    c = cargar(F_CAL, {}) or {}
+    jug, ahora = {}, set()
+    for g in c.get("games") or []:
+        for t in (g.get("home"), g.get("away")):
+            if g.get("status") == "played":
+                jug.setdefault(t, []).append((g.get("ts") or 0, g.get("gw")))
+            elif g.get("status") == "playing":
+                ahora.add(t)
+    return {t: sorted(v) for t, v in jug.items()}, ahora
+
+
+def actualizar_puntos(h, jugadores, gw):
+    """Rellena h["puntos"] con las tres fuentes de arriba y guarda los totales de hoy. Devuelve cuántos datos cambian."""
+    puntos, totales = h.setdefault("puntos", {}), h.setdefault("totales", {})
+    anclas = puntos_onces(gw)
+    jugados, jugando = estado_equipos()
+    cambios = 0
+
+    def pon(pid, g, v):
+        nonlocal cambios
+        pj = puntos.setdefault(pid, {})
+        if g not in pj or pj[g] != v:
+            cambios += 1
+        pj[g] = v
+
+    for j in jugadores:
+        pid, tot, avg = j["id"], j.get("points"), j.get("avg")
+        # 2. totales: solo si su equipo no está jugando ahora (si no, el total lleva medio partido)
+        pe = jugados.get(j.get("teamId")) or []
+        if isinstance(tot, (int, float)) and pe and j.get("teamId") not in jugando:
+            part = round(tot / avg) if avg else 0
+            tj = totales.setdefault(pid, {})
+            tj[str(len(pe))] = [pe[-1][1], tot, part]
+            ant = tj.get(str(len(pe) - 1))
+            if ant and pe[-1][1] is not None:
+                g = str(pe[-1][1])
+                if g not in anclas.get(pid, {}):
+                    pon(pid, g, (tot - ant[1]) if part > ant[2] else None)
+        # 3. racha de 5, solo con el desplazamiento comprobado
+        if gw is not None and j.get("streak"):
+            d = desplazamiento(j["streak"], gw, {**puntos.get(pid, {}), **anclas.get(pid, {})})
+            if d is not None:
+                for i, v in enumerate(j["streak"]):
+                    g = gw - (len(j["streak"]) - 1 - i) + d
+                    if 1 <= g <= gw and str(g) not in anclas.get(pid, {}):
+                        pon(pid, str(g), v if isinstance(v, (int, float)) else None)
+    # 1. los onces mandan siempre (también arreglan lo que se guardó mal antes del 28/11)
+    for pid, js in anclas.items():
+        for g, v in js.items():
+            pon(pid, g, v)
+    return cambios
+
+
 def cargar(ruta, defecto):
     try:
         with open(ruta, encoding="utf-8") as f:
@@ -119,7 +219,21 @@ def cargar(ruta, defecto):
         return defecto
 
 
+def reparar():
+    """Arregla el historial ya guardado sin conectarse: onces de la liga y racha comprobada de la última foto (jugadores.json)."""
+    h = cargar(F_HIST, {"puntos": {}, "valor": {}})
+    jug = (cargar(F_JUG, {}) or {}).get("jugadores") or []
+    gw = ultima_jornada_cerrada()
+    n = actualizar_puntos(h, jug, gw)
+    with open(F_HIST, "w", encoding="utf-8") as f:
+        json.dump(h, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"Historial reparado: {n} puntos cambiados o añadidos (última jornada cerrada: {gw}).")
+
+
 def main():
+    if sys.argv[1:] == ["--reparar"]:
+        reparar()
+        return
     if len(sys.argv) > 1:
         with open(sys.argv[1], encoding="utf-8") as f:
             crudo = json.load(f)["data"]["players"]
@@ -144,19 +258,8 @@ def main():
     # --- memoria acumulada ---
     h = cargar(F_HIST, {"puntos": {}, "valor": {}})
     puntos, valor = h.setdefault("puntos", {}), h.setdefault("valor", {})
-    nuevos = 0
+    nuevos = actualizar_puntos(h, jugadores, gw)
     for j in jugadores:
-        if gw is not None and j["streak"]:
-            n = len(j["streak"])
-            pj = puntos.setdefault(j["id"], {})
-            for i, v in enumerate(j["streak"]):
-                g = str(gw - (n - 1 - i))
-                if int(g) < 1:
-                    continue
-                dato = v if isinstance(v, (int, float)) else None     # None = no jugó
-                if g not in pj:
-                    nuevos += 1
-                pj[g] = dato
         if j["value"]:
             vj = valor.setdefault(j["id"], {})
             vj[hoy] = j["value"]
