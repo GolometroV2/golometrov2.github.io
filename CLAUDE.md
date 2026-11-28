@@ -97,15 +97,15 @@ El diseño actual se considera poco profesional. Tienes libertad completa para r
 - Usa tu criterio de diseñador: jerarquía visual clara, pocas cosas por pantalla, mucho aire, un solo color de acento, estados (hover, activo, deshabilitado) cuidados.
 
 ## Puntos por jornada (arreglo del 28/11/2026)
-En `jugadores_historial.json` → `puntos`, el orden de fiabilidad es: onces de Mister (`mister_fantasy_data.json`) > diferencia de totales (`totales`) > racha de 5 solo con el desplazamiento verificado (`jugadores_mister.py` → `actualizar_puntos`). No vuelvas a mapear la racha suponiendo que el último valor es la última jornada cerrada. Si sospechas datos corridos: `python3 jugadores_mister.py --reparar`.
-Los puntos de jornadas viejas de jugadores que nadie alineaba siguen siendo poco fiables (repetidos o corridos). Lo que tenga que ser exacto (p. ej., el Muertómetro) usa solo onces, racha colocada con los onces y totales de la temporada.
+En `jugadores_historial.json` → `puntos`, el orden de fiabilidad es: dato de Mister jornada a jornada (onces de `mister_fantasy_data.json` y caché del extractor `p:`/`q:`) > diferencia de totales diarios (`totales`). Si sospechas datos corridos: `python3 jugadores_mister.py --reparar`.
+**La racha de 5 de Mister son los últimos 5 partidos CONVOCADO, no las últimas 5 jornadas**: no la coloques por jornadas (un lesionado la conserva semanas; error de Miguel Román). Desde la J10 los puntos salen de la diferencia del total diario (`totales`, con la racha de cada día). J1-J10 los rellena el robot jornada a jornada (`mister_extractor.py` → `rellenar_primeras`, autorizado por el dueño el 28/11; caché `q:`, sin pedir nada con partidos en juego). `jugadores_historial.json` → `fiables` = jornadas con dato de Mister para casi todos. Para rehacerlo todo: `git fetch --unshallow` y `python3 jugadores_mister.py --reconstruir`.
 
 ## Prohibido
 - Tocar `previa.html` (lo genera un flujo automático con una copia de tu rama).
 - Tocar o leer `credenciales.env`, secretos, cookies o tokens. No los muestres en ningún texto, log ni PR.
 - Cambiar los flujos de `.github/workflows/`.
 - Borrar datos (`*.json`) ni cambiar su formato sin que la página siga leyéndolos igual.
-- Añadir librerías o servicios externos, ni hacer peticiones a Mister (no tienes credenciales).
+- Añadir librerías o servicios externos, ni hacer peticiones a Mister (no tienes credenciales). El robot sí las hace con las del dueño; no subas su ritmo (relleno: `MAX_RELLENO`).
 - Cambios de más de ~400 líneas en una sola ejecución.
 
 ## Cómo se prueba

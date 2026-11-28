@@ -531,6 +531,88 @@ def pedir_gw(session, gw, carpeta_debug, etiqueta):
     return resp.text
 
 
+
+# --- Relleno de las primeras jornadas (pedido del dueño, 28/11) ---------------------------------------------------
+# Las fotos diarias de todos los jugadores empezaron el 25/10 (J10): de antes solo se sabían los puntos de los que
+# alguien alineó. Esto pide a Mister los puntos de cada jugador en cada jornada hasta la J10, poco a poco
+# (MAX_RELLENO por ejecución), nunca mientras se juega un partido, y lo guarda en la caché (clave q:<gw>:<jugador>).
+# Antes de empezar comprueba con un jugador alineado que la respuesta da los mismos puntos que ya conocemos.
+RELLENO_HASTA = 10
+MAX_RELLENO = 1500
+
+
+def _pedir_detalle(session, uid, gw, pid):
+    headers = {k: v for k, v in HEADERS.items() if k != "partial-request"}
+    headers["content-type"] = "application/x-www-form-urlencoded; charset=UTF-8"
+    headers["referer"] = f"{URL_BASE}/standings?gw={gw}"
+    try:
+        r = session.post(URL_BASE + "/ajax/player-gameweek", data={"id_manager": uid, "id_gameweek": gw, "id_player": pid},
+                         headers=headers, timeout=20)
+        if r.status_code != 200:
+            return "error", None
+        j = r.json()
+    except Exception:
+        return "error", None
+    time.sleep(PAUSA_ENTRE_PETICIONES)
+    if j.get("status") != "ok" or not isinstance(j.get("data"), dict):
+        return "sin", None
+    return "ok", compactar_detalle(j["data"])
+
+
+def rellenar_primeras(session, mapa, datos, cache):
+    if cache.get("q:fin"):
+        return
+    try:
+        with open(os.path.join(CARPETA_SCRIPT, "calendario.json"), encoding="utf-8") as f:
+            cal = json.load(f)
+        ahora = time.time()
+        if any(0 < (g.get("ts") or 0) <= ahora <= (g.get("ts") or 0) + 3 * 3600 for g in cal.get("games", [])):
+            print("-> Relleno de las primeras jornadas: hay un partido en juego, se deja para otra ejecución.")
+            return
+        with open(os.path.join(CARPETA_SCRIPT, "jugadores.json"), encoding="utf-8") as f:
+            jugadores = [str(p["id"]) for p in json.load(f).get("jugadores", [])]
+    except (OSError, ValueError, KeyError):
+        return
+    ultima = max(datos)
+    uid = next(iter(datos[ultima]["jornada"]))
+    jornadas = [n for n in sorted(mapa) if n <= RELLENO_HASTA and n in datos]
+    pendientes = [(n, pid) for n in jornadas for pid in jugadores
+                  if f"p:{mapa[n]}:{pid}" not in cache and f"q:{mapa[n]}:{pid}" not in cache]
+    if not pendientes:
+        cache["q:fin"] = hora_madrid().strftime("%Y-%m-%d")
+        print("-> Relleno de las primeras jornadas: completo.")
+        return
+    # prueba: un jugador alineado cuyos puntos ya sabemos (caché p:) tiene que dar lo mismo
+    prueba = next(((n, k.split(":")[2], v) for n in jornadas for k, v in cache.items()
+                   if k.startswith(f"p:{mapa[n]}:") and isinstance(v, dict) and v.get("basePoints") is not None), None)
+    if prueba:
+        estado, det = _pedir_detalle(session, uid, mapa[prueba[0]], prueba[1])
+        if estado != "ok" or det.get("basePoints") != prueba[2].get("basePoints"):
+            print(f"-> Relleno de las primeras jornadas: la prueba no cuadra ({estado}); no se pide nada.")
+            return
+    print(f"-> Relleno de las primeras jornadas: {len(pendientes)} pendientes, se piden hasta {MAX_RELLENO}...")
+    hechas = con = sin = errores = 0
+    for n, pid in pendientes[:MAX_RELLENO]:
+        estado, det = _pedir_detalle(session, uid, mapa[n], pid)
+        if estado == "error":
+            errores += 1
+            if errores >= 8:
+                print("   [!] Demasiados errores seguidos: se para el relleno.")
+                break
+            continue
+        errores = 0
+        hechas += 1
+        if estado == "ok":
+            con += 1
+            cache[f"q:{mapa[n]}:{pid}"] = {"basePoints": det.get("basePoints"), "minutes": det.get("minutes", 0)}
+        else:
+            sin += 1
+            cache[f"q:{mapa[n]}:{pid}"] = {"sin": 1}
+        if hechas % 100 == 0:
+            guardar_cache(cache)
+    guardar_cache(cache)
+    print(f"   Relleno: {hechas} pedidas ({con} con datos, {sin} sin datos); quedan {max(0, len(pendientes) - hechas)}.")
+
 def main():
     print("=" * 65)
     print(" INICIANDO EXTRACTOR AUTOMÁTICO DE MISTER FANTASY")
@@ -695,6 +777,12 @@ def main():
     archivo_salida = os.path.join(CARPETA_SCRIPT, "mister_fantasy_data.json")
     with open(archivo_salida, "w", encoding="utf-8") as f:
         json.dump(resultado, f, ensure_ascii=False, indent=2)
+
+    # 6. Relleno de las primeras jornadas (no afecta a lo anterior: si falla, se sigue)
+    try:
+        rellenar_primeras(session, mapa, datos, cache)
+    except Exception as e:
+        print(f"[!] Relleno de las primeras jornadas: {e}")
 
     print("\n" + "=" * 65)
     print(" ¡PROCESO COMPLETADO!")
