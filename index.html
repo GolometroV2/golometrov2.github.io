@@ -4041,7 +4041,10 @@ function muertoDatos() {
     if (!j0 || j0 < 3 || j0 > j1) return;
     const pp = P[pid] || {}, jj = LIGAJ.jug[pid] || {}, js = Object.keys(pp).map(Number);
     let aPts = 0, aN = 0, dPts = 0, dN = 0, conM = 0;
-    js.forEach(j => { const v = pp[j]; if (j < j0) { aPts += v; aN++; } else if (j <= j1) { dPts += v; dN++; if (alin[m.id] && alin[m.id][pid] && alin[m.id][pid].has(j)) conM += v; } });
+    // «después» = solo los partidos que jugó en el once de ese manager: si lo tuvo en el banquillo, esos puntos no son suyos
+    // (aviso del dueño, 28/11: Miguel Román hizo 14 con Sr. X sin debutar en su once)
+    const suyo = j => !!(alin[m.id] && alin[m.id][pid] && alin[m.id][pid].has(j));
+    js.forEach(j => { const v = pp[j]; if (j < j0) { aPts += v; aN++; } else if (j <= j1 && suyo(j)) { dPts += v; dN++; conM += v; } });
     // jornadas sin historial (1-4 sobre todo): total de la temporada menos lo conocido; cuentan como «antes» si fichó después
     const part = jj.avg ? Math.round(jj.points / jj.avg) : 0, conocidas = js.filter(j => j <= ultHist);
     const restoN = part - conocidas.length, restoP = (jj.points || 0) - conocidas.reduce((t, j) => t + pp[j], 0);
@@ -4100,7 +4103,7 @@ function bloqueMuerto() {
       <span class="mu-q"><b>${esc(e.p.name)}</b><small>${esc(e.m.name)} se lo clausuló a ${esc(e.de ? e.de.name : "un rival")} por ${merEur(e.coste)}</small>
         <small>${e.dPts} pts en ${e.dN} ${e.dN === 1 ? "partido" : "partidos"} desde entonces · llegó con un nivel de ${nf1.format(e.mB)} por partido</small></span>
       <span class="mu-d"><b class="up">${nf1.format(e.porM)}</b><small>pts por M</small></span></li>`).join("");
-  return `<p class="note" style="margin:0 0 10px">¿Quién resucita jugadores? El nivel con el que llegó cada fichaje frente a lo que hace desde entonces, en puntos por partido jugado. Ese nivel es, a partes iguales, su media de toda la temporada antes de ficharlo y su racha de los últimos 4 partidos. Un «resucitado» llegó muerto (menos de ${nf1.format(MUERTO.MUERTO)} por partido) o del montón (menos de ${nf1.format(MUERTO.MEDIOCRE)}) y ahora hace al menos ${MUERTO.VIVO}, con ${MUERTO.SUBE} o más de subida.${M.enJuego ? ` Incluye lo que llevan en la J${M.ultJ}, que se está jugando.` : ""}</p>
+  return `<p class="note" style="margin:0 0 10px">¿Quién resucita jugadores? El nivel con el que llegó cada fichaje frente a lo que hace desde entonces en su once (solo los partidos que le alineó), en puntos por partido jugado. Ese nivel es, a partes iguales, su media de toda la temporada antes de ficharlo y su racha de los últimos 4 partidos. Un «resucitado» llegó muerto (menos de ${nf1.format(MUERTO.MUERTO)} por partido) o del montón (menos de ${nf1.format(MUERTO.MEDIOCRE)}) y ahora hace al menos ${MUERTO.VIVO}, con ${MUERTO.SUBE} o más de subida.${M.enJuego ? ` Incluye lo que llevan en la J${M.ultJ}, que se está jugando.` : ""}</p>
     ${r1 && r1.extra > 0 ? `<div class="mu-top" style="--c:${col(r1.i)}"><span class="mu-cal" aria-hidden="true">💀</span><span><small>Rey de los muertos</small><b>${esc(r1.m.name)}</b><small>+${Math.round(r1.extra)} puntos de más con sus ${r1.n} resucitados</small></span>${avatar(r1.m, r1.i)}</div>` : ""}
     <ul class="mu-rk">${rank}</ul>
     <p class="note" style="margin:4px 0 12px">«Pts» = puntos que han dado de más sus resucitados frente a lo que hacían antes de llegar. Toca un manager para ver sus fichajes.</p>
