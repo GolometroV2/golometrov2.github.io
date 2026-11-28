@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "28/11/2026 19:18",
-  "updatedAt": "2026-11-28T18:18:36Z",
+  "lastUpdated": "28/11/2026 19:20",
+  "updatedAt": "2026-11-28T18:20:14Z",
   "managers": [
     {
       "id": "8663482",
@@ -20876,7 +20876,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
+            "minutes": 48,
             "goalsConceded": 1
           },
           {
@@ -21049,7 +21049,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
+            "minutes": 48,
             "goalsConceded": 3
           },
           {
@@ -21258,7 +21258,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
+            "minutes": 48,
             "goalsConceded": 1
           },
           {
@@ -21276,7 +21276,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
+            "minutes": 48,
             "goalsConceded": 1
           },
           {
@@ -21294,7 +21294,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
+            "minutes": 48,
             "goalsConceded": 1
           },
           {
@@ -21348,7 +21348,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
+            "minutes": 48,
             "goalsConceded": 1
           },
           {
@@ -21384,7 +21384,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
+            "minutes": 48,
             "goalsConceded": 1
           },
           {
@@ -21414,13 +21414,13 @@
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 2,
+            "basePoints": 7,
             "goals": 1,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
+            "minutes": 48,
             "goalsConceded": 1
           }
         ]
@@ -21587,13 +21587,13 @@
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 2,
+            "basePoints": 3,
             "goals": 0,
             "assists": 1,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
+            "minutes": 48,
             "goalsConceded": 1
           },
           {
@@ -22142,13 +22142,13 @@
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": -1,
+            "basePoints": -2,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
+            "minutes": 48,
             "goalsConceded": 3
           },
           {
@@ -22202,7 +22202,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
+            "minutes": 48,
             "goalsConceded": 3
           },
           {
