@@ -1699,7 +1699,7 @@ body.wr-abierto{overflow:hidden}
 .mu-q small{font-size:11px;line-height:1.3;color:var(--mut)}
 .mu-bar{height:6px;border-radius:3px;background:var(--panel);overflow:hidden}.mu-bar i{display:block;height:100%;background:var(--c);transform-origin:0 50%;transform:scaleX(var(--w))}
 .mu-d{flex:none;min-width:48px;text-align:right}.mu-d b{display:block;font-family:var(--f-disp);font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}.mu-d small{font-size:10px;color:var(--mut)}
-.mu-ad{display:flex;align-items:center;gap:6px}.mu-ad i{font-style:normal;color:var(--mut)}.mu-ad small{font-size:10.5px}
+.mu-ad{display:flex;align-items:center;gap:6px}.mu-ad i{font-style:normal;color:var(--mut)}.mu-ad small{font-size:10.5px}.mu-ad3{flex-wrap:wrap}.mu-ad3 small{flex-basis:100%}
 .mu-m{min-width:34px;padding:1px 6px;border-radius:7px;text-align:center;font-family:var(--f-disp);font-weight:900;font-size:13px}
 </style>
 </head>
@@ -4036,17 +4036,18 @@ function muertoDatos() {
       // jugó pero el once no trae sus puntos (pasa en la J8): los del historial, ya corregido con los totales
       const h = (LIGAJ.pts[pid] || {})[j], val = !q.played ? null : capNum(v) ? v : capNum(h) ? h : undefined;
       if (val !== undefined) (F[pid] = F[pid] || {})[j] = val; })); });
+  // partidos ya jugados de cada equipo hasta la foto de jugadores.json (con la que cuadran su total y su media)
+  const upd = LIGAJ.upd || Infinity, partEq = {};
+  // (algunos partidos ya jugados se quedan como «playing» en el calendario: cuentan si empezaron hace más de 3 horas)
+  CAL.games.forEach(g => { if (g.ts && g.ts < upd && (g.status === "played" || g.status === "playing" && g.ts + 3 * 3600 < upd)) [g.home, g.away].forEach(t => (partEq[t] = partEq[t] || new Set()).add(g.gw)); });
   const gwR = LIGAJ.ult || ultHist;
   Object.entries(LIGAJ.jug).forEach(([pid, jj]) => { const st = jj.streak || [], f = F[pid]; if (!st.length || !f) return;
     const pos = d => st.map((v, i) => [gwR - (st.length - 1 - i) + d, typeof v === "number" ? v : null]);
     // posibles = los desplazamientos que no contradicen ningún once (también los que no se pueden comprobar);
     // solo vale si queda uno y además coincide con algún once
-    const ok = [-3, -2, -1, 0, 1].filter(d => pos(d).every(([j, v]) => !(j in f) || f[j] === v));
+    // y la racha no puede acabar en una jornada que su equipo aún no ha jugado
+    const ok = [-3, -2, -1, 0, 1].filter(d => (partEq[jj.teamId] || new Set()).has(gwR + d) && pos(d).every(([j, v]) => !(j in f) || f[j] === v));
     if (ok.length === 1 && pos(ok[0]).some(([j]) => j in f)) pos(ok[0]).forEach(([j, v]) => { if (j >= 1 && !(j in f)) f[j] = v; }); });
-  // partidos ya jugados de cada equipo hasta la foto de jugadores.json (con la que cuadran su total y su media)
-  const upd = LIGAJ.upd || Infinity, partEq = {};
-  // (algunos partidos ya jugados se quedan como «playing» en el calendario: cuentan si empezaron hace más de 3 horas)
-  CAL.games.forEach(g => { if (g.ts && g.ts < upd && (g.status === "played" || g.status === "playing" && g.ts + 3 * 3600 < upd)) [g.home, g.away].forEach(t => (partEq[t] = partEq[t] || new Set()).add(g.gw)); });
   const T = E.transfers || [], idx = {}; E.managers.forEach((m, i) => idx[String(m.id)] = i);
   const etapas = [];
   const etapa = (m, pid, j0, j1, actual, origen) => {
@@ -4063,12 +4064,19 @@ function muertoDatos() {
     const part = Math.round(jj.points / jj.avg), jsEq = [...(partEq[jj.teamId] || [])];
     let sDesde = 0, nDesde = 0;
     // todos sus partidos desde el fichaje tienen que ser datos fiables: si falta uno, no se sabe su nivel de antes y no se juzga
-    const desde = jsEq.filter(j => j >= j0);
-    if (desde.some(j => !(j in f))) return;
-    desde.forEach(j => { if (f[j] != null) { sDesde += f[j]; nDesde++; } });
-    const aN = part - nDesde, aPts = jj.points - sDesde;
-    // si salen más partidos antes de ficharlo de los que jugó su equipo, falta algún dato de después: no se juzga
-    if (aN < MUERTO.MIN_ANTES || aN > jsEq.filter(j => j < j0).length) return;
+    // (si ya lo vendió o se lo clausularon, de lo que hizo después en otro equipo de la liga puede faltar algún partido
+    // comprobado: entonces vale el historial, pero solo si cuadra con el total de la temporada; si no, no se juzga)
+    const desde = jsEq.filter(j => j >= j0), h = LIGAJ.pts[pid] || {};
+    if (desde.some(j => !(j in f) && (actual || h[j] === undefined))) return;
+    desde.forEach(j => { const v = j in f ? f[j] : h[j]; if (capNum(v)) { sDesde += v; nDesde++; } });
+    // si se ha tirado del historial, que no tenga más partidos apuntados de los que ha jugado (señal de datos corridos)
+    if (desde.some(j => !(j in f))) { const todos = jsEq.map(j => j in f ? f[j] : h[j]).filter(capNum);
+      if (todos.length > part || todos.length === part && todos.reduce((t, v) => t + v, 0) !== jj.points) return; }
+    const aN = part - nDesde, aPts = jj.points - sDesde, antes = jsEq.filter(j => j < j0);
+    if (aN < MUERTO.MIN_ANTES || aN > antes.length) return;
+    // lo comprobado de antes tiene que caber en ese total: partidos de antes que no se conocen y su media, razonables
+    const kb = antes.filter(j => capNum(f[j])), resto = aN - kb.length, restoP = aPts - kb.reduce((t, j) => t + f[j], 0);
+    if (resto < 0 || resto > antes.filter(j => !(j in f)).length || (resto ? restoP / resto < -2 || restoP / resto > 25 : restoP !== 0)) return;
     // la racha con la que llegó: sus últimos partidos (hasta 4) antes de ficharlo, solo con datos fiables y sin saltarse
     // jornadas que no se sepan; si no hay al menos 2, cuenta solo la media de la temporada
     const prev = [];
@@ -4076,14 +4084,19 @@ function muertoDatos() {
     const mA = aPts / aN, rN = prev.length >= 2 ? prev.length : 0, mR = rN ? prev.reduce((t, v) => t + v, 0) / rN : mA;
     // nivel con el que llegó: mitad su media de toda la temporada antes de ficharlo, mitad esa racha (pedido del dueño)
     const mB = rN ? (mA + mR) / 2 : mA;
+    // si ya no lo tiene: lo que hizo después de irse (al menos 2 partidos comprobados). Su nivel lejos de ese manager es
+    // la media de antes y de después: si volvió a hundirse, solo rendía con él y vale más; si siguió rindiendo, vale menos
+    // (dato comprobado; si no, el historial, que ya ha pasado arriba la prueba del total de la temporada)
+    const post = actual ? [] : [...new Set([...jsEq, ...Object.keys(f).map(Number)])].filter(j => j > j1).map(j => j in f ? f[j] : h[j]).filter(capNum);
+    const mP = post.length >= 2 ? post.reduce((t, v) => t + v, 0) / post.length : null, fuera = mP == null ? mB : (mB + mP) / 2;
     const mD = dPts / dN, est = mB < MUERTO.MUERTO ? "muerto" : mB < MUERTO.MEDIOCRE ? "mediocre" : "vivo";
     const tr = T.filter(t => String(t.playerId) === pid && String(t.to) === String(m.id)).sort((a, b) => String(b.ts).localeCompare(String(a.ts)))[0];
     const de = tr && tr.from ? E.managers.find(x => String(x.id) === String(tr.from)) : null;
     const clau = origen === "clause" || !!de;
     const q = jj.id ? jj : nombre[pid] || {};
     etapas.push({ m, i: idx[String(m.id)], pid, p: { id: pid, name: q.name || "?", teamId: q.teamId, pos: q.pos || jj.pos }, j0, j1, actual, mA, mR, mB, rN, prev: prev.slice().reverse(), mD, aN, dN, dPts, conM, est,
-      delta: mD - mB, extra: (mD - mB) * dN, clau, de, coste: tr && capNum(tr.value) ? tr.value : null,
-      resucita: est !== "vivo" && mD >= mB + MUERTO.SUBE && mD >= MUERTO.VIVO });
+      mP, nP: mP == null ? 0 : post.length, fuera, delta: mD - fuera, extra: (mD - fuera) * dN, clau, de, coste: tr && capNum(tr.value) ? tr.value : null,
+      resucita: est !== "vivo" && mD >= fuera + MUERTO.SUBE && mD >= MUERTO.VIVO });
   };
   E.managers.forEach(m => {
     const mios = new Set();
@@ -4107,8 +4120,8 @@ function bloqueMuerto() {
   const media = v => `<b class="mu-m mp-${tramoPts(v)}">${nf1.format(v)}</b>`;
   const fila = (e, quien) => `<li class="mu-f" data-ficha="${esc(e.p.id)}">${cara(e.p.id, e.p.name, e.p.teamId, 40)}
       <span class="mu-q"><b>${esc(e.p.name)}${e.p.pos ? ` <span class="jp-pos2" style="background:var(--${String(e.p.pos).toLowerCase()})">${esc(e.p.pos)}</span>` : ""}</b>
-        <span class="mu-ad">${media(e.mB)}<i>→</i>${media(e.mD)}<small>pts por partido</small></span>
-        <small>${quien ? `${esc(e.m.name)} · ` : ""}${e.est === "muerto" ? "💀 llegó muerto" : e.est === "mediocre" ? "😐 llegó del montón" : "ya rendía"}: ${nf1.format(e.mA)} de media en ${e.aN} partidos${e.rN ? ` y sus últimos ${e.rN}, ${e.prev.join(", ")}` : ""} · ${e.dN} con él${e.actual ? "" : " (ya vendido)"}${e.de ? ` · cláusula a ${esc(e.de.name)}` : ""}</small></span>
+        <span class="mu-ad${e.mP != null ? " mu-ad3" : ""}">${media(e.mB)}<i>→</i>${media(e.mD)}${e.mP != null ? `<i>→</i>${media(e.mP)}` : ""}<small>${e.mP != null ? "antes · con él · después" : "pts por partido"}</small></span>
+        <small>${quien ? `${esc(e.m.name)} · ` : ""}${e.est === "muerto" ? "💀 llegó muerto" : e.est === "mediocre" ? "😐 llegó del montón" : "ya rendía"}: ${nf1.format(e.mA)} de media en ${e.aN} partidos${e.rN ? ` y sus últimos ${e.rN}, ${e.prev.join(", ")}` : ""} · ${e.dN} con él${e.actual ? "" : e.mP == null ? " (ya vendido)" : ` · sin él, ${nf1.format(e.mP)} en ${e.nP}: ${e.mP <= (e.mB + e.mD) / 2 ? "⚰️ volvió a bajar" : "siguió rindiendo (cuenta menos)"}`}${e.de ? ` · cláusula a ${esc(e.de.name)}` : ""}</small></span>
       <span class="mu-d"><b class="${e.delta >= 0 ? "up" : "dn"}">${e.delta >= 0 ? "+" : "−"}${nf1.format(Math.abs(e.delta))}</b><small>por partido</small></span></li>`;
   const rank = M.ranking.map((r, k) => `<li class="mu-r${String(r.m.id) === sel ? " on" : ""}" data-muerto="${esc(r.m.id)}" style="--c:${col(r.i)}">
       <span class="mu-p">${k + 1}</span>${avatar(r.m, r.i)}<span class="mu-q"><b>${esc(r.m.name)}</b>
@@ -4124,7 +4137,7 @@ function bloqueMuerto() {
       <span class="mu-q"><b>${esc(e.p.name)}</b><small>${esc(e.m.name)} se lo clausuló a ${esc(e.de ? e.de.name : "un rival")} por ${merEur(e.coste)}</small>
         <small>${e.dPts} pts en ${e.dN} ${e.dN === 1 ? "partido" : "partidos"} desde entonces · llegó con un nivel de ${nf1.format(e.mB)} por partido</small></span>
       <span class="mu-d"><b class="up">${nf1.format(e.porM)}</b><small>pts por M</small></span></li>`).join("");
-  return `<p class="note" style="margin:0 0 10px">¿Quién resucita jugadores? El nivel con el que llegó cada fichaje frente a lo que hace desde entonces en su once (solo los partidos que le alineó), en puntos por partido jugado. Ese nivel es, a partes iguales, su media de toda la temporada antes de ficharlo y su racha de los últimos 4 partidos (si se conoce). Solo se usan datos comprobados (los onces de cada jornada y el total de la temporada de Mister): si falta alguno, ese fichaje no se juzga. Un «resucitado» llegó muerto (menos de ${nf1.format(MUERTO.MUERTO)} por partido) o del montón (menos de ${nf1.format(MUERTO.MEDIOCRE)}) y ahora hace al menos ${MUERTO.VIVO}, con ${MUERTO.SUBE} o más de subida.${M.enJuego ? ` Incluye lo que llevan en la J${M.ultJ}, que se está jugando.` : ""}</p>
+  return `<p class="note" style="margin:0 0 10px">¿Quién resucita jugadores? El nivel con el que llegó cada fichaje frente a lo que hace desde entonces en su once (solo los partidos que le alineó), en puntos por partido jugado. Ese nivel es, a partes iguales, su media de toda la temporada antes de ficharlo y su racha de los últimos 4 partidos (si se conoce). Solo se usan datos comprobados (los onces de cada jornada y el total de la temporada de Mister): si falta alguno, ese fichaje no se juzga. Si ya lo vendió o se lo clausularon, también cuenta lo que hizo después: si volvió a hundirse vale más (solo rendía con él), y si siguió rindiendo con otro vale menos. Un «resucitado» llegó muerto (menos de ${nf1.format(MUERTO.MUERTO)} por partido) o del montón (menos de ${nf1.format(MUERTO.MEDIOCRE)}) y ahora hace al menos ${MUERTO.VIVO}, con ${MUERTO.SUBE} o más de subida.${M.enJuego ? ` Incluye lo que llevan en la J${M.ultJ}, que se está jugando.` : ""}</p>
     ${r1 && r1.extra > 0 ? `<div class="mu-top" style="--c:${col(r1.i)}"><span class="mu-cal" aria-hidden="true">💀</span><span><small>Rey de los muertos</small><b>${esc(r1.m.name)}</b><small>+${Math.round(r1.extra)} puntos de más con sus ${r1.n} resucitados</small></span>${avatar(r1.m, r1.i)}</div>` : ""}
     <ul class="mu-rk">${rank}</ul>
     <p class="note" style="margin:4px 0 12px">«Pts» = puntos que han dado de más sus resucitados frente a lo que hacían antes de llegar. Toca un manager para ver sus fichajes.</p>

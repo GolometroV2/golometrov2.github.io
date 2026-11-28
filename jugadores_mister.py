@@ -140,7 +140,7 @@ def puntos_onces(hasta):
     return out
 
 
-def desplazamiento(streak, gw, anclas):
+def desplazamiento(streak, gw, anclas, jugadas=None):
     """A qué jornada va cada valor de la racha: el desplazamiento (de -3 a +1 sobre la última jornada cerrada) con el
     que TODOS los puntos ya conocidos de ese jugador coinciden, si solo hay uno. Si no se puede comprobar: None."""
     # posibles: los desplazamientos que no contradicen ningún dato conocido (también los que no se pueden comprobar).
@@ -148,6 +148,8 @@ def desplazamiento(streak, gw, anclas):
     # con los que compararse no contaba como posible, y el único comprobable parecía seguro sin serlo)
     buenos, comprobado = [], {}
     for d in (-3, -2, -1, 0, 1):
+        if jugadas is not None and (gw + d) not in jugadas:
+            continue  # la racha no puede acabar en una jornada que su equipo aún no ha jugado
         tot = ok = 0
         for i, v in enumerate(streak):
             g = str(gw - (len(streak) - 1 - i) + d)
@@ -164,10 +166,12 @@ def desplazamiento(streak, gw, anclas):
 def estado_equipos():
     """Por equipo: partidos ya jugados (en orden), y si ahora mismo está jugando uno."""
     c = cargar(F_CAL, {}) or {}
-    jug, ahora = {}, set()
+    jug, ahora, ya = {}, set(), time.time() - 3 * 3600
     for g in c.get("games") or []:
+        # algunos partidos se quedan como «playing» en el calendario días después: si empezó hace más de 3 h, ya se jugó
+        viejo = g.get("status") == "playing" and (g.get("ts") or 0) < ya
         for t in (g.get("home"), g.get("away")):
-            if g.get("status") == "played":
+            if g.get("status") == "played" or viejo:
                 jug.setdefault(t, []).append((g.get("ts") or 0, g.get("gw")))
             elif g.get("status") == "playing":
                 ahora.add(t)
@@ -205,7 +209,7 @@ def actualizar_puntos(h, jugadores, gw):
         # 3. racha de 5, solo con el desplazamiento comprobado
         if gw is not None and j.get("streak"):
             # solo se compara con los onces y con lo sacado de los totales, no con el historial viejo (puede estar corrido)
-            d = desplazamiento(j["streak"], gw, {**{g: v for g, v in puntos.get(pid, {}).items() if g in seguros.get(pid, ())}, **anclas.get(pid, {})})
+            d = desplazamiento(j["streak"], gw, {**{g: v for g, v in puntos.get(pid, {}).items() if g in seguros.get(pid, ())}, **anclas.get(pid, {})}, {g for _, g in pe} or None)
             if d is not None:
                 for i, v in enumerate(j["streak"]):
                     g = gw - (len(j["streak"]) - 1 - i) + d
