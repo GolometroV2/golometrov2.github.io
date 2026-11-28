@@ -4036,17 +4036,18 @@ function muertoDatos() {
       // jugó pero el once no trae sus puntos (pasa en la J8): los del historial, ya corregido con los totales
       const h = (LIGAJ.pts[pid] || {})[j], val = !q.played ? null : capNum(v) ? v : capNum(h) ? h : undefined;
       if (val !== undefined) (F[pid] = F[pid] || {})[j] = val; })); });
+  // partidos ya jugados de cada equipo hasta la foto de jugadores.json (con la que cuadran su total y su media)
+  const upd = LIGAJ.upd || Infinity, partEq = {};
+  // (algunos partidos ya jugados se quedan como «playing» en el calendario: cuentan si empezaron hace más de 3 horas)
+  CAL.games.forEach(g => { if (g.ts && g.ts < upd && (g.status === "played" || g.status === "playing" && g.ts + 3 * 3600 < upd)) [g.home, g.away].forEach(t => (partEq[t] = partEq[t] || new Set()).add(g.gw)); });
   const gwR = LIGAJ.ult || ultHist;
   Object.entries(LIGAJ.jug).forEach(([pid, jj]) => { const st = jj.streak || [], f = F[pid]; if (!st.length || !f) return;
     const pos = d => st.map((v, i) => [gwR - (st.length - 1 - i) + d, typeof v === "number" ? v : null]);
     // posibles = los desplazamientos que no contradicen ningún once (también los que no se pueden comprobar);
     // solo vale si queda uno y además coincide con algún once
-    const ok = [-3, -2, -1, 0, 1].filter(d => pos(d).every(([j, v]) => !(j in f) || f[j] === v));
+    // y la racha no puede acabar en una jornada que su equipo aún no ha jugado
+    const ok = [-3, -2, -1, 0, 1].filter(d => (partEq[jj.teamId] || new Set()).has(gwR + d) && pos(d).every(([j, v]) => !(j in f) || f[j] === v));
     if (ok.length === 1 && pos(ok[0]).some(([j]) => j in f)) pos(ok[0]).forEach(([j, v]) => { if (j >= 1 && !(j in f)) f[j] = v; }); });
-  // partidos ya jugados de cada equipo hasta la foto de jugadores.json (con la que cuadran su total y su media)
-  const upd = LIGAJ.upd || Infinity, partEq = {};
-  // (algunos partidos ya jugados se quedan como «playing» en el calendario: cuentan si empezaron hace más de 3 horas)
-  CAL.games.forEach(g => { if (g.ts && g.ts < upd && (g.status === "played" || g.status === "playing" && g.ts + 3 * 3600 < upd)) [g.home, g.away].forEach(t => (partEq[t] = partEq[t] || new Set()).add(g.gw)); });
   const T = E.transfers || [], idx = {}; E.managers.forEach((m, i) => idx[String(m.id)] = i);
   const etapas = [];
   const etapa = (m, pid, j0, j1, actual, origen) => {
@@ -4063,12 +4064,19 @@ function muertoDatos() {
     const part = Math.round(jj.points / jj.avg), jsEq = [...(partEq[jj.teamId] || [])];
     let sDesde = 0, nDesde = 0;
     // todos sus partidos desde el fichaje tienen que ser datos fiables: si falta uno, no se sabe su nivel de antes y no se juzga
-    const desde = jsEq.filter(j => j >= j0);
-    if (desde.some(j => !(j in f))) return;
-    desde.forEach(j => { if (f[j] != null) { sDesde += f[j]; nDesde++; } });
-    const aN = part - nDesde, aPts = jj.points - sDesde;
-    // si salen más partidos antes de ficharlo de los que jugó su equipo, falta algún dato de después: no se juzga
-    if (aN < MUERTO.MIN_ANTES || aN > jsEq.filter(j => j < j0).length) return;
+    // (si ya lo vendió o se lo clausularon, de lo que hizo después en otro equipo de la liga puede faltar algún partido
+    // comprobado: entonces vale el historial, pero solo si cuadra con el total de la temporada; si no, no se juzga)
+    const desde = jsEq.filter(j => j >= j0), h = LIGAJ.pts[pid] || {};
+    if (desde.some(j => !(j in f) && (actual || h[j] === undefined))) return;
+    desde.forEach(j => { const v = j in f ? f[j] : h[j]; if (capNum(v)) { sDesde += v; nDesde++; } });
+    // si se ha tirado del historial, que no tenga más partidos apuntados de los que ha jugado (señal de datos corridos)
+    if (desde.some(j => !(j in f))) { const todos = jsEq.map(j => j in f ? f[j] : h[j]).filter(capNum);
+      if (todos.length > part || todos.length === part && todos.reduce((t, v) => t + v, 0) !== jj.points) return; }
+    const aN = part - nDesde, aPts = jj.points - sDesde, antes = jsEq.filter(j => j < j0);
+    if (aN < MUERTO.MIN_ANTES || aN > antes.length) return;
+    // lo comprobado de antes tiene que caber en ese total: partidos de antes que no se conocen y su media, razonables
+    const kb = antes.filter(j => capNum(f[j])), resto = aN - kb.length, restoP = aPts - kb.reduce((t, j) => t + f[j], 0);
+    if (resto < 0 || resto > antes.filter(j => !(j in f)).length || (resto ? restoP / resto < -2 || restoP / resto > 25 : restoP !== 0)) return;
     // la racha con la que llegó: sus últimos partidos (hasta 4) antes de ficharlo, solo con datos fiables y sin saltarse
     // jornadas que no se sepan; si no hay al menos 2, cuenta solo la media de la temporada
     const prev = [];
