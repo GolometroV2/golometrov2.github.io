@@ -241,7 +241,12 @@ def main():
     for mv in movimientos:
         mv["ts"] = ahora_utc
         print(f"   Movimiento: {mv['name']} | {mv['from']} -> {mv['to']}")
-    transfers = (movimientos + previo.get("transfers", []))[:MAX_MOVIMIENTOS]
+    todos = movimientos + previo.get("transfers", [])
+    transfers = todos[:MAX_MOVIMIENTOS]
+    # los que salen de los últimos 100 no se pierden: pasan a "transfersAntiguos" (fechas de fichaje para el Muertómetro;
+    # ahí están también los recuperados del historial de git desde el 22/10)
+    vistos = {(t.get("playerId"), t.get("ts")) for t in previo.get("transfersAntiguos", [])}
+    antiguos = [t for t in todos[MAX_MOVIMIENTOS:] if (t.get("playerId"), t.get("ts")) not in vistos] + previo.get("transfersAntiguos", [])
     try:
         registrar_pujas(movimientos, managers)
     except Exception as e:          # nunca debe impedir guardar las plantillas
@@ -254,6 +259,7 @@ def main():
         "history": history,
         "squadHistory": squad_history,
         "transfers": transfers,
+        "transfersAntiguos": antiguos,
     }
 
     indice_fotos()

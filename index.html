@@ -2242,7 +2242,7 @@ function cargarLigaJ() {
   if (LIGAJ) return;
   LIGAJ = { cargando: true };
   Promise.all(["jugadores.json", "jugadores_historial.json"].map(f => fetch(f + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)))
-    .then(([j, h]) => { LIGAJ = { jug: Object.fromEntries(((j || {}).jugadores || []).map(p => [String(p.id), p])), ult: (j || {}).ultimaJornada, upd: Date.parse((j || {}).updatedAt || "") / 1000 || null, pts: (h || {}).puntos || {}, val: (h || {}).valor || {} }; pintarBusqueda(); pintarCinta(); if (fichaPendiente) { const f = fichaPendiente; fichaPendiente = null; abrirFicha(f); } if (seccion === "eq" && E) pintarEquipos(); if (seccion === "clas" && D) { pintarCronica(); pintarComparador(); if (capVista === "acierto") pintarCapitanes(); if (otsAbierto) pintarPremios(); } });
+    .then(([j, h]) => { LIGAJ = { jug: Object.fromEntries(((j || {}).jugadores || []).map(p => [String(p.id), p])), ult: (j || {}).ultimaJornada, upd: Date.parse((j || {}).updatedAt || "") / 1000 || null, pts: (h || {}).puntos || {}, tot: (h || {}).totales || {}, fia: new Set((h || {}).fiables || []), val: (h || {}).valor || {} }; pintarBusqueda(); pintarCinta(); if (fichaPendiente) { const f = fichaPendiente; fichaPendiente = null; abrirFicha(f); } if (seccion === "eq" && E) pintarEquipos(); if (seccion === "clas" && D) { pintarCronica(); pintarComparador(); if (capVista === "acierto") pintarCapitanes(); if (otsAbierto) pintarPremios(); } });
 }
 /* ---------- Buscador y ficha de jugador ---------- */
 const sinTilde = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -4018,6 +4018,14 @@ function bloqueBanquilloTemp() {
    jornada hasta hoy (o hasta la última que lo alineó, si ya lo vendió), incluida la jornada en juego. Puntos sin capitán. */
 const MUERTO = { MUERTO: 2.5, MEDIOCRE: 4.5, MIN_ANTES: 3, SUBE: 2, VIVO: 5, RACHA: 4 };
 let muertoSel = null;
+// foto diaria de Mister de un jugador justo después del último partido de su equipo hasta la jornada «hasta»:
+// [jornada, puntos de la temporada, partidos jugados, racha] (jugadores_historial.json → totales), o null si no la hay
+function fotoHasta(pid, jsEq, hasta) {
+  const t = (LIGAJ.tot || {})[pid]; if (!t) return null;
+  const ult = Math.max(0, ...jsEq.filter(j => j <= hasta)); if (!ult) return null;
+  const f = Object.values(t).filter(x => Array.isArray(x) && x[0] === ult);
+  return f.length ? f[0] : null;
+}
 function muertoDatos() {
   if (!D || !D.matchdays || !E || !E.managers || !LIGAJ || !LIGAJ.jug || !CAL || !CAL.games) return null;
   const ini = {};
@@ -4025,9 +4033,10 @@ function muertoDatos() {
   const jornadaDe = ts => { const js = Object.keys(ini).map(Number).filter(j => ini[j] > ts); return js.length ? Math.min(...js) : null; };
   const ultJ = Math.max(...Object.keys(D.matchdays).map(j => +j.slice(1)));
   const ultHist = Math.max(0, ...Object.values(LIGAJ.pts).flatMap(x => Object.keys(x || {}).map(Number)));
-  // DATOS FIABLES (revisión del 28/11: el historial antiguo tiene puntos corridos y repetidos en los que nadie alineaba).
-  // F[pid][j] = puntos de esa jornada (null = no jugó), solo de dos fuentes comprobadas:
-  //  1) los onces de la liga (Mister, jornada a jornada); 2) su racha de 5 de Mister, colocada solo si coincide con los onces.
+  // DATOS FIABLES (revisión del 28/11). F[pid][j] = puntos de esa jornada (null = no jugó), solo de fuentes comprobadas:
+  //  1) los onces de la liga (Mister, jornada a jornada); 2) desde la J11, el historial rehecho con las fotos diarias.
+  //  La racha de 5 de Mister NO se coloca por jornadas: son sus últimos 5 partidos convocado (Miguel Román, lesionado
+  //  desde la J7, tenía en la racha el 14 de la J7 y se apuntaba en la J13).
   const F = {}, alin = {}, nombre = {};
   Object.entries(D.matchdays).forEach(([jn, ms]) => { const j = +jn.slice(1);
     Object.entries(ms || {}).forEach(([mid, x]) => ((x && x.players) || []).forEach(q => { const pid = String(q.id); nombre[pid] = nombre[pid] || q;
@@ -4038,17 +4047,14 @@ function muertoDatos() {
       if (val !== undefined) (F[pid] = F[pid] || {})[j] = val; })); });
   // partidos ya jugados de cada equipo hasta la foto de jugadores.json (con la que cuadran su total y su media)
   const upd = LIGAJ.upd || Infinity, partEq = {};
-  // (algunos partidos ya jugados se quedan como «playing» en el calendario: cuentan si empezaron hace más de 3 horas)
-  CAL.games.forEach(g => { if (g.ts && g.ts < upd && (g.status === "played" || g.status === "playing" && g.ts + 3 * 3600 < upd)) [g.home, g.away].forEach(t => (partEq[t] = partEq[t] || new Set()).add(g.gw)); });
-  const gwR = LIGAJ.ult || ultHist;
-  Object.entries(LIGAJ.jug).forEach(([pid, jj]) => { const st = jj.streak || [], f = F[pid]; if (!st.length || !f) return;
-    const pos = d => st.map((v, i) => [gwR - (st.length - 1 - i) + d, typeof v === "number" ? v : null]);
-    // posibles = los desplazamientos que no contradicen ningún once (también los que no se pueden comprobar);
-    // solo vale si queda uno y además coincide con algún once
-    // y la racha no puede acabar en una jornada que su equipo aún no ha jugado
-    const ok = [-3, -2, -1, 0, 1].filter(d => (partEq[jj.teamId] || new Set()).has(gwR + d) && pos(d).every(([j, v]) => !(j in f) || f[j] === v));
-    if (ok.length === 1 && pos(ok[0]).some(([j]) => j in f)) pos(ok[0]).forEach(([j, v]) => { if (j >= 1 && !(j in f)) f[j] = v; }); });
-  const T = E.transfers || [], idx = {}; E.managers.forEach((m, i) => idx[String(m.id)] = i);
+  // (algunos partidos ya jugados se quedan como «playing» en el calendario: cuentan si empezaron hace más de 2 h 15 min)
+  CAL.games.forEach(g => { if (g.ts && g.ts < upd && (g.status === "played" || g.status === "playing" && g.ts + 8100 < upd)) [g.home, g.away].forEach(t => (partEq[t] = partEq[t] || new Set()).add(g.gw)); });
+  // desde la J11, el historial sale de las fotos diarias de Mister (diferencia del total entre dos días): exacto.
+  // Y las jornadas que el robot ya ha rellenado jornada a jornada con Mister («fiables»)
+  Object.entries(LIGAJ.pts).forEach(([pid, x]) => Object.entries(x || {}).forEach(([j, v]) => { j = +j;
+    if ((j >= 11 || (LIGAJ.fia && LIGAJ.fia.has(j))) && (v === null || capNum(v)) && !((F[pid] || {})[j] !== undefined)) (F[pid] = F[pid] || {})[j] = v; }));
+  // fichajes: los últimos 100 y los antiguos (desde el 22/10, recuperados del historial de equipos.json)
+  const T = (E.transfers || []).concat(E.transfersAntiguos || []), idx = {}; E.managers.forEach((m, i) => idx[String(m.id)] = i);
   const etapas = [];
   const etapa = (m, pid, j0, j1, actual, origen) => {
     if (!j0 || j0 < 3 || j0 > j1) return;
@@ -4060,42 +4066,51 @@ function muertoDatos() {
     const conM = dPts;
     // si ya lo alineaba antes de esa fecha (lo recompró o Mister cambió la fecha), no es un fichaje que lo resucitara
     if (!dN || !jj.avg || [...((alin[m.id] || {})[pid] || [])].some(j => j < j0)) return;
-    // antes, media de la temporada: su total de la temporada (Mister) menos lo que hizo desde la jornada del fichaje
-    const part = Math.round(jj.points / jj.avg), jsEq = [...(partEq[jj.teamId] || [])];
-    let sDesde = 0, nDesde = 0;
-    // todos sus partidos desde el fichaje tienen que ser datos fiables: si falta uno, no se sabe su nivel de antes y no se juzga
-    // (si ya lo vendió o se lo clausularon, de lo que hizo después en otro equipo de la liga puede faltar algún partido
-    // comprobado: entonces vale el historial, pero solo si cuadra con el total de la temporada; si no, no se juzga)
-    const desde = jsEq.filter(j => j >= j0), h = LIGAJ.pts[pid] || {};
-    if (desde.some(j => !(j in f) && (actual || h[j] === undefined))) return;
-    desde.forEach(j => { const v = j in f ? f[j] : h[j]; if (capNum(v)) { sDesde += v; nDesde++; } });
-    // si se ha tirado del historial, que no tenga más partidos apuntados de los que ha jugado (señal de datos corridos)
-    if (desde.some(j => !(j in f))) { const todos = jsEq.map(j => j in f ? f[j] : h[j]).filter(capNum);
-      if (todos.length > part || todos.length === part && todos.reduce((t, v) => t + v, 0) !== jj.points) return; }
-    const aN = part - nDesde, aPts = jj.points - sDesde, antes = jsEq.filter(j => j < j0);
-    if (aN < MUERTO.MIN_ANTES || aN > antes.length) return;
-    // lo comprobado de antes tiene que caber en ese total: partidos de antes que no se conocen y su media, razonables
-    const kb = antes.filter(j => capNum(f[j])), resto = aN - kb.length, restoP = aPts - kb.reduce((t, j) => t + f[j], 0);
-    if (resto < 0 || resto > antes.filter(j => !(j in f)).length || (resto ? restoP / resto < -2 || restoP / resto > 25 : restoP !== 0)) return;
-    // la racha con la que llegó: sus últimos partidos (hasta 4) antes de ficharlo, solo con datos fiables y sin saltarse
-    // jornadas que no se sepan; si no hay al menos 2, cuenta solo la media de la temporada
+    const part = Math.round(jj.points / jj.avg), jsEq = [...(partEq[jj.teamId] || [])], h = LIGAJ.pts[pid] || {};
+    let mA, aN, rN, mR;
     const prev = [];
-    for (const j of jsEq.filter(j => j < j0).sort((a, b) => b - a)) { if (prev.length >= MUERTO.RACHA || !(j in f)) break; if (f[j] != null) prev.push(f[j]); }
-    const mA = aPts / aN, rN = prev.length >= 2 ? prev.length : 0, mR = rN ? prev.reduce((t, v) => t + v, 0) / rN : mA;
-    // nivel con el que llegó: mitad su media de toda la temporada antes de ficharlo, mitad esa racha (pedido del dueño)
-    const mB = rN ? (mA + mR) / 2 : mA;
+    // 1) lo mejor: la foto de Mister de justo antes de ficharlo (cada día se guarda su total, sus partidos y su racha):
+    //    media de la temporada y racha EXACTAS de ese momento
+    const fotoA = fotoHasta(pid, jsEq, j0 - 1);
+    if (fotoA && fotoA[2] >= MUERTO.MIN_ANTES) {
+      mA = fotoA[1] / fotoA[2]; aN = fotoA[2];
+      const r = (fotoA[3] || []).filter(capNum).slice(-MUERTO.RACHA);
+      prev.push(...r.slice().reverse());
+    } else {
+      // 2) si lo fichó antes de que se guardaran las fotos (25/10): su total de hoy menos lo que hizo desde el fichaje.
+      //    Todos sus partidos desde entonces tienen que saberse; si ya lo vendió, vale el historial si cuadra con el total
+      let sDesde = 0, nDesde = 0;
+      const desde = jsEq.filter(j => j >= j0);
+      if (desde.some(j => !(j in f) && (actual || h[j] === undefined))) return;
+      desde.forEach(j => { const v = j in f ? f[j] : h[j]; if (capNum(v)) { sDesde += v; nDesde++; } });
+      if (desde.some(j => !(j in f))) { const todos = jsEq.map(j => j in f ? f[j] : h[j]).filter(capNum);
+        if (todos.length > part || todos.length === part && todos.reduce((t, v) => t + v, 0) !== jj.points) return; }
+      aN = part - nDesde; const aPts = jj.points - sDesde, antes = jsEq.filter(j => j < j0);
+      if (aN < MUERTO.MIN_ANTES || aN > antes.length) return;
+      const kb = antes.filter(j => capNum(f[j])), resto = aN - kb.length, restoP = aPts - kb.reduce((t, j) => t + f[j], 0);
+      if (resto < 0 || resto > antes.filter(j => !(j in f)).length || (resto ? restoP / resto < -2 || restoP / resto > 25 : restoP !== 0)) return;
+      mA = aPts / aN;
+      // su racha: últimos partidos (hasta 4) antes de ficharlo, con datos fiables y sin saltarse jornadas que no se sepan
+      for (const j of antes.sort((a, b) => b - a)) { if (prev.length >= MUERTO.RACHA || !(j in f)) break; if (f[j] != null) prev.push(f[j]); }
+    }
+    rN = prev.length >= 2 ? prev.length : 0; mR = rN ? prev.reduce((t, v) => t + v, 0) / rN : mA;
+    // nivel con el que llegó: 1/3 su media de toda la temporada antes de ficharlo y 2/3 esa racha (pedido del dueño: «es más importante la racha»)
+    const mB = rN ? (mA + 2 * mR) / 3 : mA;
     // si ya no lo tiene: lo que hizo después de irse (al menos 2 partidos comprobados). Su nivel lejos de ese manager es
     // la media de antes y de después: si volvió a hundirse, solo rendía con él y vale más; si siguió rindiendo, vale menos
     // (dato comprobado; si no, el historial, que ya ha pasado arriba la prueba del total de la temporada)
     const post = actual ? [] : [...new Set([...jsEq, ...Object.keys(f).map(Number)])].filter(j => j > j1).map(j => j in f ? f[j] : h[j]).filter(capNum);
-    const mP = post.length >= 2 ? post.reduce((t, v) => t + v, 0) / post.length : null, fuera = mP == null ? mB : (mB + mP) / 2;
+    let mP = post.length >= 2 ? post.reduce((t, v) => t + v, 0) / post.length : null, nPx = post.length;
+    const fotoD = actual ? null : fotoHasta(pid, jsEq, j1), fotoH = actual ? null : fotoHasta(pid, jsEq, 99);
+    if (fotoD && fotoH && fotoH[2] - fotoD[2] >= 2) { nPx = fotoH[2] - fotoD[2]; mP = (fotoH[1] - fotoD[1]) / nPx; }
+    const fuera = mP == null ? mB : (mB + mP) / 2;
     const mD = dPts / dN, est = mB < MUERTO.MUERTO ? "muerto" : mB < MUERTO.MEDIOCRE ? "mediocre" : "vivo";
     const tr = T.filter(t => String(t.playerId) === pid && String(t.to) === String(m.id)).sort((a, b) => String(b.ts).localeCompare(String(a.ts)))[0];
     const de = tr && tr.from ? E.managers.find(x => String(x.id) === String(tr.from)) : null;
     const clau = origen === "clause" || !!de;
     const q = jj.id ? jj : nombre[pid] || {};
     etapas.push({ m, i: idx[String(m.id)], pid, p: { id: pid, name: q.name || "?", teamId: q.teamId, pos: q.pos || jj.pos }, j0, j1, actual, mA, mR, mB, rN, prev: prev.slice().reverse(), mD, aN, dN, dPts, conM, est,
-      mP, nP: mP == null ? 0 : post.length, fuera, delta: mD - fuera, extra: (mD - fuera) * dN, clau, de, coste: tr && capNum(tr.value) ? tr.value : null,
+      mP, nP: mP == null ? 0 : nPx, fuera, delta: mD - fuera, extra: (mD - fuera) * dN, clau, de, coste: tr && capNum(tr.value) ? tr.value : null,
       resucita: est !== "vivo" && mD >= fuera + MUERTO.SUBE && mD >= MUERTO.VIVO });
   };
   E.managers.forEach(m => {
