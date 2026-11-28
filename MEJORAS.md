@@ -6,6 +6,14 @@ El agente lee este archivo al empezar y lo actualiza al terminar.
 - Si vas a hacer una herramienta nueva, mira antes que no exista ya (p. ej. hay comparador en Clasificación, subidas y bajadas y calendario de equipos en Mercado).
 
 ## Hecho
+- 2026-11-28 (Claude, pedido del dueño: «haz un rework estético a la web usando las skills: fondo, logos, colores, absolutamente todo») · **Nuevo aspecto «Césped y tiza».** La web es el campo visto por la tele.
+  - **Fondo y estructura:** franjas anchas del cortacésped (`--cesped`/`--franja`) y luz de focos arriba, en vez de negro con brillos verdes. Las líneas son de cal (`--cal`) y las tarjetas, pizarras planas sin degradados ni sombras.
+  - **Acento:** el blanco tiza (botones, pestañas activas, barras, líder), como los rótulos de la tele. La menta `#8ff0b4` es solo para lo positivo. Paleta verde respetada, sin amarillo.
+  - **Tipografía:** títulos y cifras en Saira estrecha (`font-stretch` 70-78 %), como dorsales.
+  - **Escudo nuevo:** escudo de club con las franjas del césped y una «G» hecha con el círculo central, en la cabecera y en los iconos de la app (`icono-*.png`, `apple-touch-icon.png`, `manifest`, `theme-color`). Círculo central de cal detrás del título de la liga.
+  - **Modo claro («partido de día»):** hierba pálida, tarjetas blancas y verde campo `#0f6b3a`.
+  - **Novedades:** pasan a la versión 2026-11-28a.
+  - **Probado:** `node --check` y las 4 pestañas a 360/390/420/1280 px, con y sin PIN, claro y oscuro: 0 errores y sin scroll horizontal. Mismos números que `main` capturados a la vez.
 - 2026-11-28 (Claude, pedido del dueño: «aplica las nuevas skills y dale una vuelta a la web») · **Pulido de diseño con las guías VectorLab UX, UI/UX Behaves y Design.** Auditoría a 375 y 1280 px de las 4 pestañas. Cambios:
   - **Ancho a 375 px:** la cabecera se salía 2 px y causaba scroll horizontal; ya no.
   - **Tipografía:** 93 reglas de texto por debajo de 12 px suben a 12 px (quedan pequeños a propósito las iniciales de los avatares, las chapas de posición, el campo 3D y los gráficos). Pesos 900 → 800 y 500 → 400.
