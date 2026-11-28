@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "28/11/2026 17:37",
-  "updatedAt": "2026-11-28T16:37:47Z",
+  "lastUpdated": "28/11/2026 17:54",
+  "updatedAt": "2026-11-28T16:54:21Z",
   "managers": [
     {
       "id": "8663482",
@@ -20930,7 +20930,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 60,
+            "minutes": 62,
             "goalsConceded": 2
           },
           {
@@ -20966,14 +20966,14 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 60,
+            "minutes": 76,
             "goalsConceded": 2
           }
         ]
       },
       "8664919": {
-        "points": 31,
-        "totalPoints": 767,
+        "points": 30,
+        "totalPoints": 766,
         "position": 2,
         "playersPlayed": 6,
         "squadValue": 78992000,
@@ -21199,8 +21199,8 @@
         ]
       },
       "8663482": {
-        "points": 26,
-        "totalPoints": 753,
+        "points": 27,
+        "totalPoints": 754,
         "position": 3,
         "playersPlayed": 4,
         "squadValue": 108277000,
@@ -21258,7 +21258,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 60,
+            "minutes": 77,
             "goalsConceded": 2
           },
           {
@@ -21653,8 +21653,8 @@
         ]
       },
       "8664914": {
-        "points": 8,
-        "totalPoints": 553,
+        "points": 9,
+        "totalPoints": 554,
         "position": 5,
         "playersPlayed": 2,
         "squadValue": 48227000,
@@ -21742,13 +21742,13 @@
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 1,
+            "basePoints": 2,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 60,
+            "minutes": 77,
             "goalsConceded": 4
           },
           {
