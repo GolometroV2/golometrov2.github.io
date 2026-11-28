@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "28/11/2026 17:54",
-  "updatedAt": "2026-11-28T16:54:21Z",
+  "lastUpdated": "28/11/2026 18:27",
+  "updatedAt": "2026-11-28T17:27:34Z",
   "managers": [
     {
       "id": "8663482",
@@ -20745,8 +20745,8 @@
     },
     "J14": {
       "10303392": {
-        "points": 38,
-        "totalPoints": 862,
+        "points": 32,
+        "totalPoints": 856,
         "position": 1,
         "playersPlayed": 4,
         "squadValue": 118031000,
@@ -20920,7 +20920,7 @@
             "name": "Oihan Sancet",
             "teamId": 1,
             "pos": "MC",
-            "points": null,
+            "points": 7,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
@@ -20931,7 +20931,7 @@
             "redCards": 0,
             "ownGoals": 0,
             "minutes": 62,
-            "goalsConceded": 2
+            "goalsConceded": 3
           },
           {
             "id": 52375,
@@ -20956,7 +20956,7 @@
             "name": "Nico Williams",
             "teamId": 1,
             "pos": "DL",
-            "points": null,
+            "points": 8,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
@@ -20966,14 +20966,14 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 76,
-            "goalsConceded": 2
+            "minutes": 90,
+            "goalsConceded": 3
           }
         ]
       },
       "8664919": {
-        "points": 30,
-        "totalPoints": 766,
+        "points": 24,
+        "totalPoints": 760,
         "position": 2,
         "playersPlayed": 6,
         "squadValue": 78992000,
@@ -20992,10 +20992,10 @@
           "name": "Pablo Martínez",
           "pos": "MC",
           "multiplier": 3,
-          "played": false,
-          "points": 0,
-          "basePoints": 0,
-          "bonus": 0
+          "played": true,
+          "points": 3,
+          "basePoints": 1,
+          "bonus": 2
         },
         "players": [
           {
@@ -21075,18 +21075,18 @@
             "name": "Peio Canales",
             "teamId": 1,
             "pos": "MC",
-            "points": null,
+            "points": 2,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 2,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 45,
+            "goalsConceded": 3
           },
           {
             "id": 51135,
@@ -21111,18 +21111,18 @@
             "name": "Pablo Martínez",
             "teamId": 13,
             "pos": "MC",
-            "points": null,
+            "points": 3,
             "captain": true,
             "captainMultiplier": 3,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 1,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 45,
+            "goalsConceded": 4
           },
           {
             "id": 27907,
@@ -21199,8 +21199,8 @@
         ]
       },
       "8663482": {
-        "points": 27,
-        "totalPoints": 754,
+        "points": 24,
+        "totalPoints": 751,
         "position": 3,
         "playersPlayed": 4,
         "squadValue": 108277000,
@@ -21248,7 +21248,7 @@
             "name": "Hugo Rincón",
             "teamId": 1,
             "pos": "DF",
-            "points": null,
+            "points": 8,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
@@ -21258,8 +21258,8 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 77,
-            "goalsConceded": 2
+            "minutes": 90,
+            "goalsConceded": 3
           },
           {
             "id": 60858,
@@ -21738,17 +21738,17 @@
             "name": "Diego Murillo",
             "teamId": 13,
             "pos": "DF",
-            "points": null,
+            "points": 3,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 2,
+            "basePoints": 3,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 77,
+            "minutes": 90,
             "goalsConceded": 4
           },
           {
