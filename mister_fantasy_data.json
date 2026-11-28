@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "28/11/2026 23:01",
-  "updatedAt": "2026-11-28T22:01:50Z",
+  "lastUpdated": "28/11/2026 23:18",
+  "updatedAt": "2026-11-28T22:18:17Z",
   "managers": [
     {
       "id": "8663482",
@@ -21653,8 +21653,8 @@
         ]
       },
       "13179902": {
-        "points": 17,
-        "totalPoints": 820,
+        "points": 18,
+        "totalPoints": 821,
         "position": 5,
         "playersPlayed": 2,
         "squadValue": 88974000,
@@ -21846,11 +21846,11 @@
             "name": "Kylian Mbappé",
             "teamId": 15,
             "pos": "DL",
-            "points": 10,
+            "points": 11,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 10,
+            "basePoints": 11,
             "goals": 1,
             "assists": 0,
             "yellowCards": 0,
@@ -22107,8 +22107,8 @@
         ]
       },
       "8658507": {
-        "points": 12,
-        "totalPoints": 644,
+        "points": 11,
+        "totalPoints": 643,
         "position": 7,
         "playersPlayed": 6,
         "squadValue": 75919000,
@@ -22246,11 +22246,11 @@
             "name": "Jude Bellingham",
             "teamId": 15,
             "pos": "MC",
-            "points": 0,
+            "points": -1,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 0,
+            "basePoints": -1,
             "goals": 0,
             "assists": 1,
             "yellowCards": 0,
