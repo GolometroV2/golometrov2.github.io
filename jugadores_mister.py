@@ -143,17 +143,22 @@ def puntos_onces(hasta):
 def desplazamiento(streak, gw, anclas):
     """A qué jornada va cada valor de la racha: el desplazamiento (de -3 a +1 sobre la última jornada cerrada) con el
     que TODOS los puntos ya conocidos de ese jugador coinciden, si solo hay uno. Si no se puede comprobar: None."""
-    buenos = []
+    # posibles: los desplazamientos que no contradicen ningún dato conocido (también los que no se pueden comprobar).
+    # Solo vale si queda uno y además coincide con algún dato (arreglo del 28/11: antes un desplazamiento sin datos
+    # con los que compararse no contaba como posible, y el único comprobable parecía seguro sin serlo)
+    buenos, comprobado = [], {}
     for d in (-3, -2, -1, 0, 1):
-        ok = tot = 0
+        tot = ok = 0
         for i, v in enumerate(streak):
             g = str(gw - (len(streak) - 1 - i) + d)
-            if g in anclas and isinstance(v, (int, float)) and isinstance(anclas[g], (int, float)):
+            if g in anclas:
+                vv = v if isinstance(v, (int, float)) else None
                 tot += 1
-                ok += anclas[g] == v
-        if tot and ok == tot:
+                ok += anclas[g] == vv
+        if ok == tot:
             buenos.append(d)
-    return buenos[0] if len(buenos) == 1 else None
+            comprobado[d] = tot > 0
+    return buenos[0] if len(buenos) == 1 and comprobado[buenos[0]] else None
 
 
 def estado_equipos():
@@ -174,7 +179,7 @@ def actualizar_puntos(h, jugadores, gw):
     puntos, totales = h.setdefault("puntos", {}), h.setdefault("totales", {})
     anclas = puntos_onces(gw)
     jugados, jugando = estado_equipos()
-    cambios = 0
+    cambios, seguros = 0, {}
 
     def pon(pid, g, v):
         nonlocal cambios
@@ -196,9 +201,11 @@ def actualizar_puntos(h, jugadores, gw):
                 g = str(pe[-1][1])
                 if g not in anclas.get(pid, {}):
                     pon(pid, g, (tot - ant[1]) if part > ant[2] else None)
+                    seguros.setdefault(pid, set()).add(g)
         # 3. racha de 5, solo con el desplazamiento comprobado
         if gw is not None and j.get("streak"):
-            d = desplazamiento(j["streak"], gw, {**puntos.get(pid, {}), **anclas.get(pid, {})})
+            # solo se compara con los onces y con lo sacado de los totales, no con el historial viejo (puede estar corrido)
+            d = desplazamiento(j["streak"], gw, {**{g: v for g, v in puntos.get(pid, {}).items() if g in seguros.get(pid, ())}, **anclas.get(pid, {})})
             if d is not None:
                 for i, v in enumerate(j["streak"]):
                     g = gw - (len(j["streak"]) - 1 - i) + d

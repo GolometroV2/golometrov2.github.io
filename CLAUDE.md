@@ -98,6 +98,7 @@ El diseño actual se considera poco profesional. Tienes libertad completa para r
 
 ## Puntos por jornada (arreglo del 28/11/2026)
 En `jugadores_historial.json` → `puntos`, el orden de fiabilidad es: onces de Mister (`mister_fantasy_data.json`) > diferencia de totales (`totales`) > racha de 5 solo con el desplazamiento verificado (`jugadores_mister.py` → `actualizar_puntos`). No vuelvas a mapear la racha suponiendo que el último valor es la última jornada cerrada. Si sospechas datos corridos: `python3 jugadores_mister.py --reparar`.
+Los puntos de jornadas viejas de jugadores que nadie alineaba siguen siendo poco fiables (repetidos o corridos). Lo que tenga que ser exacto (p. ej., el Muertómetro) usa solo onces, racha colocada con los onces y totales de la temporada.
 
 ## Prohibido
 - Tocar `previa.html` (lo genera un flujo automático con una copia de tu rama).
