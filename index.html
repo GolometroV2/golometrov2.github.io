@@ -1684,6 +1684,23 @@ body.wr-abierto{overflow:hidden}
 .g-p>.gh:first-child h2,.g-p>.card>.gh:first-child h2{display:none}
 .g-p>.gh:first-child:not(:has(>:not(h2))),.g-p>.card>.gh:first-child:not(:has(>:not(h2))){display:none}
 .g-p>.card{margin:0;padding:0;background:none;box-shadow:none;border:0}
+/* El muertómetro (Equipos → Fichajes) */
+.mu-top{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:12px 14px;border-radius:16px;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--c) 30%,#0b2014),#06120b);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent);color:#eaf4ee}
+.mu-top>span:nth-child(2){flex:1;min-width:0}.mu-top b{display:block;font-family:var(--f-disp);font-weight:900;font-size:20px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mu-top small{display:block;font-size:11.5px;color:#a9c7b6}.mu-top .av{flex:none;width:46px;height:46px;font-size:16px}
+.mu-cal{flex:none;font-size:34px;line-height:1;filter:drop-shadow(0 0 10px #2fd46e88)}
+.mu-rk,.mu-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mu-r,.mu-f{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 8px;border-radius:12px;background:var(--panel2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mu-r.on{box-shadow:inset 0 0 0 2px var(--c)}
+.mu-r .av{flex:none;width:34px;height:34px;font-size:12px}
+.mu-p{flex:none;width:16px;text-align:center;font-weight:800;font-size:12px;color:var(--mut)}
+.mu-q{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mu-q>b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mu-q small{font-size:11px;line-height:1.3;color:var(--mut)}
+.mu-bar{height:6px;border-radius:3px;background:var(--panel);overflow:hidden}.mu-bar i{display:block;height:100%;background:var(--c);transform-origin:0 50%;transform:scaleX(var(--w))}
+.mu-d{flex:none;min-width:48px;text-align:right}.mu-d b{display:block;font-family:var(--f-disp);font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}.mu-d small{font-size:10px;color:var(--mut)}
+.mu-ad{display:flex;align-items:center;gap:6px}.mu-ad i{font-style:normal;color:var(--mut)}.mu-ad small{font-size:10.5px}
+.mu-m{min-width:34px;padding:1px 6px;border-radius:7px;text-align:center;font-family:var(--f-disp);font-weight:900;font-size:13px}
 </style>
 </head>
 <body>
@@ -3994,6 +4011,103 @@ function bloqueBanquilloTemp() {
     <p class="note">Mejor ojo: <b>${esc(L[0].m.name)}</b>. Más puntos perdidos: <b>${esc(L[L.length - 1].m.name)}</b> (${L[L.length - 1].perd}).</p></section>`;
 }
 
+/* ---------- El muertómetro (Equipos → Fichajes, para todos: solo datos ya ocurridos; pedido del dueño el 28/11) ----------
+   Qué manager «resucita» jugadores: compara lo que hacía cada jugador antes de que lo fichara (puntos por partido jugado)
+   con lo que hace desde entonces. Antes = jornadas anteriores a la primera que pudo jugar con él; las jornadas 1-4 que el
+   historial no guarda salen de restar al total de la temporada lo que sí está jornada a jornada. Después = desde esa
+   jornada hasta hoy (o hasta la última que lo alineó, si ya lo vendió), incluida la jornada en juego. Puntos sin capitán. */
+const MUERTO = { MUERTO: 2.5, MEDIOCRE: 4.5, MIN_ANTES: 3, SUBE: 2, VIVO: 5, RACHA: 4 };
+let muertoSel = null;
+function muertoDatos() {
+  if (!D || !D.matchdays || !E || !E.managers || !LIGAJ || !LIGAJ.jug || !CAL || !CAL.games) return null;
+  const ini = {};
+  CAL.games.forEach(g => { if (g.ts && (ini[g.gw] == null || g.ts < ini[g.gw])) ini[g.gw] = g.ts; });
+  const jornadaDe = ts => { const js = Object.keys(ini).map(Number).filter(j => ini[j] > ts); return js.length ? Math.min(...js) : null; };
+  const ultJ = Math.max(...Object.keys(D.matchdays).map(j => +j.slice(1)));
+  const ultHist = Math.max(0, ...Object.values(LIGAJ.pts).flatMap(x => Object.keys(x || {}).map(Number)));
+  // puntos de cada jugador en cada jornada que jugó. Primero los de los onces de la liga, que vienen de Mister jornada a
+  // jornada; si nadie lo alineó, el historial (que a veces está corrido una jornada: ver MEJORAS.md, 28/11)
+  const P = {}, alin = {}, nombre = {}, noJugo = {};
+  Object.entries(D.matchdays).forEach(([jn, ms]) => { const j = +jn.slice(1);
+    Object.entries(ms || {}).forEach(([mid, x]) => ((x && x.players) || []).forEach(q => { const pid = String(q.id); nombre[pid] = nombre[pid] || q;
+      ((alin[mid] = alin[mid] || {})[pid] = alin[mid][pid] || new Set()).add(j);
+      const v = q.basePoints != null ? q.basePoints : q.points;
+      if (q.played && capNum(v)) (P[pid] = P[pid] || {})[j] = v; else if (!q.played) (noJugo[pid] = noJugo[pid] || {})[j] = true; })); });
+  Object.entries(LIGAJ.pts).forEach(([pid, x]) => Object.entries(x || {}).forEach(([j, v]) => {
+    if (capNum(v) && (P[pid] || {})[+j] == null && !(noJugo[pid] || {})[+j]) (P[pid] = P[pid] || {})[+j] = v; }));
+  const T = E.transfers || [], idx = {}; E.managers.forEach((m, i) => idx[String(m.id)] = i);
+  const etapas = [];
+  const etapa = (m, pid, j0, j1, actual, origen) => {
+    if (!j0 || j0 < 3 || j0 > j1) return;
+    const pp = P[pid] || {}, jj = LIGAJ.jug[pid] || {}, js = Object.keys(pp).map(Number);
+    let aPts = 0, aN = 0, dPts = 0, dN = 0, conM = 0;
+    js.forEach(j => { const v = pp[j]; if (j < j0) { aPts += v; aN++; } else if (j <= j1) { dPts += v; dN++; if (alin[m.id] && alin[m.id][pid] && alin[m.id][pid].has(j)) conM += v; } });
+    // jornadas sin historial (1-4 sobre todo): total de la temporada menos lo conocido; cuentan como «antes» si fichó después
+    const part = jj.avg ? Math.round(jj.points / jj.avg) : 0, conocidas = js.filter(j => j <= ultHist);
+    const restoN = part - conocidas.length, restoP = (jj.points || 0) - conocidas.reduce((t, j) => t + pp[j], 0);
+    if (restoN > 0 && j0 > 4) { aPts += restoP; aN += restoN; }
+    if (aN < MUERTO.MIN_ANTES || !dN) return;
+    // la racha con la que llegó: sus últimos partidos (hasta 4) antes de ficharlo; si no hay al menos 2 jornada a jornada, su media de antes
+    const prev = js.filter(j => j < j0).sort((a, b) => b - a).slice(0, MUERTO.RACHA);
+    const mA = aPts / aN, mR = prev.length >= 2 ? prev.reduce((t, j) => t + pp[j], 0) / prev.length : mA, rN = prev.length >= 2 ? prev.length : 0;
+    // nivel con el que llegó: mitad su media de toda la temporada antes de ficharlo, mitad esa racha (pedido del dueño)
+    const mB = rN ? (mA + mR) / 2 : mA;
+    const mD = dPts / dN, est = mB < MUERTO.MUERTO ? "muerto" : mB < MUERTO.MEDIOCRE ? "mediocre" : "vivo";
+    const tr = T.filter(t => String(t.playerId) === pid && String(t.to) === String(m.id)).sort((a, b) => String(b.ts).localeCompare(String(a.ts)))[0];
+    const de = tr && tr.from ? E.managers.find(x => String(x.id) === String(tr.from)) : null;
+    const clau = origen === "clause" || !!de;
+    const q = jj.id ? jj : nombre[pid] || {};
+    etapas.push({ m, i: idx[String(m.id)], pid, p: { id: pid, name: q.name || "?", teamId: q.teamId, pos: q.pos || jj.pos }, j0, j1, actual, mA, mR, mB, rN, prev: prev.slice().reverse().map(j => pp[j]), mD, aN, dN, dPts, conM, est,
+      delta: mD - mB, extra: (mD - mB) * dN, clau, de, coste: tr && capNum(tr.value) ? tr.value : null,
+      resucita: est !== "vivo" && mD >= mB + MUERTO.SUBE && mD >= MUERTO.VIVO });
+  };
+  E.managers.forEach(m => {
+    const mios = new Set();
+    (m.players || []).forEach(p => { const pid = String(p.id); mios.add(pid); const ts = capTsMadrid(p.acquired); etapa(m, pid, ts ? jornadaDe(ts) : null, ultJ, true, p.origin); });
+    // los que ya vendió: desde que lo fichó (o la primera vez que lo alineó) hasta la última vez que lo alineó
+    Object.entries(alin[m.id] || {}).forEach(([pid, set]) => { if (mios.has(pid)) return;
+      const tr = T.filter(t => String(t.playerId) === pid && String(t.to) === String(m.id)).sort((a, b) => String(a.ts).localeCompare(String(b.ts)))[0];
+      const j0 = tr ? Math.min(jornadaDe(Date.parse(tr.ts) / 1000) || 99, Math.min(...set)) : Math.min(...set);
+      etapa(m, pid, j0, Math.max(...set), false, null); });
+  });
+  const ranking = E.managers.map((m, i) => { const L = etapas.filter(e => e.m === m && e.resucita).sort((a, b) => b.extra - a.extra);
+    return { m, i, L, n: L.length, extra: L.reduce((t, e) => t + e.extra, 0) }; }).sort((a, b) => b.extra - a.extra || b.n - a.n);
+  const claus = etapas.filter(e => e.clau && e.coste && e.coste <= 6e6).map(e => ({ ...e, porM: e.dPts / (e.coste / 1e6) })).sort((a, b) => b.porM - a.porM);
+  return { etapas, ranking, claus, ultJ, enJuego: ultJ > (LIGAJ.ultimaJornada || ultHist) };
+}
+function bloqueMuerto() {
+  if (!LIGAJ || LIGAJ.cargando) { cargarLigaJ(); return ""; }
+  const M = muertoDatos(); if (!M || !M.etapas.length) return "";
+  const r1 = M.ranking[0], mx = Math.max(1, ...M.ranking.map(r => r.extra));
+  const sel = muertoSel && M.ranking.some(r => String(r.m.id) === muertoSel) ? muertoSel : null;
+  const media = v => `<b class="mu-m mp-${tramoPts(v)}">${nf1.format(v)}</b>`;
+  const fila = (e, quien) => `<li class="mu-f" data-ficha="${esc(e.p.id)}">${cara(e.p.id, e.p.name, e.p.teamId, 40)}
+      <span class="mu-q"><b>${esc(e.p.name)}${e.p.pos ? ` <span class="jp-pos2" style="background:var(--${String(e.p.pos).toLowerCase()})">${esc(e.p.pos)}</span>` : ""}</b>
+        <span class="mu-ad">${media(e.mB)}<i>→</i>${media(e.mD)}<small>pts por partido</small></span>
+        <small>${quien ? `${esc(e.m.name)} · ` : ""}${e.est === "muerto" ? "💀 llegó muerto" : e.est === "mediocre" ? "😐 llegó del montón" : "ya rendía"}: ${nf1.format(e.mA)} de media en ${e.aN} partidos${e.rN ? ` y sus últimos ${e.rN}, ${e.prev.join(", ")}` : ""} · ${e.dN} con él${e.actual ? "" : " (ya vendido)"}${e.de ? ` · cláusula a ${esc(e.de.name)}` : ""}</small></span>
+      <span class="mu-d"><b class="${e.delta >= 0 ? "up" : "dn"}">${e.delta >= 0 ? "+" : "−"}${nf1.format(Math.abs(e.delta))}</b><small>por partido</small></span></li>`;
+  const rank = M.ranking.map((r, k) => `<li class="mu-r${String(r.m.id) === sel ? " on" : ""}" data-muerto="${esc(r.m.id)}" style="--c:${col(r.i)}">
+      <span class="mu-p">${k + 1}</span>${avatar(r.m, r.i)}<span class="mu-q"><b>${esc(r.m.name)}</b>
+        <span class="mu-bar"><i style="--w:${(Math.max(0, r.extra) / mx).toFixed(3)}"></i></span>
+        <small>${r.n ? `${r.n} ${r.n === 1 ? "resucitado" : "resucitados"} · el mejor, ${esc(r.L[0].p.name)} (${nf1.format(r.L[0].mB)} → ${nf1.format(r.L[0].mD)})` : "ningún resucitado todavía"}</small></span>
+      <span class="mu-d"><b>${r.extra > 0 ? "+" + Math.round(r.extra) : "0"}</b><small>pts</small></span></li>`).join("");
+  let lista;
+  if (sel) { const r = M.ranking.find(x => String(x.m.id) === sel), todas = M.etapas.filter(e => String(e.m.id) === sel && e.est !== "vivo").sort((a, b) => b.extra - a.extra).slice(0, 10);
+    lista = `<p class="ordlbl">Los fichajes de ${esc(r.m.name)} que llegaron muertos o del montón</p>${todas.length ? `<ul class="mu-l">${todas.map(e => fila(e, false)).join("")}</ul>` : `<p class="note">Todos sus fichajes ya rendían antes de llegar.</p>`}`; }
+  else { const top = M.etapas.filter(e => e.resucita).sort((a, b) => b.extra - a.extra).slice(0, 8);
+    lista = `<p class="ordlbl">Los mayores resucitados de la liga</p>${top.length ? `<ul class="mu-l">${top.map(e => fila(e, true)).join("")}</ul>` : `<p class="note">Todavía nadie ha resucitado a nadie.</p>`}`; }
+  const claus = M.claus.slice(0, 5).map(e => `<li class="mu-f" data-ficha="${esc(e.p.id)}">${cara(e.p.id, e.p.name, e.p.teamId, 40)}
+      <span class="mu-q"><b>${esc(e.p.name)}</b><small>${esc(e.m.name)} se lo clausuló a ${esc(e.de ? e.de.name : "un rival")} por ${merEur(e.coste)}</small>
+        <small>${e.dPts} pts en ${e.dN} ${e.dN === 1 ? "partido" : "partidos"} desde entonces · llegó con un nivel de ${nf1.format(e.mB)} por partido</small></span>
+      <span class="mu-d"><b class="up">${nf1.format(e.porM)}</b><small>pts por M</small></span></li>`).join("");
+  return `<p class="note" style="margin:0 0 10px">¿Quién resucita jugadores? El nivel con el que llegó cada fichaje frente a lo que hace desde entonces, en puntos por partido jugado. Ese nivel es, a partes iguales, su media de toda la temporada antes de ficharlo y su racha de los últimos 4 partidos. Un «resucitado» llegó muerto (menos de ${nf1.format(MUERTO.MUERTO)} por partido) o del montón (menos de ${nf1.format(MUERTO.MEDIOCRE)}) y ahora hace al menos ${MUERTO.VIVO}, con ${MUERTO.SUBE} o más de subida.${M.enJuego ? ` Incluye lo que llevan en la J${M.ultJ}, que se está jugando.` : ""}</p>
+    ${r1 && r1.extra > 0 ? `<div class="mu-top" style="--c:${col(r1.i)}"><span class="mu-cal" aria-hidden="true">💀</span><span><small>Rey de los muertos</small><b>${esc(r1.m.name)}</b><small>+${Math.round(r1.extra)} puntos de más con sus ${r1.n} resucitados</small></span>${avatar(r1.m, r1.i)}</div>` : ""}
+    <ul class="mu-rk">${rank}</ul>
+    <p class="note" style="margin:4px 0 12px">«Pts» = puntos que han dado de más sus resucitados frente a lo que hacían antes de llegar. Toca un manager para ver sus fichajes.</p>
+    ${lista}
+    ${claus ? `<p class="ordlbl" style="margin-top:14px">Cláusulas baratas que rinden</p><ul class="mu-l">${claus}</ul><p class="note">Clausulazos de 6 M o menos desde el 10/11 (antes no se guardaba el precio), ordenados por puntos desde entonces por cada millón pagado.</p>` : ""}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-muerto]"); if (!b) return; muertoSel = muertoSel === b.dataset.muerto ? null : b.dataset.muerto; pintarEquipos(); });
 // Disciplina: tarjetas y goles en propia que han sumado los onces de cada manager en la temporada (solo datos pasados)
 function disciplinaDatos() {
   if (!D || !D.managers || !D.matchdays) return null;
@@ -4191,7 +4305,7 @@ function resumenEq(ms, hp) {
   return `<p class="ordlbl">Valor de plantilla</p><ul class="rank">${filas}</ul>
     ${htmlGrupo("valor", "💹 Valor de las plantillas", [["gvalorP", "Evolución", graficaValor(ms)], ["bolsaP", "La Bolsa de LaLiga", bloqueBolsa()]])}
     ${htmlGrupo("perfil", "🧬 Cómo es cada manager", [["eqPerfil", "Perfil", bloqueRadar(ms)], ["eqEstr", "Estrellas", bloqueDependencia(ms)], ["eqEfic", "Rentabilidad", bloqueEficiencia(ms)], ["eqCap", "Capitán", bloqueAciertoCap()], ["eqBanq", "Banquillo", bloqueBanquilloTemp()], ["eqDis", "Pabellón", bloqueDisciplina()]])}
-    ${htmlGrupo("fich", "🔁 Fichajes", [["eqMov", "Últimos", movs], ["eqFich", "Los más caros", bloqueFichajes(ms)], ["eqOjo", "Quién ficha mejor", bloqueOjo(ms)], ["eqCla", "Quién clausula mejor", bloqueQuienClausula(ms)], ["red", "Red de traspasos", ""]])}`;
+    ${htmlGrupo("fich", "🔁 Fichajes", [["eqMuerto", "💀 Muertómetro", bloqueMuerto()], ["eqMov", "Últimos", movs], ["eqFich", "Los más caros", bloqueFichajes(ms)], ["eqOjo", "Quién ficha mejor", bloqueOjo(ms)], ["eqCla", "Quién clausula mejor", bloqueQuienClausula(ms)], ["red", "Red de traspasos", ""]])}`;
 }
 
 // Próximos rivales de cada jugador de la plantilla, con la dificultad según lo que marca y encaja cada rival
