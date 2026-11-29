@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "29/11/2026 20:28",
-  "updatedAt": "2026-11-29T19:28:09Z",
+  "lastUpdated": "29/11/2026 20:45",
+  "updatedAt": "2026-11-29T19:45:03Z",
   "managers": [
     {
       "id": "8663482",
@@ -21199,8 +21199,8 @@
         ]
       },
       "8663449": {
-        "points": 58,
-        "totalPoints": 732,
+        "points": 57,
+        "totalPoints": 731,
         "position": 3,
         "playersPlayed": 10,
         "squadValue": 103600000,
@@ -21230,17 +21230,17 @@
             "name": "Péter Gulácsi",
             "teamId": 20,
             "pos": "PT",
-            "points": 1,
+            "points": 0,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 1,
+            "basePoints": 0,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 95,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -21312,7 +21312,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 95,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -21653,8 +21653,8 @@
         ]
       },
       "13179902": {
-        "points": 46,
-        "totalPoints": 849,
+        "points": 50,
+        "totalPoints": 853,
         "position": 5,
         "playersPlayed": 7,
         "squadValue": 88974000,
@@ -21792,17 +21792,17 @@
             "name": "Pape Gueye",
             "teamId": 20,
             "pos": "MC",
-            "points": 2,
+            "points": 5,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 2,
+            "basePoints": 5,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 95,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -21810,11 +21810,11 @@
             "name": "Tajon Buchanan",
             "teamId": 20,
             "pos": "MC",
-            "points": 2,
+            "points": 3,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 2,
+            "basePoints": 3,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -21880,8 +21880,8 @@
         ]
       },
       "8664914": {
-        "points": 25,
-        "totalPoints": 570,
+        "points": 28,
+        "totalPoints": 573,
         "position": 6,
         "playersPlayed": 5,
         "squadValue": 48227000,
@@ -21921,7 +21921,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 95,
+            "minutes": 90,
             "goalsConceded": 2
           },
           {
@@ -22107,8 +22107,8 @@
         ]
       },
       "8658507": {
-        "points": 22,
-        "totalPoints": 654,
+        "points": 25,
+        "totalPoints": 657,
         "position": 7,
         "playersPlayed": 9,
         "squadValue": 75919000,
@@ -22166,7 +22166,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 95,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
