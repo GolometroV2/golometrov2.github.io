@@ -103,6 +103,7 @@ Los puntos de jornadas viejas de jugadores que nadie alineaba siguen siendo poco
 ## UI/UX skills
 
 Taste, a11y, bans, voice, and icon library for this project live in `.ux-profile.md`.
+How the UI is built (structure, tokens, components, states, responsive, edge cases, accessibility) lives in `DISENO.md`; keep it in sync when you change the design.
 Run `setup-ui-ux-skills` again only to change those defaults.
 Before UI or microcopy work, read `.ux-profile.md`, then the matching domain skill (page-patterns, viewports, forms, surfaces, loaders, empty-states, copy, motion).
 Before creating a new page, read `page-patterns` and name the pattern. Do not write page markup until the pattern is named.
