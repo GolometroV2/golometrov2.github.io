@@ -100,6 +100,15 @@ El diseño actual se considera poco profesional. Tienes libertad completa para r
 En `jugadores_historial.json` → `puntos`, el orden de fiabilidad es: onces de Mister (`mister_fantasy_data.json`) > diferencia de totales (`totales`) > racha de 5 solo con el desplazamiento verificado (`jugadores_mister.py` → `actualizar_puntos`). No vuelvas a mapear la racha suponiendo que el último valor es la última jornada cerrada. Si sospechas datos corridos: `python3 jugadores_mister.py --reparar`.
 Los puntos de jornadas viejas de jugadores que nadie alineaba siguen siendo poco fiables (repetidos o corridos). Lo que tenga que ser exacto (p. ej., el Muertómetro) usa solo onces, racha colocada con los onces y totales de la temporada.
 
+## UI/UX skills
+
+Taste, a11y, bans, voice, and icon library for this project live in `.ux-profile.md`.
+Run `setup-ui-ux-skills` again only to change those defaults.
+Before UI or microcopy work, read `.ux-profile.md`, then the matching domain skill (page-patterns, viewports, forms, surfaces, loaders, empty-states, copy, motion).
+Before creating a new page, read `page-patterns` and name the pattern. Do not write page markup until the pattern is named.
+Layouts must pass `viewports` at 375px and 1280px.
+Before finishing UI, run `ux-audit`.
+
 ## Prohibido
 - Tocar `previa.html` (lo genera un flujo automático con una copia de tu rama).
 - Tocar o leer `credenciales.env`, secretos, cookies o tokens. No los muestres en ningún texto, log ni PR.
