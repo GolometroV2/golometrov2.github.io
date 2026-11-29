@@ -1,7 +1,43 @@
 {
-"updatedAt": "2026-11-28T04:04:19Z",
+"updatedAt": "2026-11-29T04:03:35Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-11-29T04:03:35Z",
+"playerId": "55664",
+"name": "Unai Marrero",
+"from": null,
+"to": "10303392",
+"tipo": "mercado",
+"valor": 167000,
+"listado": 160000,
+"precio": null,
+"clausulaMinima": true
+},
+{
+"ts": "2026-11-29T04:03:35Z",
+"playerId": "61012",
+"name": "Pablo García",
+"from": null,
+"to": "8664919",
+"tipo": "mercado",
+"valor": 5105000,
+"listado": 4907000,
+"precio": 5125000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-11-29T04:03:35Z",
+"playerId": "4836153",
+"name": "Jonathan David",
+"from": null,
+"to": "8663449",
+"tipo": "mercado",
+"valor": 7348000,
+"listado": 7495000,
+"precio": 7495000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-11-28T04:04:19Z",
 "playerId": "17452",
