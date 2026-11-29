@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "29/11/2026 22:46",
-  "updatedAt": "2026-11-29T21:46:32Z",
+  "lastUpdated": "29/11/2026 23:03",
+  "updatedAt": "2026-11-29T22:03:30Z",
   "managers": [
     {
       "id": "8663482",
@@ -20745,8 +20745,8 @@
     },
     "J14": {
       "10303392": {
-        "points": 120,
-        "totalPoints": 944,
+        "points": 111,
+        "totalPoints": 935,
         "position": 1,
         "playersPlayed": 11,
         "squadValue": 118031000,
@@ -20766,9 +20766,9 @@
           "pos": "MC",
           "multiplier": 3,
           "played": true,
-          "points": 0,
-          "basePoints": 0,
-          "bonus": 0
+          "points": 24,
+          "basePoints": 8,
+          "bonus": 16
         },
         "players": [
           {
@@ -20902,7 +20902,7 @@
             "name": "Rubén Vargas",
             "teamId": 17,
             "pos": "MC",
-            "points": null,
+            "points": 24,
             "captain": true,
             "captainMultiplier": 3,
             "played": true,
@@ -20913,7 +20913,7 @@
             "redCards": 0,
             "ownGoals": 0,
             "minutes": 80,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           {
             "id": 14789,
@@ -20972,8 +20972,8 @@
         ]
       },
       "8663482": {
-        "points": 77,
-        "totalPoints": 804,
+        "points": 73,
+        "totalPoints": 800,
         "position": 2,
         "playersPlayed": 11,
         "squadValue": 108277000,
@@ -21075,7 +21075,7 @@
             "name": "Félix Correia",
             "teamId": 17,
             "pos": "MC",
-            "points": null,
+            "points": 8,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
@@ -21086,7 +21086,7 @@
             "redCards": 0,
             "ownGoals": 0,
             "minutes": 80,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           {
             "id": 18109,
@@ -21147,7 +21147,7 @@
             "name": "Mikel Oyarzabal",
             "teamId": 16,
             "pos": "DL",
-            "points": null,
+            "points": 4,
             "captain": false,
             "captainMultiplier": null,
             "played": false,
@@ -21199,8 +21199,8 @@
         ]
       },
       "8663449": {
-        "points": 63,
-        "totalPoints": 737,
+        "points": 62,
+        "totalPoints": 736,
         "position": 3,
         "playersPlayed": 11,
         "squadValue": 103600000,
@@ -21392,7 +21392,7 @@
             "name": "Gonçalo Guedes",
             "teamId": 16,
             "pos": "DL",
-            "points": null,
+            "points": 1,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
@@ -21402,8 +21402,8 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 83,
-            "goalsConceded": 2
+            "minutes": 98,
+            "goalsConceded": 4
           },
           {
             "id": 59476,
@@ -21426,8 +21426,8 @@
         ]
       },
       "8664919": {
-        "points": 55,
-        "totalPoints": 791,
+        "points": 53,
+        "totalPoints": 789,
         "position": 4,
         "playersPlayed": 10,
         "squadValue": 78992000,
@@ -21493,7 +21493,7 @@
             "name": "Kike Salas",
             "teamId": 17,
             "pos": "DF",
-            "points": null,
+            "points": 3,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
@@ -21503,8 +21503,8 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 83,
-            "goalsConceded": 1
+            "minutes": 98,
+            "goalsConceded": 2
           },
           {
             "id": 17450,
@@ -21880,8 +21880,8 @@
         ]
       },
       "8664914": {
-        "points": 32,
-        "totalPoints": 577,
+        "points": 30,
+        "totalPoints": 575,
         "position": 6,
         "playersPlayed": 7,
         "squadValue": 48227000,
@@ -22037,7 +22037,7 @@
             "name": "Jon Gorrotxategi",
             "teamId": 16,
             "pos": "MC",
-            "points": null,
+            "points": 2,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
@@ -22048,7 +22048,7 @@
             "redCards": 0,
             "ownGoals": 0,
             "minutes": 82,
-            "goalsConceded": 2
+            "goalsConceded": 4
           },
           {
             "id": 12900,
@@ -22091,7 +22091,7 @@
             "name": "Orri Óskarsson",
             "teamId": 16,
             "pos": "DL",
-            "points": null,
+            "points": 1,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
@@ -22102,15 +22102,15 @@
             "redCards": 0,
             "ownGoals": 0,
             "minutes": 45,
-            "goalsConceded": 2
+            "goalsConceded": 4
           }
         ]
       },
       "8658507": {
-        "points": 23,
-        "totalPoints": 655,
+        "points": 25,
+        "totalPoints": 657,
         "position": 7,
-        "playersPlayed": 9,
+        "playersPlayed": 10,
         "squadValue": 75919000,
         "formation": "1-3-5-2",
         "goals": 0,
@@ -22282,7 +22282,7 @@
             "name": "Beñat Turrientes",
             "teamId": 16,
             "pos": "MC",
-            "points": null,
+            "points": 2,
             "captain": false,
             "captainMultiplier": null,
             "played": false,
