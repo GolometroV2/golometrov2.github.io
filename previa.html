@@ -1795,6 +1795,35 @@ ul.rank{background:var(--panel);border:1px solid var(--line);border-radius:var(-
 .hoja-cuerpo>.grupo>.gh,.hoja-cuerpo>.card>.gh:first-child{display:none}
 body.hoja-on{overflow:hidden}
 @media (prefers-color-scheme:light){.hoja-fondo{background:#0005}}
+
+/* ===== Crítica de diseño (29/11): prioridades aplicadas ===== */
+/* una sola clasificación: con «En directo» se esconde la general (y al revés) */
+body.tabla-vivo #app>.rank,body.tabla-vivo #app>[role=group],body.tabla-vivo #app>.ordlbl,body.tabla-vivo #app>.tabs.ord,body.tabla-vivo #app>p.note{display:none!important}
+.tabla-sel{display:flex;gap:6px;margin:4px 0 12px}
+.tabla-sel button{flex:1;min-height:44px}
+/* «en directo»: una línea de estado con punto rojo, dentro de la paleta (fuera el cartel rosa) */
+.av-j.vivo{display:flex;align-items:center;gap:12px;background:none!important;border:0!important;box-shadow:none!important;padding:4px 2px 8px!important;min-height:0}
+.av-j.vivo .av-r{flex:none;width:10px;height:10px;min-width:0;padding:0;border-radius:50%;background:var(--red)!important;box-shadow:0 0 0 4px var(--redBg)!important;font-size:0;border:0}
+.av-j.vivo b{font-size:15px;font-weight:650}.av-j.vivo small{display:inline;margin-left:6px;color:var(--mut)}
+@media (prefers-reduced-motion:no-preference){.av-j.vivo .av-r{animation:latido 2s ease-in-out infinite}}
+@keyframes latido{50%{opacity:.4}}
+/* cinta «Ahora»: los resaltados heredan el color del texto (en claro salían en blanco) */
+.cinta b{color:var(--txt)!important}.cinta .ci-cta{color:var(--accFg)!important}
+/* Capitán: aviso plegable de una línea */
+.aviso-d{padding:0!important;margin:0 0 12px}
+.aviso-d>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;cursor:pointer;list-style:none;font-weight:600;font-size:14px}
+.aviso-d>summary::-webkit-details-marker{display:none}
+.aviso-d>summary svg{width:18px;height:18px;flex:none;color:var(--accFg)}
+.aviso-d>summary span{flex:1}
+.aviso-d .aviso-chev{color:var(--mut);transition:transform .2s}
+.aviso-d[open] .aviso-chev{transform:rotate(90deg)}
+.aviso-d>p{margin:0;padding:0 12px 12px;color:var(--mut);font-size:14px}
+/* Mercado: sin tarjeta dentro de tarjeta en «Tu jugada de hoy» */
+.jugada>.mh{border:0!important;border-radius:0!important;background:transparent!important;padding:0 0 12px!important;border-bottom:1px solid var(--line)!important;margin-bottom:12px}
+/* objetivos táctiles de 44 px (nivel AA del perfil) */
+.acciones button{width:44px!important;height:44px!important}
+.acciones .refresh{width:auto!important}
+.yo-b,.tuj-cambia{min-height:44px}
 </style>
 </head>
 <body>
@@ -1847,6 +1876,7 @@ const ICO = {
   escudo: '<path d="M12 3 20 6v6c0 4.6-3.3 8-8 9-4.7-1-8-4.4-8-9V6z"/>',
   mesa: '<path d="M3 7h18M3 12h18M3 17h18M8 7v10M16 7v10"/>',
   ojo: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  candado: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   atras: '<path d="M15 5l-7 7 7 7"/>', chev: '<path d="M9 5l7 7-7 7"/>'
 };
 const ico = (k, cls) => `<svg class="${cls || ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k] || ""}</svg>`;
@@ -2008,9 +2038,12 @@ function htmlVivoLiga(gw) {
   const mx = Math.max(1, L[0].pts);
   return `<div class="vv" aria-label="Puntos de la jornada ${gw} en directo"><ol>${L.map((x, k) => `<li style="--c:${col(x.i)}"><span class="vv-p">${k + 1}</span>${avatar(x.m, x.i)}<span class="vv-n"><b>${esc(x.m.name)}</b><span class="vv-b"><i style="transform:scaleX(${(x.pts / mx).toFixed(3)})"></i></span><small>${x.n ? `${x.n} por jugar${iaOk && x.esp ? ` · ≈ ${Math.round(x.pts + x.esp)}` : ""}` : "ya ha jugado todo"}</small></span><b class="vv-v">${x.pts}</b></li>`).join("")}</ol></div>`;
 }
+let TABLA = "vivo";   // con la jornada en marcha se ve primero la clasificación en directo
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-tabla]"); if (!b) return; TABLA = b.dataset.tabla; pintarAviso(); });
 function pintarAviso() {
   const cont = $("#aviso");
   if (!cont) return;
+  document.body.classList.remove("tabla-vivo");
   if (!CAL || !CAL.games || seccion !== "clas") { cont.innerHTML = seccion === "clas" ? htmlNovedades() : ""; return; }
   const ahora = Date.now() / 1000;
   const pend = CAL.games.filter(g => !capNum(g.gh) && g.status !== "played" && g.ts);
@@ -2022,7 +2055,12 @@ function pintarAviso() {
   const cuando = enMadrid(ini * 1000, { weekday: "long", day: "numeric", hour: "2-digit", minute: "2-digit" });
   cont.innerHTML = htmlNovedades() + (falta > 0
     ? `<div class="av-j"><span class="av-r">${d > 0 ? `${d} d ${hh} h` : `${hh} h ${mm} min`}</span><span><b>La jornada ${gw} empieza el ${esc(cuando)}</b><small>Deja puestos tu once y tu capitán antes del primer partido.</small></span><button class="av-cal" data-ics="1" aria-label="Añadir el inicio de las próximas jornadas a mi calendario" title="Añadir a mi calendario"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></button></div>`
-    : `<div class="av-j vivo"><span class="av-r">En juego</span><span><b>Jornada ${gw} en marcha</b><small>Quedan ${quedan} de ${todos.length} partidos.</small></span></div>${htmlVivoLiga(gw)}`);
+    : (() => { const vv = htmlVivoLiga(gw), conVivo = !!vv && TABLA === "vivo";
+        document.body.classList.toggle("tabla-vivo", conVivo);
+        // una sola clasificación: el selector cambia entre la jornada en directo y la general (crítica de diseño, 29/11)
+        return `<div class="av-j vivo"><span class="av-r" aria-hidden="true"></span><span><b>Jornada ${gw} en marcha</b><small>Quedan ${quedan} de ${todos.length} partidos</small></span></div>`
+          + (vv ? `<div class="seg tabla-sel" role="tablist" aria-label="Qué clasificación ver"><button role="tab" data-tabla="vivo" aria-selected="${conVivo}" class="${conVivo ? "on" : ""}">En directo · J${gw}</button><button role="tab" data-tabla="general" aria-selected="${!conVivo}" class="${conVivo ? "" : "on"}">General</button></div>${conVivo ? vv : ""}` : "");
+      })());
 }
 
 // Calendario: un archivo .ics con el inicio de cada jornada que falta y un aviso 2 horas antes (para el capitán)
@@ -6582,7 +6620,7 @@ function heroCap(c, r) {
   const cuando = c.g && c.g.ts ? enMadrid(c.g.ts * 1000, { weekday: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
   const lo = c.rango[0], hi = Math.max(c.rango[1], lo + 0.1), escala = Math.max(hi * 1.15, 1);
   const pct = v => Math.max(0, Math.min(100, v / escala * 100)).toFixed(1);
-  const aviso = c.real != null ? `<div class="alerta" style="background:var(--blueBg);color:var(--blue)">Ya ha jugado: ${c.real} pts${c.m > 1 ? ` · como capitán ×${coma(c.m)} = ${nf1.format(c.real * c.m)}` : ""}</div>`
+  const aviso = c.real != null ? `<div class="alerta" style="background:var(--panel2);color:var(--txt);border:1px solid var(--line)">Ya ha jugado: ${c.real} pts${c.m > 1 ? ` · como capitán ×${coma(c.m)} = ${nf1.format(c.real * c.m)}` : ""}</div>`
     : c.pj < 0.7 && !c.confirmado ? `<div class="alerta">Puede no jugar (${pc(c.pj)})</div>` : "";
   return `<li class="ch">
     <div class="ch-top">${cara(c.p.id, c.p.name, c.p.teamId, 84)}
@@ -6600,7 +6638,7 @@ function heroCap(c, r) {
 function tarjetaCap(c, i, grande, r) {
   const medalla = ["🥇", "🥈", "🥉"][i] || (i + 1) + "º";
   const est = ESTADO(c.p.status);
-  const aviso = c.real != null ? `<div class="alerta" style="background:var(--blueBg);color:var(--blue)">Ya ha jugado: ${c.real} pts${c.m > 1 ? ` · como capitán ×${coma(c.m)} = ${nf1.format(c.real * c.m)}` : ""}</div>`
+  const aviso = c.real != null ? `<div class="alerta" style="background:var(--panel2);color:var(--txt);border:1px solid var(--line)">Ya ha jugado: ${c.real} pts${c.m > 1 ? ` · como capitán ×${coma(c.m)} = ${nf1.format(c.real * c.m)}` : ""}</div>`
     : c.pj < 0.7 && !c.confirmado ? `<div class="alerta">Puede no jugar (${pc(c.pj)})</div>` : "";
   const etiqueta = i === 0 ? `<div class="hero-et">Capitán recomendado</div>` : "";
   return `<li class="cp ${grande ? "top" : ""} ${i === 0 ? "hero" : ""}">${etiqueta}<div class="cph">
@@ -6725,9 +6763,11 @@ function pintarCapitan() {
   }
   const abiertas = capJornadasAbiertas(CAL).slice(0, 2), actual = capJornadaObjetivo(CAL).gw;
   const selJ = abiertas.length > 1 ? `<div class="pills wrap" role="group" aria-label="Jornada" style="margin:0 0 10px">${abiertas.map(n => `<button class="pill ${(capGw ?? actual) === n ? "on" : ""}" data-cg="${n}">J${n}${n === actual ? " · próxima" : n === actual + 1 ? " · siguiente" : ""}</button>`).join("")}</div>` : "";
-  const congel = r.congelada ? `<p class="aviso" style="margin:0 0 10px">🔒 La jornada ya ha empezado: la recomendación se mantiene como estaba antes del primer partido. Los resultados que van saliendo no la cambian.</p>` : "";
+  const ctxCap = `Jornada ${r.gw || "–"} · onces confirmados en ${r.confirmados || 0} de ${r.partidos || 0} partidos · calendario actualizado ${esc((CAL.updatedAt ? fechaMadrid(CAL.updatedAt) : CAL.updated) || "—")} (hora de Madrid). El capitán debe estar en tu once inicial.`;
+  // jornada empezada: una línea que se despliega (antes eran dos párrafos que empujaban al capitán hacia abajo)
+  const congel = r.congelada ? `<details class="aviso aviso-d"><summary>${ico("candado")}<span>Jornada empezada: la recomendación está congelada</span>${ico("chev", "aviso-chev")}</summary><p>Se mantiene como estaba antes del primer partido; los resultados que van saliendo no la cambian. ${ctxCap}</p></details>` : "";
   const futura = r.gw && r.gw !== actual ? `<p class="aviso" style="margin:0 0 10px">Estás viendo una jornada futura: los onces aún no se conocen y la forma de los jugadores puede cambiar con los partidos que quedan.</p>` : "";
-  cont.innerHTML = `${selJ}${futura}${congel}<p class="note" style="margin:0 0 10px">Jornada ${r.gw || "–"} · onces confirmados en ${r.confirmados || 0} de ${r.partidos || 0} partidos · calendario actualizado ${esc((CAL.updatedAt ? fechaMadrid(CAL.updatedAt) : CAL.updated) || "—")} (hora de Madrid). El capitán debe estar en tu once inicial.</p>
+  cont.innerHTML = `${selJ}${futura}${congel}${r.congelada ? "" : `<p class="note" style="margin:0 0 10px">${ctxCap}</p>`}
     ${pills}
     <div style="margin-top:12px">${cuerpo}</div>`;
 }
