@@ -6,6 +6,14 @@ El agente lee este archivo al empezar y lo actualiza al terminar.
 - Si vas a hacer una herramienta nueva, mira antes que no exista ya (p. ej. hay comparador en Clasificación, subidas y bajadas y calendario de equipos en Mercado).
 
 ## Hecho
+- 2026-11-29 (Claude, guía `motion` a petición del dueño) · **Movimiento con tokens.**
+  - **Tokens:** `--motion-100/150/200/300`, `--ease-out` y `--ease-in`. Todas las duraciones pasan a 100/150/200/300 ms (antes había 25 valores distintos, de 80 ms a 1,6 s).
+  - **Sin rebotes:** fuera las 15 curvas con rebote, que pasan a `--ease-out`.
+  - **Solo transform/opacity:** sin transiciones de width, left/top o grid-template-rows; el balón del partido en 3D se mueve con `transform` y las variables `--bx/--by`.
+  - **Bucles decorativos fuera:** brillo de la copa, flotación del cromo, brillo del héroe, giro del botón del partido y flotación de estados vacíos.
+  - **Hojas laterales:** entran en 200 ms con ease-out y salen en 150 ms con ease-in.
+  - **Excepciones documentadas en `.ux-profile.md`:** temporizador de las historias y bucles que informan de algo en directo o en curso.
+  - **Probado:** `todo2.py` (22 hojas × 4 casos, 0 errores) y el balón se mueve.
 - 2026-11-29 (Claude, crítica de diseño aplicada a petición del dueño) · **Prioridades de la crítica del «Marcador»:**
   - **Clasificación:** una sola tabla con selector «En directo · J14 / General», en vez de dos listas casi iguales. La tarjeta «En juego» rosa pasa a ser una línea de estado con un punto rojo.
   - **Cinta «Ahora»:** los resaltados ya no salen en blanco en modo claro.
