@@ -6,6 +6,13 @@ El agente lee este archivo al empezar y lo actualiza al terminar.
 - Si vas a hacer una herramienta nueva, mira antes que no exista ya (p. ej. hay comparador en Clasificación, subidas y bajadas y calendario de equipos en Mercado).
 
 ## Hecho
+- 2026-11-29 (Claude, crítica de diseño aplicada a petición del dueño) · **Prioridades de la crítica del «Marcador»:**
+  - **Clasificación:** una sola tabla con selector «En directo · J14 / General», en vez de dos listas casi iguales. La tarjeta «En juego» rosa pasa a ser una línea de estado con un punto rojo.
+  - **Cinta «Ahora»:** los resaltados ya no salen en blanco en modo claro.
+  - **Capitán:** el aviso de jornada empezada y el contexto van en una sola línea plegable con icono de candado (el capitán sube por encima del pliegue).
+  - **Mercado:** «Tu jugada de hoy» deja de ser una tarjeta dentro de otra tarjeta.
+  - **Botones:** los de la cabecera y «Soy yo» pasan a 44 px, y los avisos azules a superficie neutra.
+  - **Probado:** `todo2.py`, 22 hojas × 4 casos, 0 errores y sin scroll; mismos números que `main`.
 - 2026-11-29 (Claude, pedido del dueño: «no estás cambiando nada, quiero un cambio RADICAL usando las skills») · **Lavado de imagen «Marcador»: estructura nueva y sistema visual nuevo.**
   - **Patrones de página (page-patterns):** cada pestaña hace una sola cosa. Clasificación = resumen (jornada en juego, clasificación, tu jornada); Equipos = lista (valor de cada plantilla); Capitán = ficha (tu capitán); Mercado = bandeja (tu jugada y los libres).
   - **Hojas laterales (surfaces):** los demás bloques salen de la pantalla principal y se abren desde la lista «Más» en una hoja lateral con dirección propia (#previa, #fichajes…). El botón atrás del móvil y Escape la cierran, el foco queda atrapado dentro y vuelve a la fila. 22 hojas en total.
