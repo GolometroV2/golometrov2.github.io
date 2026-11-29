@@ -6,6 +6,20 @@ El agente lee este archivo al empezar y lo actualiza al terminar.
 - Si vas a hacer una herramienta nueva, mira antes que no exista ya (p. ej. hay comparador en Clasificación, subidas y bajadas y calendario de equipos en Mercado).
 
 ## Hecho
+- 2026-11-29 (Claude, pedido del dueño: «no estás cambiando nada, quiero un cambio RADICAL usando las skills») · **Lavado de imagen «Marcador»: estructura nueva y sistema visual nuevo.**
+  - **Patrones de página (page-patterns):** cada pestaña hace una sola cosa. Clasificación = resumen (jornada en juego, clasificación, tu jornada); Equipos = lista (valor de cada plantilla); Capitán = ficha (tu capitán); Mercado = bandeja (tu jugada y los libres).
+  - **Hojas laterales (surfaces):** los demás bloques salen de la pantalla principal y se abren desde la lista «Más» en una hoja lateral con dirección propia (#previa, #fichajes…). El botón atrás del móvil y Escape la cierran, el foco queda atrapado dentro y vuelve a la fila. 22 hojas en total.
+  - **Altura de las pestañas:** Clasificación pasa de 11.000 a 2.900 px; Equipos, de 4.400 a 1.300.
+  - **Sistema visual (anti-slop, colour-palette, typography):**
+    - fondo sólido y tarjetas L1 con borde fino, sin brillos, degradados, cristal ni franjas;
+    - un acento verde (60-30-10) y Archivo + Barlow Condensed incluidas en `fuentes/` (licencia OFL);
+    - iconos de línea propios en la barra y en «Más», y títulos sin emojis;
+    - la clasificación, en una tabla con separadores dentro de un marco, y el título de la página es la pestaña.
+  - **Probado:**
+    - `node --check`;
+    - regresión nueva (`todo2.py`) que abre las 22 hojas a 360/390/420 px, con y sin PIN, claro y oscuro: 0 errores y sin scroll;
+    - mismos números que `main` (comparando el texto de todos los bloques, también los que están en hojas);
+    - repintado con la hoja abierta y botón atrás comprobados.
 - 2026-11-28 (Claude, pedido del dueño: «haz un rework estético a la web usando las skills: fondo, logos, colores, absolutamente todo») · **Nuevo aspecto «Césped y tiza».** La web es el campo visto por la tele.
   - **Fondo y estructura:** franjas anchas del cortacésped (`--cesped`/`--franja`) y luz de focos arriba, en vez de negro con brillos verdes. Las líneas son de cal (`--cal`) y las tarjetas, pizarras planas sin degradados ni sombras.
   - **Acento:** el blanco tiza (botones, pestañas activas, barras, líder), como los rótulos de la tele. La menta `#8ff0b4` es solo para lo positivo. Paleta verde respetada, sin amarillo.

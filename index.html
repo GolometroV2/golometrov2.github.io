@@ -661,32 +661,26 @@ li[data-ficha]:hover{background:color-mix(in srgb,var(--panel2) 50%,transparent)
    Va al final para pisar el estilo anterior sin tocar la lógica.
    ========================================================================== */
 @font-face{font-family:"Saira";src:url("fuentes/saira.woff") format("woff");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
-/* «Césped y tiza» (rework del 28/11): el fondo es el campo (franjas del cortacésped), las líneas son de cal y las tarjetas,
-   pizarras tácticas. El verde lo pone el campo; el acento es el blanco tiza, como los rótulos de la tele. Sin brillos neón. */
+@font-face{font-family:"Archivo";src:url("fuentes/archivo.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fuentes/barlow-condensed-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fuentes/barlow-condensed-800.woff2") format("woff2");font-weight:800;font-display:swap}
+/* ===== «Marcador» (lavado de imagen del 29/11, guías VectorLab UX / UI-UX Behaves / Design) =====
+   60-30-10: 60 % fondo neutro, 30 % superficies y texto, 10 % verde de acento. Superficies L0 (fondo) < L1 (tarjetas)
+   < L2 (controles) separadas por bordes finos; sin brillos, sin degradados, sin franjas. Archivo para leer, Barlow
+   Condensed para las cifras. Cada pestaña es un patrón (Liga = resumen, Equipos = lista, Capitán = ficha, Mercado =
+   bandeja) y todo lo demás se abre en hojas laterales con su propia dirección (#…). */
 :root{
-  --f-disp:"Saira",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --cesped:#0f3321;--franja:#0d2e1e;
-  --bg:#0f3321;--panel:#0a2416;--panel2:#123522;--line:#f2f7ef24;--txt:#f2f7ef;--mut:#a7c0b0;
-  --acc:#f2f7ef;--accFg:#8ff0b4;--accTxt:#0a2416;--pos:#8ff0b4;--posBg:#8ff0b42b;--accBg:#f2f7ef1a;
-  --red:#ff8a80;--redBg:#ff8a802b;
-  --cal:#f2f7ef;
-  --brillo:0 0 0 1.5px #f2f7efcc;
-  --borde-luz:none;
-  --r-l:20px;--r-m:14px;--r-s:8px;
-  --tipBg:#0a2416f5;--ink:#0a2416}
+  --f-body:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-disp:"Barlow Condensed","Archivo",system-ui,sans-serif;
+  --bg:#0f1311;--panel:#161b18;--panel2:#1f2521;--line:#ffffff17;--txt:#eef1ee;--mut:#9ba69f;
+  --acc:#2fbf71;--accFg:#55d690;--accTxt:#06140c;--pos:#55d690;--posBg:#55d6901f;--accBg:#2fbf711c;
+  --red:#ff7a6b;--redBg:#ff7a6b1f;--cal:#2fbf71;--brillo:0 0 0 2px #2fbf71;--borde-luz:none;
+  --r-l:14px;--r-m:12px;--r-s:8px;--tipBg:#161b18f7;--ink:#0f1311}
 @media (prefers-color-scheme:light){:root{
-  --cesped:#eaf2e8;--franja:#e3ede0;
-  --bg:#eaf2e8;--panel:#ffffff;--panel2:#eef4ec;--line:#0c2a1a1f;--txt:#0c2a1a;--mut:#4a6455;
-  --acc:#0f6b3a;--accFg:#0d6a39;--accTxt:#ffffff;--pos:#0f7a3f;--posBg:#0f7a3f1a;--accBg:#0f6b3a14;--cal:#0f6b3a;
-  --red:#c62f2f;--redBg:#c62f2f1a;
-  --brillo:0 0 0 1.5px #0f6b3a;--borde-luz:none;--tipBg:#fffffff5;--ink:#0c2a1a}}
-
-/* el campo: franjas anchas del cortacésped y la luz de los focos arriba */
-body{background:
-  radial-gradient(130% 55% at 50% -12%,#f2f7ef14,transparent 62%),
-  repeating-linear-gradient(180deg,var(--cesped) 0 88px,var(--franja) 88px 176px);
-  background-color:var(--bg)}
-@media (prefers-color-scheme:light){body{background:repeating-linear-gradient(180deg,var(--cesped) 0 88px,var(--franja) 88px 176px);background-color:var(--bg)}}
+  --bg:#f3f5f3;--panel:#ffffff;--panel2:#eef2ef;--line:#1018141a;--txt:#111a15;--mut:#56635b;
+  --acc:#0f7b45;--accFg:#0b6e3d;--accTxt:#ffffff;--pos:#0b7a40;--posBg:#0b7a4014;--accBg:#0f7b4512;
+  --red:#c3362b;--redBg:#c3362b14;--cal:#0f7b45;--brillo:0 0 0 2px #0f7b45;--tipBg:#fffffff7;--ink:#111a15}}
+body{background:var(--bg)!important;font-family:var(--f-body)}
 
 /* ---- tipografía de marcador ---- */
 .logo,.head h1,.gh h2,h3.sec,.ordlbl,#nav .tab,.tabs .tab,.pill,.jsel-n,.jsel-t,
@@ -1725,11 +1719,82 @@ body.wr-abierto{overflow:hidden}
 .g-tabs [role=tab]:focus-visible{outline:2px solid var(--accFg);outline-offset:-2px}
 
 @media(max-width:400px){.pts b{font-size:23px;padding:1px 6px}}
-/* «Césped y tiza» en claro: directo y cinta legibles sobre blanco */
-@media (prefers-color-scheme:light){
-  .av-j.vivo .av-r{background:#fde8e6;color:#b3261e;border-color:#f3b8b3;text-shadow:none;box-shadow:none}
-  .av-r{background:#0c2a1a;color:#f2f7ef;text-shadow:none}
-  .cinta{background:#0c2a1a}}
+/* ===== «Marcador»: componentes ===== */
+/* texto: Archivo para todo lo que se lee; Barlow Condensed solo para cifras */
+.logo,.gh h2,h3.sec,.ordlbl,#nav .tab,.tabs .tab,.pill,.jsel-n,.jsel-t,.refresh,.cdet-card>summary.sumh,.cr-t{font-family:var(--f-body);font-stretch:100%}
+.pts b,.ch-kpi b,.ct-n,.pp,.cr b,.mpuja b,.jp-pts,.jp-right b,.pdp,.du-mc b,.pl-tr b{font-family:var(--f-disp);font-stretch:100%;font-weight:700}
+body{font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+/* cabecera de la app: superficie L1, escudo y acciones como botones de icono cuadrados */
+.nav{background:var(--panel)!important;border-bottom:1px solid var(--line)!important}
+.logo{font-size:17px;font-weight:700;letter-spacing:-.2px;gap:8px}
+.logo span span{color:var(--mut);font-weight:600}
+.acciones button{width:40px;height:40px;border-radius:10px!important;background:transparent!important;border:1px solid var(--line)!important;color:var(--txt)!important;box-shadow:none!important}
+.acciones .refresh{width:auto;padding:0 12px!important;font-size:13px;font-weight:600}
+.cinta{background:var(--panel2)!important;color:var(--txt)!important;border-bottom:1px solid var(--line)!important}
+.cinta .ci-et{background:var(--acc)!important;color:var(--accTxt)!important}
+/* título de página: la pestaña en grande y la liga debajo, sin adornos */
+.head{padding:20px 16px 8px;gap:2px}
+.head::before,.head::after{content:none!important}
+.head h1{font-family:var(--f-body)!important;font-size:13px!important;font-weight:600!important;letter-spacing:.2px;color:var(--mut)!important;margin:0!important;line-height:1.3;text-shadow:none!important;background:none!important;order:2}
+.head{display:flex;flex-direction:column}
+.head .pag-t{font-family:var(--f-body);font-size:30px;margin:0!important;font-weight:700;letter-spacing:-.6px;line-height:1.1;margin:0;color:var(--txt);order:1}
+/* tarjetas: L1 con borde fino; nada de sombras ni degradados */
+.card,.det,.rank .row,.mc,.ch,.mh,.tuj,.nov{background:var(--panel)!important;border:1px solid var(--line)!important;box-shadow:none!important;border-radius:var(--r-l)}
+.card{padding:16px}
+.gh h2{font-size:17px!important;font-weight:650!important;letter-spacing:-.2px;font-stretch:100%!important}
+.gh h2::before{content:none!important}
+.ch,.mh{border:1px solid var(--line)!important}
+.ch::after,.mh::after{content:none!important}
+/* clasificación: filas de tabla con separadores en un marco L1 */
+ul.rank{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;padding:0;gap:0!important}
+.rank .row{border:0!important;border-radius:0!important;border-bottom:1px solid var(--line)!important;margin:0!important;background:transparent!important}
+.rank .row:last-child{border-bottom:0!important}
+.rank .row.lider{background:var(--accBg)!important}
+.rank .rowbtn{min-height:60px}
+.rank .rowbtn:hover{background:var(--panel2)}
+.pts b{background:transparent!important;border:0!important;padding:0!important;font-size:26px!important;color:var(--txt)!important;min-width:0}
+.rank .row.lider .pts b{color:var(--accFg)!important;background:transparent!important}
+.rbar{background:var(--panel2)}.rbar i{background:var(--acc)!important;box-shadow:none!important}
+/* controles: L2 neutros; activo = verde sólido */
+.pill,.tabs .tab,.jsel-t,.jsel-j button,.seg button,.g-tabs [role=tab]{border-radius:999px;background:var(--panel2)!important;border:1px solid var(--line)!important;color:var(--txt)!important;box-shadow:none!important;font-weight:600}
+.pill.on,.tabs .tab.on,.jsel-t.on,.jsel-j.on .jsel-n,.seg button.on,.g-tabs [role=tab].on{background:var(--acc)!important;color:var(--accTxt)!important;border-color:var(--acc)!important}
+/* barra inferior: L1, iconos de línea, activo en verde con barra arriba */
+#nav{background:var(--panel)!important;border-top:1px solid var(--line)!important}
+#nav .tab{color:var(--mut)!important;background:transparent!important;border:0!important}
+#nav .tab .ti svg{width:24px;height:24px;display:block;margin:0 auto}
+#nav .tab.on{color:var(--accFg)!important}
+#nav .tab.on::before{background:var(--acc)!important;box-shadow:none!important;height:3px!important}
+#nav .tab .tl{font-size:12px;font-weight:600}
+/* lo que ya no va en la pantalla principal (pasa a «Más») */
+.en-biblio,#app>.pdx,#app>.ind-t,#app>.indice{display:none!important}
+/* Mercado: el título de la pestaña ya dice «Mercado» */
+.mer-cab>.gh{display:none}
+/* «Más»: lista de accesos en un marco L1 con separadores; cada fila abre una hoja */
+.mas{margin:24px 0 8px}
+.mas-t{font-size:13px;font-weight:600;color:var(--mut);margin:0 0 8px 4px}
+.mas-l{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.mas-l li+li{border-top:1px solid var(--line)}
+.mas-l button{all:unset;box-sizing:border-box;width:100%;min-height:60px;padding:10px 14px;display:grid;grid-template-columns:36px 1fr 16px;gap:12px;align-items:center;cursor:pointer}
+.mas-l button:hover{background:var(--panel2)}
+.mas-l button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.mas-i{width:36px;height:36px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;color:var(--accFg)}
+.mas-i svg{width:20px;height:20px}
+.mas-l b{display:block;font-size:15px;font-weight:600;color:var(--txt);line-height:1.3}
+.mas-l small{display:block;font-size:13px;color:var(--mut);line-height:1.35}
+.mas-l .chev{color:var(--mut)}
+/* hoja lateral: página propia (con dirección #…), entra desde la derecha; a pantalla completa en el móvil */
+.hoja-fondo{position:fixed;inset:0;background:#0008;z-index:90;opacity:0;transition:opacity .2s}
+.hoja{position:fixed;top:0;right:0;bottom:0;width:min(100%,560px);z-index:91;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.hoja.abierta{transform:none}.hoja-fondo.abierta{opacity:1}
+.hoja-cab{display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:var(--panel);border-bottom:1px solid var(--line)}
+.hoja-cab h2{font-size:17px;font-weight:650;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hoja-cab button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--txt);display:grid;place-items:center;cursor:pointer}
+.hoja-cuerpo{flex:1;overflow:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.hoja-cuerpo>.card,.hoja-cuerpo>details,.hoja-cuerpo>section,.hoja-cuerpo>div{margin:0!important}
+.hoja-cuerpo>details>summary{display:none}
+.hoja-cuerpo>.grupo>.gh,.hoja-cuerpo>.card>.gh:first-child{display:none}
+body.hoja-on{overflow:hidden}
+@media (prefers-color-scheme:light){.hoja-fondo{background:#0005}}
 </style>
 </head>
 <body>
@@ -1748,7 +1813,7 @@ body.wr-abierto{overflow:hidden}
 <div id="tv" class="tv" role="dialog" aria-modal="true" aria-label="Modo marcador" hidden></div>
 <a class="salta" href="#contenido">Saltar al contenido</a>
 <main id="contenido" tabindex="-1">
-  <div class="head"><h1 id="titulo" style="margin-bottom:14px">Mi liga</h1></div>
+  <div class="head"><p class="pag-t" id="pagT">Clasificación</p><h1 id="titulo">Mi liga</h1></div>
   <div id="aviso" aria-live="polite"></div>
   <nav class="tabs" id="nav" aria-label="Secciones"></nav>
   <div id="app" aria-busy="true"><div class="esq" role="status" aria-label="Cargando"><i></i><i></i><i></i><i></i></div></div>
@@ -1758,6 +1823,34 @@ body.wr-abierto{overflow:hidden}
 </main>
 
 <script>
+// iconos de línea propios (lavado de imagen «Marcador», 29/11): arriba del todo porque la barra inferior se pinta al arrancar
+const ICO = {
+  liga: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/>',
+  equipos: '<path d="M8.5 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4.5-3c-.8 1.7-2 2.6-3.5 2.6S9.3 4.7 8.5 3z"/>',
+  capitan: '<circle cx="12" cy="12" r="9"/><path d="M15 9.6a3.6 3.6 0 1 0 0 4.8"/>',
+  mercado: '<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>',
+  campo: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.6"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  diario: '<path d="M5 4h11v16H6a1 1 0 0 1-1-1zM16 8h3v11a1 1 0 0 1-2 0M8 8h5M8 12h5M8 16h3"/>',
+  podio: '<path d="M9 21V9h6v12M3 21v-7h6M15 21v-9h6v9M2 21h20"/>',
+  dado: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/>',
+  curva: '<path d="M3 19h18M4 16l5-5 4 3 7-8"/>',
+  vs: '<path d="M4 6l3.5 10L11 6M20 7.5c-.6-1-1.6-1.5-2.8-1.5-1.6 0-2.7.9-2.7 2.2 0 3 5.8 1.7 5.8 4.9 0 1.4-1.2 2.4-3 2.4-1.3 0-2.4-.6-3-1.6"/>',
+  balanza: '<path d="M12 4v16M8 20h8M5 8h14M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z"/>',
+  medalla: '<circle cx="12" cy="15" r="5"/><path d="M8.5 11 6 3h4l2 5 2-5h4l-2.5 8"/>',
+  rejilla: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  barras: '<path d="M5 20V10M10 20V4M15 20v-7M20 20v-12"/>',
+  persona: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/>',
+  personas: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.4 3.6-5 6.5-5s5.5 1.6 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 15c1.8.7 3 2.4 3.5 5"/>',
+  lista: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+  reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  escudo: '<path d="M12 3 20 6v6c0 4.6-3.3 8-8 9-4.7-1-8-4.4-8-9V6z"/>',
+  mesa: '<path d="M3 7h18M3 12h18M3 17h18M8 7v10M16 7v10"/>',
+  ojo: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  atras: '<path d="M15 5l-7 7 7 7"/>', chev: '<path d="M9 5l7 7-7 7"/>'
+};
+const ico = (k, cls) => `<svg class="${cls || ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k] || ""}</svg>`;
+
 const POS = ["PT", "DF", "MC", "DL"];
 // Qué cuentan las columnas "Capitán" y "Sin capitán":
 //   "extra" -> solo los puntos que añade el multiplicador (x1.5, x2 o x3)
@@ -1812,7 +1905,7 @@ function cargar(obj) {
   D = obj; vista = "General"; abierto = null; modoG = "pos"; foco = null; cronJ = null;
   visibles = new Set(D.managers.map(m => m.id));
   D.hayCap = jornadas().some(j => Object.values(D.matchdays[j] || {}).some(x => x && x.captain));
-  $("#titulo").textContent = !obj.leagueName || obj.leagueName === "Mi Liga Mister Fantasy" ? "MONEYBALL" : obj.leagueName;
+  $("#titulo").textContent = !obj.leagueName || obj.leagueName === "Mi Liga Mister Fantasy" ? "Moneyball" : obj.leagueName;
   pintar();
 }
 
@@ -1825,8 +1918,8 @@ function cargarEquipos() {
 }
 
 function pintarNav() {
-  $("#nav").innerHTML = [["clas", "🏆 Clasificación"], ["eq", "💰 Equipos"], ["cap", "🎯 Capitán"], ["mer", "💸 Mercado"]]
-    .map(([k, t]) => { const [ic, ...r] = t.split(" "); return `<button class="tab ${seccion === k ? "on" : ""}${!iaOk && (k === "cap" || k === "mer") ? " bloq" : ""}" data-s="${k}" ${seccion === k ? 'aria-current="page"' : ""} aria-label="${r.join(" ")}"><span class="ti">${ic}</span><span class="tl">${r.join(" ")}</span></button>`; }).join("");
+  $("#nav").innerHTML = [["clas", "liga", "Clasificación"], ["eq", "equipos", "Equipos"], ["cap", "capitan", "Capitán"], ["mer", "mercado", "Mercado"]]
+    .map(([k, ic, t]) => `<button class="tab ${seccion === k ? "on" : ""}${!iaOk && (k === "cap" || k === "mer") ? " bloq" : ""}" data-s="${k}" ${seccion === k ? 'aria-current="page"' : ""} aria-label="${t}"><span class="ti">${ico(ic)}</span><span class="tl">${t}</span></button>`).join("");
   // En móvil la barra se desplaza: dejar visible la pestaña activa
   const nav = $("#nav"), on = nav.querySelector(".tab.on");
   if (on) nav.scrollLeft = Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2);
@@ -1864,13 +1957,13 @@ function cargarDatos() {
 
 // Aviso de la próxima jornada: cuándo empieza (para poner once y capitán a tiempo) o cuántos partidos quedan
 // Novedades: se enseña una vez por versión (se puede cerrar); se guarda en este navegador
-const NOVEDADES_V = "2026-11-28a";
+const NOVEDADES_V = "2026-11-29a";
 function htmlNovedades() {
   let visto = false;
   try { visto = localStorage.getItem("novedades") === NOVEDADES_V; } catch (e) {}
   if (visto) return "";
   return `<div class="nov"><b>Novedades en el Golómetro</b>
-    <span>Nuevo aspecto «Césped y tiza»: la web es el campo. Toca 📺 arriba para el <b>modo marcador</b> (la jornada a pantalla completa para la tele), 🖼️ para <b>compartir como imagen</b> la previa, la predicción o la crónica, y 📅 en la cuenta atrás para meter las jornadas en tu <b>calendario</b>. En Equipos, el <b>perfil de cada manager</b>.</span>
+    <span>Nuevo aspecto: cada pestaña va al grano y lo demás está en «Más», que se abre en una hoja (con el botón atrás del móvil se cierra). Toca 📺 arriba para el <b>modo marcador</b> (la jornada a pantalla completa para la tele), 🖼️ para <b>compartir como imagen</b> la previa, la predicción o la crónica, y 📅 en la cuenta atrás para meter las jornadas en tu <b>calendario</b>. En Equipos, el <b>perfil de cada manager</b>.</span>
     <button data-nov="1" aria-label="Cerrar novedades">Entendido</button></div>`;
 }
 // número de la jornada que se está jugando ahora mismo (algún partido empezado hace menos de 3 h), o null
@@ -8596,6 +8689,139 @@ document.addEventListener("click", e => {
 })();
 // fotos guardadas en el móvil y la última versión disponible sin conexión (sw.js)
 if ("serviceWorker" in navigator && location.protocol !== "file:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+/* ===== «Marcador»: cada pestaña es un patrón y lo demás se abre en hojas (lavado de imagen del 29/11) =====
+   Liga = resumen (clasificación y tu jornada), Equipos = lista (valor de cada plantilla), Capitán = ficha (tu capitán),
+   Mercado = bandeja (la jugada de hoy y los libres). El resto de bloques no se pierde: se pinta igual que siempre, pero
+   escondido, y la lista «Más» lo abre en una hoja lateral con su propia dirección (#previa, #fichajes…). El bloque se
+   MUEVE a la hoja (no se copia), así que todo lo que lo actualiza por su id sigue funcionando; si la pestaña se repinta
+   con la hoja abierta, el bloque nuevo pasa a la hoja. */
+const HOJAS = {
+  clas: [
+    { k: "partido", t: "El partido en 3D", d: "Dos onces frente a frente, como en la tele", ic: "campo", pt: "top" },
+    { k: "previa", sel: "#previa", t: "Previa de la jornada", d: "Capitanes, onces y quién llega mejor", ic: "cal", op: 1 },
+    { k: "quiniela", sel: "#quin", t: "Quiniela", d: "Lo que cada uno espera de la jornada", ic: "dado", op: 1 },
+    { k: "cronica", sel: "#cron", t: "Crónica de la jornada", d: "Cómo fue cada jornada, partido a partido", ic: "diario" },
+    { k: "podio", sel: ":scope > .pdx", t: "Podio", d: "Los tres primeros, para enseñar", ic: "podio" },
+    { k: "pronostico", sel: "#pron", t: "¿Quién ganará la liga?", d: "Lo que queda de liga, simulado miles de veces", ic: "dado" },
+    { k: "evolucion", sel: "#g-evo", t: "Evolución de la liga", d: "La carrera, la repetición y los momentos", ic: "curva" },
+    { k: "cara", sel: "#g-cara", t: "Cara a cara", d: "Duelos y todos contra todos", ic: "vs" },
+    { k: "comparador", sel: "#comp", t: "Comparador de jugadores", d: "Dos jugadores, cifra a cifra", ic: "balanza" },
+    { k: "capitanes", sel: "#g-capi", t: "Capitanes", d: "Los de la temporada y qué pasaría sin capitán", ic: "capitan" },
+    { k: "juego", sel: "#g-juego", t: "Cómo juega cada uno", d: "Líneas, clubes, formaciones y rotación", ic: "rejilla" },
+    { k: "records", sel: "#g-recs", t: "Récords y premios", d: "Lo mejor y lo peor de la temporada", ic: "medalla" }],
+  eq: [
+    { k: "valor", sel: "#g-valor", t: "Valor de las plantillas", d: "Evolución día a día y la Bolsa de LaLiga", ic: "barras" },
+    { k: "perfil", sel: "#g-perfil", t: "Cómo es cada manager", d: "Perfil, estrellas y rentabilidad", ic: "persona" },
+    { k: "fichajes", sel: "#g-fich", t: "Fichajes", d: "Muertómetro, últimos movimientos y cláusulas", ic: "mercado" }],
+  cap: [
+    { k: "once", txt: "Tu once recomendado", t: "Tu once recomendado", d: "El campo con los puntos esperados de cada uno", ic: "campo" },
+    { k: "opciones", sel: "#g-capop", t: "Otras opciones", d: "Alternativas y curvas frente a frente", ic: "lista" },
+    { k: "capliga", txt: "Capitanes previstos", t: "Capitanes previstos de la liga", d: "A quién pondrá cada rival", ic: "personas" },
+    { k: "horarios", txt: "Cuándo juegan", t: "Cuándo juegan tus jugadores", d: "Día y hora de cada partido", ic: "reloj" },
+    { k: "rivales", txt: "Rivales de tus jugadores", t: "Rivales de tus jugadores", d: "Contra quién juega cada uno", ic: "vs" },
+    { k: "fiarse", sel: "#g-capfi", t: "¿Cuánto fiarse del algoritmo?", d: "Cómo ha acertado jornada a jornada", ic: "ojo" }],
+  mer: [
+    { k: "plantilla", txt: "Tu plantilla", tag: "SECTION", t: "Tu plantilla", d: "Cláusulas, riesgo y candidatos a vender", ic: "escudo" },
+    { k: "mesa", sel: "#mesa", t: "Mesa de operaciones", d: "Vende o ficha y mira cómo queda todo", ic: "mesa" },
+    { k: "pujas", sel: ":scope > details.mer-riv", t: "Tus rivales y cómo se puja", d: "Qué hace cada rival y lo que se paga", ic: "personas" }]
+};
+const CONT = { clas: "app", eq: "eq", cap: "cap", mer: "mer" };
+const PAG_T = { clas: "Clasificación", eq: "Equipos", cap: "Capitán", mer: "Mercado" };
+const sinEmoji = t => t.replace(/^[\p{Extended_Pictographic}️‍\s]+/u, "");
+let HOJA = null;   // { sec, k, nodo, desde }
+function hojaBuscar(cont, e) {
+  if (e.sel) return cont.querySelector(e.sel);
+  if (!e.txt) return null;
+  return [...cont.querySelectorAll(":scope > *, :scope > div > *")].find(n => {
+    if (e.tag && n.tagName !== e.tag) return false;
+    const h = n.tagName === "DETAILS" ? n.querySelector(":scope > summary") : n.querySelector(".gh h2, h2");
+    return h && sinEmoji(h.textContent).trim().startsWith(e.txt);
+  }) || null;
+}
+function hojasPreparar(sec) {
+  const cont = document.getElementById(CONT[sec]); if (!cont) return;
+  // títulos sin emojis decorativos (los datos los conservan)
+  cont.querySelectorAll(".gh h2, .cdet-card > summary").forEach(h => { const t = h.firstChild; if (t && t.nodeType === 3 && /^[\p{Extended_Pictographic}]/u.test(t.textContent)) t.textContent = sinEmoji(t.textContent); });
+  const filas = [];
+  (HOJAS[sec] || []).forEach(e => {
+    const n = e.pt ? null : hojaBuscar(cont, e);
+    if (n && HOJA && HOJA.sec === sec && HOJA.k === e.k && n !== HOJA.nodo) {   // se repintó con la hoja abierta
+      HOJA.nodo.remove(); HOJA.nodo = n; n.classList.remove("en-biblio"); if (n.tagName === "DETAILS") n.open = true;
+      document.querySelector("#hoja .hoja-cuerpo").appendChild(n);
+    } else if (n && !(HOJA && HOJA.nodo === n)) n.classList.add("en-biblio");
+    if (e.pt || (n && !(e.op && n.hidden))) filas.push(e);
+  });
+  let mas = cont.querySelector(":scope > .mas");
+  if (!filas.length) { if (mas) mas.remove(); return; }
+  const html = `<p class="mas-t">Más</p><ul class="mas-l">${filas.map(e => `<li><button type="button" ${e.pt ? `data-pt="${e.pt}"` : `data-hoja="${sec}:${e.k}"`}><span class="mas-i">${ico(e.ic)}</span><span><b>${esc(e.t)}</b><small>${esc(e.d)}</small></span>${ico("chev", "chev")}</button></li>`).join("")}</ul>`;
+  if (!mas) { mas = document.createElement("nav"); mas.className = "mas"; mas.setAttribute("aria-label", "Más de " + PAG_T[sec]); }
+  if (mas._firma !== html) { mas._firma = html; mas.innerHTML = html; }   // solo se rehace si cambia (si no, se perdería el foco)
+  const ancla = sec === "clas" ? cont.querySelector(":scope > #tuj") : null;
+  if (ancla) { if (ancla.nextElementSibling !== mas) ancla.after(mas); }
+  else if (!mas.isConnected || [...cont.children].slice([...cont.children].indexOf(mas) + 1).some(n => !n.classList.contains("en-biblio"))) cont.appendChild(mas);
+}
+function hojaAbrir(sec, k, desde, sinHistoria) {
+  const e = (HOJAS[sec] || []).find(x => x.k === k), cont = document.getElementById(CONT[sec]);
+  const n = e && cont && hojaBuscar(cont, e); if (!n) return;
+  if (HOJA) hojaCerrar(true);
+  let fondo = $("#hojaFondo"), h = $("#hoja");
+  if (!h) {
+    fondo = document.createElement("div"); fondo.id = "hojaFondo"; fondo.className = "hoja-fondo"; fondo.hidden = true;
+    h = document.createElement("div"); h.id = "hoja"; h.className = "hoja"; h.hidden = true;
+    h.setAttribute("role", "dialog"); h.setAttribute("aria-modal", "true"); h.setAttribute("aria-labelledby", "hojaT");
+    h.innerHTML = `<div class="hoja-cab"><button type="button" data-hoja-cierra="1" aria-label="Volver">${ico("atras")}</button><h2 id="hojaT"></h2></div><div class="hoja-cuerpo"></div>`;
+    document.body.append(fondo, h);
+  }
+  h.querySelector("#hojaT").textContent = e.t;
+  n.classList.remove("en-biblio"); if (n.tagName === "DETAILS") n.open = true;
+  h.querySelector(".hoja-cuerpo").replaceChildren(n); h.querySelector(".hoja-cuerpo").scrollTop = 0;
+  if (n.classList.contains("grupo")) grupoAjusta(h);
+  HOJA = { sec, k, nodo: n, desde: desde || document.activeElement };
+  if (!sinHistoria) history.pushState({ hoja: sec + ":" + k }, "", "#" + k);
+  fondo.hidden = h.hidden = false; document.body.classList.add("hoja-on");
+  requestAnimationFrame(() => { fondo.classList.add("abierta"); h.classList.add("abierta"); h.querySelector("[data-hoja-cierra]").focus(); });
+}
+function hojaCerrar(desdeHistoria) {
+  if (!HOJA) return;
+  const { sec, k, nodo, desde } = HOJA, cont = document.getElementById(CONT[sec]), h = $("#hoja"), fondo = $("#hojaFondo");
+  HOJA = null;
+  if (nodo.isConnected && cont) { nodo.classList.add("en-biblio"); cont.insertBefore(nodo, cont.querySelector(":scope > .mas")); }   // antes de «Más»: así la lista no se mueve y el foco no se pierde
+  h.classList.remove("abierta"); fondo.classList.remove("abierta"); document.body.classList.remove("hoja-on");
+  setTimeout(() => { if (!HOJA) { h.hidden = fondo.hidden = true; } }, 320);
+  if (!desdeHistoria && history.state && history.state.hoja) history.back();
+  hojasPreparar(sec);
+  // el foco vuelve a la fila que abrió la hoja (si la pestaña se repintó, a la fila nueva equivalente)
+  const f = desde && desde.isConnected ? desde : document.querySelector(`[data-hoja="${sec}:${k}"]`); if (f) f.focus();
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("[data-hoja]");
+  if (a) { const [s, k] = a.dataset.hoja.split(":"); hojaAbrir(s, k, a); return; }
+  if (e.target.closest && (e.target.closest("[data-hoja-cierra]") || e.target.id === "hojaFondo")) hojaCerrar();
+});
+document.addEventListener("keydown", e => {
+  if (!HOJA) return;
+  if (e.key === "Escape") { e.preventDefault(); hojaCerrar(); return; }
+  if (e.key === "Tab") {   // el foco no se escapa de la hoja
+    const f = [...$("#hoja").querySelectorAll('button,[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])')].filter(x => !x.disabled && x.offsetParent !== null);
+    if (!f.length) return; const i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  }
+});
+window.addEventListener("popstate", ev => { if (HOJA && !(ev.state && ev.state.hoja)) hojaCerrar(true); });
+// cada vez que una pestaña se repinta, se esconde lo que va en hojas y se rehace la lista «Más»
+Object.entries(CONT).forEach(([sec, id]) => {
+  const el = document.getElementById(id); if (!el) return;
+  new MutationObserver(ms => {
+    if (ms.every(m => [...m.addedNodes, ...m.removedNodes].every(n => n.nodeType !== 1 || n.classList.contains("mas") || n === (HOJA && HOJA.nodo)))) return;
+    hojasPreparar(sec); setTimeout(() => hojasPreparar(sec), 1500);
+  }).observe(el, { childList: true });
+});
+// al cambiar de pestaña se cierra la hoja; el título de la página es la pestaña
+{ const ir0 = ir; ir = function (sec) { if (HOJA) hojaCerrar(); ir0.apply(this, arguments); const t = $("#pagT"); if (t) t.textContent = PAG_T[sec] || ""; hojasPreparar(sec); }; }
+// dirección con #hoja al abrir la web (p. ej., un enlace compartido a #previa): se abre cuando la pestaña ya está pintada
+setTimeout(() => { const k = location.hash.slice(1); if (!k) return; const s = Object.keys(HOJAS).find(x => HOJAS[x].some(e => e.k === k && !e.pt));
+  if (s && s === seccion) { history.replaceState({ hoja: s + ":" + k }, "", "#" + k); hojaAbrir(s, k, null, true); } }, 4000);
+
 </script>
 </body>
 </html>
