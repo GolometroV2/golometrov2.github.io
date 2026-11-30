@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "30/11/2026 06:29",
-  "updatedAt": "2026-11-30T05:29:02Z",
+  "lastUpdated": "30/11/2026 21:03",
+  "updatedAt": "2026-11-30T20:03:57Z",
   "managers": [
     {
       "id": "8663482",
@@ -22107,8 +22107,8 @@
         ]
       },
       "8658507": {
-        "points": 25,
-        "totalPoints": 657,
+        "points": 26,
+        "totalPoints": 658,
         "position": 7,
         "playersPlayed": 10,
         "squadValue": 75919000,
@@ -22156,11 +22156,11 @@
             "name": "Carlos Romero",
             "teamId": 20,
             "pos": "DF",
-            "points": 2,
+            "points": 3,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 2,
+            "basePoints": 3,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
