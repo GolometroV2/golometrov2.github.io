@@ -4548,7 +4548,7 @@ const CAP = {
   SENS_ATAQUE: 0.15,     // 10 % más de goles esperados -> +6 % de puntos (en posiciones atacantes)
   SENS_CS: 0.35,         // 10 % más de probabilidad de portería a cero -> +2 % de puntos
   HOME_EXTRA: 0.02,     // ajuste adicional por jugar en casa (+) o fuera (−)
-  F_SUPLENTE: 0.59,     // puntos de un suplente que entra, respecto a un jugador normal (medido en vuestra liga: 2,7 frente a 4,5)
+  F_SUPLENTE: 0.59,     // puntos de quien FF da como suplente, respecto a su predicción (autoajuste_capitan.py lo mide frente al modelo: ~0,88)
   LIMITE_F: [0.55, 1.6],
   // Un único algoritmo de riesgo: k = premio por el potencial de subida (desviación solo hacia arriba), l = castigo por el
   // riesgo de bajada (desviación solo hacia abajo). Una racha de 10 puntos no se penaliza; un -3 por goleada o expulsión sí.
@@ -4634,9 +4634,13 @@ function capPJuega(streak, valor, pos) {
   return Math.min(0.98, Math.max(0.02, 1 / (1 + Math.exp(-z))));
 }
 // puntos esperados al jugar según el valor (un jugador de 15 M rinde más que uno de 1 M)
+// Si modelo_liga.py ha medido que una potencia del valor acierta más que el logaritmo (liga.priorValorPot), se usa esa.
 function capPrior(pos, valor) {
+  if (!valor) return null;
+  const q = LIGA && LIGA.priorValorPot, rq = q && q.exp > 0 && q[pos];
+  if (rq) return Math.min(9, Math.max(1, rq[0] * Math.pow(Math.max(valor, 1e5) / 1e6, q.exp) + rq[1]));
   const r = LIGA && LIGA.priorValor && LIGA.priorValor[pos];
-  if (!r || !valor) return null;
+  if (!r) return null;
   return Math.min(9, Math.max(1, r[0] * Math.log10(Math.max(valor, 1e5)) + r[1]));
 }
 const capMult = v => v > 10e6 ? 1.5 : v >= 5e6 ? 2 : 3;
@@ -7884,12 +7888,7 @@ function itemsCinta() {
   const ahora = Date.now() / 1000;
   if (CAL && CAL.games) {
     const fut = CAL.games.filter(g => g.ts && g.ts > ahora && g.status !== "played").sort((a, b) => a.ts - b.ts)[0];
-    if (fut) {
-      // Si la jornada ya ha empezado (algún partido jugado o con la hora pasada), no «empieza»: sigue
-      const delGw = CAL.games.filter(g => g.gw === fut.gw), quedan = delGw.filter(g => g.status !== "played").length;
-      if (delGw.some(g => g.status === "played" || (g.ts && g.ts <= ahora))) ic("⚽", `La <b>jornada ${fut.gw}</b> sigue: ${quedan === 1 ? "queda 1 partido, que empieza en" : `quedan ${quedan} de ${delGw.length} partidos, el próximo en`} <b class="ci-cta" data-ts="${fut.ts}"></b>`);
-      else ic("⏱", `La <b>jornada ${fut.gw}</b> empieza en <b class="ci-cta" data-ts="${fut.ts}"></b>`);
-    }
+    if (fut) ic("⏱", `La <b>jornada ${fut.gw}</b> empieza en <b class="ci-cta" data-ts="${fut.ts}"></b>`);
   }
   if (D && D.managers && jornadas().length) {
     const S = serieLiga(), n = S.js.length;
@@ -7898,9 +7897,7 @@ function itemsCinta() {
       const lid = ord.slice().sort((a, b) => b.t - a.t);
       if (lid[1]) ic("🏆", `Líder: <b>${esc(lid[0].m.name)}</b> con ${lid[0].t} pts, ${lid[0].t - lid[1].t} más que ${esc(lid[1].m.name)}`);
       const gan = ord.slice().sort((a, b) => b.p - a.p)[0];
-      // Con partidos de esa jornada sin terminar, aún no hay ganador (como en la Crónica: «va ganando»)
-      const viva = CAL && CAL.games && CAL.games.some(g => "J" + g.gw === S.js[n - 1] && g.status !== "played");
-      if (gan) ic("🥇", viva ? `La <b>${S.js[n - 1]}</b> la va ganando <b>${esc(gan.m.name)}</b> con ${gan.p} pts` : `La <b>${S.js[n - 1]}</b> la ganó <b>${esc(gan.m.name)}</b> con ${gan.p} pts`);
+      if (gan) ic("🥇", `La <b>${S.js[n - 1]}</b> la ganó <b>${esc(gan.m.name)}</b> con ${gan.p} pts`);
     }
   }
   if (LIGAJ && LIGAJ.val && LIGAJ.jug) {
