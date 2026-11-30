@@ -7884,7 +7884,12 @@ function itemsCinta() {
   const ahora = Date.now() / 1000;
   if (CAL && CAL.games) {
     const fut = CAL.games.filter(g => g.ts && g.ts > ahora && g.status !== "played").sort((a, b) => a.ts - b.ts)[0];
-    if (fut) ic("⏱", `La <b>jornada ${fut.gw}</b> empieza en <b class="ci-cta" data-ts="${fut.ts}"></b>`);
+    if (fut) {
+      // Si la jornada ya ha empezado (algún partido jugado o con la hora pasada), no «empieza»: sigue
+      const delGw = CAL.games.filter(g => g.gw === fut.gw), quedan = delGw.filter(g => g.status !== "played").length;
+      if (delGw.some(g => g.status === "played" || (g.ts && g.ts <= ahora))) ic("⚽", `La <b>jornada ${fut.gw}</b> sigue: ${quedan === 1 ? "queda 1 partido, que empieza en" : `quedan ${quedan} de ${delGw.length} partidos, el próximo en`} <b class="ci-cta" data-ts="${fut.ts}"></b>`);
+      else ic("⏱", `La <b>jornada ${fut.gw}</b> empieza en <b class="ci-cta" data-ts="${fut.ts}"></b>`);
+    }
   }
   if (D && D.managers && jornadas().length) {
     const S = serieLiga(), n = S.js.length;
@@ -7893,7 +7898,9 @@ function itemsCinta() {
       const lid = ord.slice().sort((a, b) => b.t - a.t);
       if (lid[1]) ic("🏆", `Líder: <b>${esc(lid[0].m.name)}</b> con ${lid[0].t} pts, ${lid[0].t - lid[1].t} más que ${esc(lid[1].m.name)}`);
       const gan = ord.slice().sort((a, b) => b.p - a.p)[0];
-      if (gan) ic("🥇", `La <b>${S.js[n - 1]}</b> la ganó <b>${esc(gan.m.name)}</b> con ${gan.p} pts`);
+      // Con partidos de esa jornada sin terminar, aún no hay ganador (como en la Crónica: «va ganando»)
+      const viva = CAL && CAL.games && CAL.games.some(g => "J" + g.gw === S.js[n - 1] && g.status !== "played");
+      if (gan) ic("🥇", viva ? `La <b>${S.js[n - 1]}</b> la va ganando <b>${esc(gan.m.name)}</b> con ${gan.p} pts` : `La <b>${S.js[n - 1]}</b> la ganó <b>${esc(gan.m.name)}</b> con ${gan.p} pts`);
     }
   }
   if (LIGAJ && LIGAJ.val && LIGAJ.jug) {
