@@ -137,7 +137,9 @@ def main():
             terminada = j["status"] == "finished"
             if terminada:
                 previos = partidos_previos.get(j["id"])
-                if previos and all(g.get("gh") is not None for g in previos):
+                # Completa = todos con goles y ninguno guardado «en juego»: un partido leído
+                # mientras se jugaba tiene goles (p. ej. 0-0) y, si no, se quedaba «playing» para siempre.
+                if previos and all(g.get("gh") is not None and g.get("status") != "playing" for g in previos):
                     partidos.extend(previos)   # ya la teníamos completa
                     continue
             else:
