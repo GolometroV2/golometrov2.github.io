@@ -1674,6 +1674,8 @@ body.wr-abierto{overflow:hidden}
 .ch-kpi.ch-kpi2{grid-template-columns:1fr 1fr}
 .jugada .mh{margin:6px 0 0}
 .esc-l:not(.todo)>li:nth-child(n+7){display:none}
+.cq>span.esc-pts{display:block;white-space:normal;line-height:1.35}.cq>span.esc-pts.up{color:var(--pos)}.cq>span.esc-pts b{font-size:inherit;color:var(--txt)}
+.esc-peor{margin:0 0 10px;padding:10px 12px;border-radius:var(--r-m);background:var(--panel2);border-left:3px solid var(--acc);font-size:13.5px;line-height:1.45}
 .mer-resto{margin-top:10px}
 /* Grupos con pestañas */
 .g-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px 12px;padding:2px 4px}
@@ -5885,6 +5887,10 @@ function bloqueEscudo(r) {
   const maxPag = Math.max(0, ...cl.map(c => c.precio || 0)) || Infinity;
   cl.forEach(c => { porC[c.aId] = (porC[c.aId] || 0) + 1; });
   const quien = Object.entries(porC).filter(([id]) => id !== String(m.id)).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => `${esc(((E.managers || []).find(x => String(x.id) === id) || {}).name || "?")} (${n})`);
+  // lo que perdería tu once de la próxima jornada sin cada jugador (mismos puntos esperados que la Mesa de operaciones)
+  const espDe = x => x.c && x.c.score > -Infinity && x.c.esp > 0 ? x.c.esp : 0;
+  const todos = d.mios.map(x => ({ id: String(x.p.id), pos: x.p.pos, esp: espDe(x) })), conPts = todos.some(x => x.esp > 0), base = conPts ? mesaOnce(todos) : 0;
+  const pierdeDe = id => conPts ? Math.max(0, base - mesaOnce(todos.filter(x => x.id !== String(id)))) : null;
   const L = m.players.filter(p => p.clause && p.value).map(p => {
     const adq = capTsMadrid(p.acquired), libre = adq ? adq + PLAN.PROTEGIDO_DIAS * 86400 : 0;
     const s = (p.streak || []).filter(capNum).slice(-3), forma = Math.min(11, s.length ? s.reduce((a, b) => a + b, 0) / s.length : 0), g = planG(p);
@@ -5894,20 +5900,28 @@ function bloqueEscudo(r) {
     const V = p.value, Vh = V >= 1e6 ? planProyectar(V, g, h) : V, pag = pagado(p.id), B = Math.max(V, pag || 0), nivel = p.clause / B;
     const Ch = Math.max(p.clause, nivel * Vh), margen = Ch - 1.05 * Vh, c = d.esp2[String(p.id)];
     const sube = (Math.round(nivel * 2) / 2 + 0.5), coste = PLAN.BLINDAJE * 0.5 * B;
-    return { p, pd, pP, V, Vh, B, nivel, Ch, margen, c, protegido: libre > ahora ? libre : null, sube, coste, compensa: pP > PLAN.BLINDAJE, caro: caro < 1 };
-  }).sort((a, b) => b.pP - a.pP);
+    const pierde = pierdeDe(p.id), compensa = pP > PLAN.BLINDAJE;
+    // pieza de tu once con riesgo de verdad: subir la cláusula no compensa en dinero, pero sí si no tiene recambio
+    const clave = !compensa && !(libre > ahora) && pierde != null && pierde >= ESC_CLAVE_PTS && pP >= 0.1;
+    return { p, pd, pP, V, Vh, B, nivel, Ch, margen, c, protegido: libre > ahora ? libre : null, sube, coste, compensa, caro: caro < 1, pierde, dolor: pierde == null ? 0 : pP * pierde, clave };
+  }).sort((a, b) => escOrden === "dolor" && conPts ? b.dolor - a.dolor || b.pP - a.pP : b.pP - a.pP);
   if (!L.length) return "";
+  const peor = conPts ? L.filter(x => x.dolor >= 0.1).sort((a, b) => b.dolor - a.dolor)[0] : null;
+  const ptsTxt = x => x.pierde == null ? "" : x.pierde >= 0.3 ? `<span class="esc-pts">⚽ sin él tu once de la J${P.despues.gw} pierde <b>${nf1.format(x.pierde)} pts</b></span>` : `<span class="esc-pts">⚽ no le hace falta a tu once de la J${P.despues.gw}</span>`;
   const tono = x => x.pP >= 0.25 ? "dn" : x.pP >= 0.12 ? "" : "up";
   const filas = L.map(x => `<li class="crow" data-ficha="${esc(x.p.id)}">${cara(x.p.id, x.p.name, x.p.teamId, 36)}<span class="cq"><b>${esc(x.p.short || x.p.name)}</b>
       <span>${merEur(x.V)} → <b class="${x.Vh >= x.V ? "up" : "dn"}">${merEur(x.Vh)}</b></span><span>cláusula ${merEur(x.p.clause)} (${Math.round(x.nivel * 100)} %)</span>
-      ${x.protegido ? `<span>🔒 protegido hasta el ${esc(dia(x.protegido))}</span>` : ""}${x.margen < 0 ? `<span class="dn">si te lo clausulan te faltan ${merEur(-x.margen)} para fichar uno igual</span>` : ""}${x.compensa ? `<span class="up">sube la cláusula al ${Math.round(x.sube * 100)} % (${merEur(x.coste)}): compensa</span>` : ""}</span>
+      ${x.protegido ? `<span>🔒 protegido hasta el ${esc(dia(x.protegido))}</span>` : ""}${x.margen < 0 ? `<span class="dn">si te lo clausulan te faltan ${merEur(-x.margen)} para fichar uno igual</span>` : ""}${ptsTxt(x)}${x.compensa ? `<span class="up esc-pts">sube la cláusula al ${Math.round(x.sube * 100)} % (${merEur(x.coste)}): compensa</span>` : ""}${x.clave ? `<span class="up esc-pts">pieza de tu once: si no tiene recambio, sube la cláusula al ${Math.round(x.sube * 100)} % (${merEur(x.coste)})</span>` : ""}</span>
       <span class="cr"><b class="${tono(x)}">${pc(x.pP)}</b><small>riesgo</small></span></li>`).join("");
   const alto = L.filter(x => x.pP >= 0.15).length;
   return `<section class="card"><div class="gh"><h2>🛡️ Tu plantilla</h2></div>
     <p class="note" style="margin:0 0 8px">Lo que valdrá cada jugador en la víspera de la J${P.despues.gw} y, a la derecha, el riesgo de que te lo clausulen antes${alto ? ` (${alto} con más del 15 %)` : ""}${quien.length ? `. Los que más clausulan: ${quien.join(", ")}` : ""}.</p>
+    ${peor ? `<p class="esc-peor">El que más te dolería perder: <b>${esc(peor.p.short || peor.p.name)}</b>: ${pc(peor.pP)} de riesgo y tu once perdería ${nf1.format(peor.pierde)} pts.</p>` : ""}
+    ${conPts ? `<div class="seg seg2" role="group" aria-label="Cómo ordenar tu plantilla">${[["riesgo", "Más riesgo"], ["dolor", "Más te dolería"]].map(([k, t]) => `<button data-esco="${k}" class="${escOrden === k ? "on" : ""}" aria-pressed="${escOrden === k}">${t}</button>`).join("")}</div>` : ""}
     <ul class="clist esc-l${escTodo ? " todo" : ""}">${filas}</ul>
-    ${L.length > 6 ? `<p style="text-align:center;margin:8px 0 0"><button class="btn-ghost" data-esct="1">${escTodo ? "Ver solo los 6 con más riesgo" : `Ver toda la plantilla (${L.length})`}</button></p>` : ""}
+    ${L.length > 6 ? `<p style="text-align:center;margin:8px 0 0"><button class="btn-ghost" data-esct="1">${escTodo ? `Ver solo los 6 ${escOrden === "dolor" && conPts ? "que más te dolerían" : "con más riesgo"}` : `Ver toda la plantilla (${L.length})`}</button></p>` : ""}
     <details class="cdet"><summary>Cómo se calcula</summary><p class="note">${isFinite(maxPag) ? `La cláusula más cara pagada en el último mes fue de ${merEur(maxPag)}: a las que la superan se les baja el riesgo, porque no hay tanto dinero suelto. ` : ""}Con la cláusula al 150 % casi siempre te pagan más de lo que vale el jugador: el riesgo de verdad es perder sus puntos. Subir medio tramo (+50 % de la base) cuesta el 20 % de la base y solo compensa en dinero si el riesgo pasa del 40 %; además, en esta liga una cláusula más alta no ha frenado los clausulazos (se pagaron cláusulas del 200 %). Súbela solo en jugadores que no podrías reemplazar.</p>
+    <p class="note">«Tu once perdería» compara el mejor once posible para la próxima jornada con y sin ese jugador, con los mismos puntos esperados que el Capitán y la Mesa de operaciones: si tiene un suplente casi igual, pierde poco. «Más te dolería» ordena por riesgo × esos puntos. Se marca como pieza de tu once a quien tiene al menos un 10 % de riesgo y quitaría ${nf1.format(ESC_CLAVE_PTS)} pts o más.</p>
     <p class="note">Calibrado con los 15 clausulazos del 22/10 al 05/11: 13 fueron a jugadores del 40 % con más riesgo según este cálculo y ninguno al 40 % con menos. Son pocos casos: tómalo como una señal, no como una certeza.</p></details></section>`;
 }
 function bloqueLeerRivales(r) {
@@ -5976,7 +5990,8 @@ GRUPO_OBS.observe(document.documentElement, { subtree: true, childList: true, at
 // 1 Tu jugada de hoy (bloqueJugada) · 2 Libres de hoy con filtros (bloqueLibres) · 3 Tu plantilla (bloqueEscudo)
 // 4 Mesa de operaciones, plegada (bloqueMesa) · 5 Tus rivales y cómo se puja, plegado (bloqueRivalesMer).
 // La plantilla elegida y el saldo van una sola vez, en la cabecera, y valen para toda la pestaña.
-let merMan = null, merFiltro = "todos", escTodo = false;
+let merMan = null, merFiltro = "todos", escTodo = false, escOrden = "riesgo";
+const ESC_CLAVE_PTS = 1.5;   // puntos que perdería el once para llamar a un jugador «pieza de tu once»
 const MER_ORDEN = { imperdible: 0, top: 1, bueno: 2, favorable: 3, inversion: 4, normal: 5, evitar: 6 };
 function bloqueLibres(r, mejor) {
   const pt = paraTiDatos(r) || [], inv = invDatos(r), nom = ((E && E.managers || []).find(m => m.id === merMan) || {}).name || "";
@@ -6007,6 +6022,7 @@ function bloqueRivalesMer(r) {
   return `<details class="card cdet-card mer-riv"><summary class="sumh">🕵️ Tus rivales y cómo se puja</summary>${a}${b}${c}</details>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-esct]"); if (b) { escTodo = !escTodo; pintarMercado(); } });
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-esco]"); if (!b || b.dataset.esco === escOrden) return; escOrden = b.dataset.esco; pintarMercado(); });
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-mf]"); if (!b || b.dataset.mf === merFiltro) return; merFiltro = b.dataset.mf; pintarMercado(); });
 function pintarMercado() {
   const cont = $("#mer");
