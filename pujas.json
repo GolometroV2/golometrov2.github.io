@@ -1,7 +1,31 @@
 {
-"updatedAt": "2026-11-29T04:03:35Z",
+"updatedAt": "2026-12-01T04:03:19Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-01T04:03:19Z",
+"playerId": "4947927",
+"name": "Youssouf Fofana",
+"from": null,
+"to": "8664919",
+"tipo": "mercado",
+"valor": 9660000,
+"listado": 9516000,
+"precio": 9699000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-01T04:03:19Z",
+"playerId": "70935",
+"name": "Jorge Salinas",
+"from": null,
+"to": "8664919",
+"tipo": "mercado",
+"valor": 1674000,
+"listado": 1700000,
+"precio": 1766000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-11-29T04:03:35Z",
 "playerId": "55664",
