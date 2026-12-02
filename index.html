@@ -6413,11 +6413,14 @@ function datosCapGanar(r) {
 function bloqueCapGanar(r) {
   let d = null; try { d = datosCapGanar(r); } catch (e) { return ""; }
   if (!d || d.res.length < 2) return "";
-  const best = d.res[0], porMedia = d.res.slice().sort((a, b) => b.media - a.media)[0];
+  const top = d.res[0], porMedia = d.res.slice().sort((a, b) => b.media - a.media)[0];
+  // Menos de 1 punto de diferencia en 3.000 jornadas simuladas es ruido: entonces manda el que más puntos da de media
+  const best = top.pG - porMedia.pG < 0.01 ? porMedia : top;
+  const lista = [best, ...d.res.filter(x => x !== best)];
   const mx = Math.max(...d.res.map(x => x.pG), 0.01), verLider = d.res.some(x => x.pL >= 0.01);
   const nom = c => esc(c.p.short || c.p.name);
   let frase;
-  if (best.c === porMedia.c) frase = `${nom(best.c)} es también el que más opciones te da de ganar la jornada: ${pc(best.pG)}.`;
+  if (best.c === porMedia.c) frase = `${nom(best.c)} es también el que más opciones te da de ganar la jornada: ${pc(best.pG)}${top !== best ? ` (prácticamente igual que ${nom(top.c)})` : ""}.`;
   else {
     const por = [];
     if (best.p90 - best.media > porMedia.p90 - porMedia.media + 1) por.push("puede dispararse más");
@@ -6427,10 +6430,10 @@ function bloqueCapGanar(r) {
   const fila = x => `<li class="cg${x === best ? " on" : ""}">${cara(x.c.p.id, x.c.p.name, x.c.p.teamId, 38)}
       <span class="cg-c"><span class="cg-t"><b>${nom(x.c)}${x.actual ? ` <span class="cg-tag">recomendado</span>` : ""}</b><em>${pc(x.pG)}</em></span>
         <span class="cg-b"><i style="width:${(x.pG / mx * 100).toFixed(1)}%"></i></span>
-        <small>×${coma(x.c.m)} · tu equipo saca ≈ ${Math.round(x.media)} pts (entre ${x.p10} y ${x.p90}) · ${x.mismos ? `${x.mismos} de su equipo en los onces rivales` : "ningún rival tiene jugadores de su equipo"}${verLider ? ` · líder tras la jornada ${pc(x.pL)}` : ""}</small></span></li>`;
+        <small>×${coma(x.c.m)} · tu equipo saca ≈ ${Math.round(x.media)} pts (entre ${Math.round(x.p10)} y ${Math.round(x.p90)}) · ${x.mismos ? `${x.mismos} de su equipo en los onces rivales` : "ningún rival tiene jugadores de su equipo"}${verLider ? ` · líder tras la jornada ${pc(x.pL)}` : ""}</small></span></li>`;
   return `<details class="card cdet-card" open><summary class="sumh">Para ganar la jornada</summary>
     <p class="note" style="margin:6px 0 10px">Eres el ${d.pos}.º favorito de ${d.n}. ${frase}</p>
-    <ul class="cgl">${d.res.map(fila).join("")}</ul>
+    <ul class="cgl">${lista.map(fila).join("")}</ul>
     <p class="note">3.000 jornadas simuladas con el mejor once de cada manager, cambiando solo tu capitán. Los jugadores de un mismo partido suben y bajan a la vez (goles a favor y en contra), como se mide en toda la liga. Entre paréntesis, tu peor y tu mejor jornada típicas (1 de cada 10).</p></details>`;
 }
 
