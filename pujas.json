@@ -1,7 +1,55 @@
 {
-"updatedAt": "2026-12-01T04:03:19Z",
+"updatedAt": "2026-12-02T04:00:50Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-02T04:00:50Z",
+"playerId": "24742",
+"name": "Dani Cárdenas",
+"from": null,
+"to": "8663482",
+"tipo": "mercado",
+"valor": 160000,
+"listado": 160000,
+"precio": null,
+"clausulaMinima": true
+},
+{
+"ts": "2026-12-02T04:00:50Z",
+"playerId": "7024",
+"name": "Fede Valverde",
+"from": null,
+"to": "8663482",
+"tipo": "mercado",
+"valor": 15263000,
+"listado": 15263000,
+"precio": 18500000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-02T04:00:50Z",
+"playerId": "25867",
+"name": "Antonio Blanco",
+"from": null,
+"to": "8664914",
+"tipo": "mercado",
+"valor": 5781000,
+"listado": 5781000,
+"precio": 6425000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-02T04:00:50Z",
+"playerId": "55966",
+"name": "Adrià Altimira",
+"from": null,
+"to": "8664914",
+"tipo": "mercado",
+"valor": 1212000,
+"listado": 1212000,
+"precio": 1598888,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-01T04:03:19Z",
 "playerId": "4947927",
