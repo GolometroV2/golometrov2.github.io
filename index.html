@@ -645,6 +645,17 @@ li[data-ficha]:hover{background:color-mix(in srgb,var(--panel2) 50%,transparent)
 .og-ley{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px;font-size:11.5px;color:var(--mut)}
 .og-ley span{display:inline-flex;align-items:center;gap:5px}
 .og-ley i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.og-gol>li{display:block}
+.og-d>summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;min-height:44px;border-radius:var(--r-m)}
+.og-d>summary::-webkit-details-marker{display:none}
+.og-d>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.og-chev{width:8px;height:8px;flex:none;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px 2px;transition:transform var(--motion-150,150ms) ease-out}
+.og-d[open] .og-chev{transform:rotate(225deg);margin-bottom:-4px}
+.og-gl{list-style:none;margin:6px 0 2px 44px;padding:0 10px;background:var(--panel2);border-radius:var(--r-m)}
+.og-gl .crow{cursor:pointer;min-height:44px}
+.og-gl .cq>span{display:block;white-space:normal;font-size:12px;color:var(--mut)}
+.og-pos{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+@media (prefers-reduced-motion:reduce){.og-chev{transition:none}}
 .og-res{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
 .og-res b{color:var(--txt)}
 .og-cap{background:repeating-linear-gradient(45deg,var(--acc) 0 3px,transparent 3px 5px);box-shadow:inset 0 0 0 1px var(--acc)}
@@ -3168,15 +3179,20 @@ window.addEventListener("resize", () => { if (PRON && $("#pfSvg")) pronPinta(); 
 // «Goles»: goles que marcaron sus jugadores mientras estaban en su once (Mister los da por línea en goalsByPos;
 // si faltara, se suman los goles de cada jugador alineado). Los del banquillo no cuentan. Estadístico, sin PIN.
 let origenModo = "pts";
+const origenAbiertos = new Set();     // managers con la lista de goleadores abierta (sobrevive a repintar)
 function pintarOrigen() {
   const cont = $("#origen");
   if (!cont) return;
   const js = jsVista(), goles = origenModo === "gol";
   const POSC = { PT: "var(--pt)", DF: "var(--df)", MC: "var(--mc)", DL: "var(--dl)" };
   const filas = D.managers.map((m, i) => {
-    const s = { PT: 0, DF: 0, MC: 0, DL: 0, CAP: 0 };
+    const s = { PT: 0, DF: 0, MC: 0, DL: 0, CAP: 0 }, gol = {};
     js.forEach(j => { const x = (D.matchdays[j] || {})[m.id]; if (!x) return;
       if (goles) {
+        // Quién los marcó: cada jugador alineado con gol, con las jornadas en que marcó
+        (x.players || []).forEach(p => { if (!(p.goals > 0)) return;
+          const g = gol[p.id] || (gol[p.id] = { id: p.id, name: p.name, pos: p.pos, teamId: p.teamId, n: 0, js: [] });
+          g.n += p.goals; g.js.push(p.goals > 1 ? `J${j.slice(1)} (${p.goals})` : `J${j.slice(1)}`); });
         const g = x.goalsByPos;
         if (g) ["PT", "DF", "MC", "DL"].forEach(k => s[k] += g[k] || 0);
         else (x.players || []).forEach(p => { if (s[p.pos] != null) s[p.pos] += p.goals || 0; });
@@ -3185,7 +3201,8 @@ function pintarOrigen() {
       (x.players || []).forEach(p => { const base = p.basePoints ?? p.points ?? 0; if (s[p.pos] != null) s[p.pos] += base; });
       s.CAP += (x.captain || {}).bonus || 0; });
     const tot = s.PT + s.DF + s.MC + s.DL + s.CAP;
-    return { m, i, s, tot };
+    const ord = { DL: 0, MC: 1, DF: 2, PT: 3 };
+    return { m, i, s, tot, gl: Object.values(gol).sort((a, b) => b.n - a.n || ord[a.pos] - ord[b.pos] || a.name.localeCompare(b.name)) };
   }).sort((a, b) => b.tot - a.tot || b.s.DL - a.s.DL);
   const mx = Math.max(1, ...filas.map(f => f.tot));
   const seg = (v, c, t) => v > 0 ? `<i style="width:${(v / mx * 100).toFixed(2)}%;background:${c}" title="${t}: ${v}"></i>` : "";
@@ -3204,10 +3221,18 @@ function pintarOrigen() {
     <p class="note" style="margin:0 0 10px">${periodo}: ${goles ? "goles que marcaron sus " + lineas.map(([, t]) => t.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " y $1") + " mientras los tenía en el once (los del banquillo no cuentan)." : "puntos de sus porteros, defensas, medios y delanteros, y el extra del capitán."}</p>
     ${sinGoles ? `<p class="note">Todavía no ha marcado nadie en ${vista === "General" ? "la temporada" : "este periodo"}.</p>` : `
     <div class="og-ley">${lineas.map(([k, t]) => `<span><i style="background:${POSC[k]}"></i>${t}</span>`).join("")}${goles ? "" : `<span><i class="og-cap"></i>Capitán</span>`}</div>
-    <ul class="og">${filas.map(f => `<li>${avatar(f.m, f.i)}<span class="pq"><b>${esc(f.m.name)}</b><span class="og-b">${lineas.map(([k, t]) => seg(f.s[k], POSC[k], t)).join("")}${goles ? "" : seg(f.s.CAP, "repeating-linear-gradient(45deg,var(--acc) 0 4px,transparent 4px 7px)", "Capitán")}</span>
-      <small>${lineas.map(([k]) => `${k} ${f.s[k]}`).join(" · ")}${goles ? "" : ` · capitán +${f.s.CAP}`}</small></span><span class="pp" style="font-size:16px">${f.tot}</span></li>`).join("")}</ul>
+    ${goles ? `<p class="note" style="margin:0 0 10px">Toca un manager para ver quién marcó cada gol.</p>` : ""}
+    <ul class="og${goles ? " og-gol" : ""}">${filas.map(f => { const fila = `${avatar(f.m, f.i)}<span class="pq"><b>${esc(f.m.name)}</b><span class="og-b">${lineas.map(([k, t]) => seg(f.s[k], POSC[k], t)).join("")}${goles ? "" : seg(f.s.CAP, "repeating-linear-gradient(45deg,var(--acc) 0 4px,transparent 4px 7px)", "Capitán")}</span>
+      <small>${lineas.map(([k]) => `${k} ${f.s[k]}`).join(" · ")}${goles ? "" : ` · capitán +${f.s.CAP}`}</small></span><span class="pp" style="font-size:16px">${f.tot}</span>`;
+      if (!goles || !f.gl.length) return `<li>${fila}</li>`;
+      return `<li><details class="og-d" data-ogm="${esc(f.m.id)}"${origenAbiertos.has(String(f.m.id)) ? " open" : ""}><summary aria-label="${esc(f.m.name)}: ${n(f.tot)}. Ver goleadores">${fila}<span class="og-chev" aria-hidden="true"></span></summary>
+        <ul class="og-gl">${f.gl.map(g => `<li class="crow" data-ficha="${esc(g.id)}">${cara(g.id, g.name, g.teamId, 34)}<span class="cq"><b>${esc(g.name)}</b><span><i class="og-pos" style="background:${POSC[g.pos] || "var(--mut)"}"></i>${esc(({ PT: "Portero", DF: "Defensa", MC: "Medio", DL: "Delantero" })[g.pos] || g.pos)} · ${g.js.join(", ")}</span></span><span class="pp" style="font-size:15px">${g.n}</span></li>`).join("")}</ul></details></li>`; }).join("")}</ul>
     ${resumen ? `<p class="note" style="margin:12px 0 4px">Quién tiene más goles de cada línea:</p><ul class="og-res">${resumen}</ul>` : ""}`}`;
 }
+document.addEventListener("toggle", e => {
+  const d = e.target; if (!d.matches || !d.matches("details[data-ogm]")) return;
+  origenAbiertos[d.open ? "add" : "delete"](d.dataset.ogm);
+}, true);
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("[data-og]"); if (!b || b.dataset.og === origenModo) return;
   origenModo = b.dataset.og; pintarOrigen();
