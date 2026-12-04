@@ -645,6 +645,8 @@ li[data-ficha]:hover{background:color-mix(in srgb,var(--panel2) 50%,transparent)
 .og-ley{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px;font-size:11.5px;color:var(--mut)}
 .og-ley span{display:inline-flex;align-items:center;gap:5px}
 .og-ley i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.og-res{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.og-res b{color:var(--txt)}
 .og-cap{background:repeating-linear-gradient(45deg,var(--acc) 0 3px,transparent 3px 5px);box-shadow:inset 0 0 0 1px var(--acc)}
 .vivo-d{font-style:normal;color:var(--red);font-size:10px;vertical-align:2px;animation:latido 2s ease-in-out infinite}
 .cl2 .cq>span.cl2-g{font-size:11.5px;white-space:normal;line-height:1.3;color:var(--mut)}
@@ -3161,28 +3163,56 @@ document.addEventListener("input", e => {
 });
 window.addEventListener("resize", () => { if (PRON && $("#pfSvg")) pronPinta(); });
 
-/* ---------- De dónde salen los puntos de cada manager (por posición, con capitán aparte) ---------- */
+/* ---------- De dónde salen los puntos (o los goles) de cada manager, por línea ---------- */
+// «Puntos»: puntos de sus porteros, defensas, medios y delanteros, con el extra del capitán aparte.
+// «Goles»: goles que marcaron sus jugadores mientras estaban en su once (Mister los da por línea en goalsByPos;
+// si faltara, se suman los goles de cada jugador alineado). Los del banquillo no cuentan. Estadístico, sin PIN.
+let origenModo = "pts";
 function pintarOrigen() {
   const cont = $("#origen");
   if (!cont) return;
-  const js = jsVista();
+  const js = jsVista(), goles = origenModo === "gol";
   const POSC = { PT: "var(--pt)", DF: "var(--df)", MC: "var(--mc)", DL: "var(--dl)" };
   const filas = D.managers.map((m, i) => {
     const s = { PT: 0, DF: 0, MC: 0, DL: 0, CAP: 0 };
     js.forEach(j => { const x = (D.matchdays[j] || {})[m.id]; if (!x) return;
+      if (goles) {
+        const g = x.goalsByPos;
+        if (g) ["PT", "DF", "MC", "DL"].forEach(k => s[k] += g[k] || 0);
+        else (x.players || []).forEach(p => { if (s[p.pos] != null) s[p.pos] += p.goals || 0; });
+        return;
+      }
       (x.players || []).forEach(p => { const base = p.basePoints ?? p.points ?? 0; if (s[p.pos] != null) s[p.pos] += base; });
       s.CAP += (x.captain || {}).bonus || 0; });
     const tot = s.PT + s.DF + s.MC + s.DL + s.CAP;
     return { m, i, s, tot };
-  }).sort((a, b) => b.tot - a.tot);
+  }).sort((a, b) => b.tot - a.tot || b.s.DL - a.s.DL);
   const mx = Math.max(1, ...filas.map(f => f.tot));
   const seg = (v, c, t) => v > 0 ? `<i style="width:${(v / mx * 100).toFixed(2)}%;background:${c}" title="${t}: ${v}"></i>` : "";
-  cont.innerHTML = `<div class="gh"><h2>¿De dónde salen los puntos?</h2></div>
-    <p class="note" style="margin:0 0 10px">${vista === "General" ? "Toda la temporada" : vista === "Ult3" ? "Últimas 3 jornadas" : "Jornada " + esc(vista.slice(1))}: puntos de sus porteros, defensas, medios y delanteros, y el extra del capitán.</p>
-    <div class="og-ley">${[["PT", "Porteros"], ["DF", "Defensas"], ["MC", "Medios"], ["DL", "Delanteros"]].map(([k, t]) => `<span><i style="background:${POSC[k]}"></i>${t}</span>`).join("")}<span><i class="og-cap"></i>Capitán</span></div>
-    <ul class="og">${filas.map(f => `<li>${avatar(f.m, f.i)}<span class="pq"><b>${esc(f.m.name)}</b><span class="og-b">${seg(f.s.PT, POSC.PT, "Porteros")}${seg(f.s.DF, POSC.DF, "Defensas")}${seg(f.s.MC, POSC.MC, "Medios")}${seg(f.s.DL, POSC.DL, "Delanteros")}${seg(f.s.CAP, "repeating-linear-gradient(45deg,var(--acc) 0 4px,transparent 4px 7px)", "Capitán")}</span>
-      <small>PT ${f.s.PT} · DF ${f.s.DF} · MC ${f.s.MC} · DL ${f.s.DL} · capitán +${f.s.CAP}</small></span><span class="pp" style="font-size:16px">${f.tot}</span></li>`).join("")}</ul>`;
+  const periodo = vista === "General" ? "Toda la temporada" : vista === "Ult3" ? "Últimas 3 jornadas" : "Jornada " + esc(vista.slice(1));
+  const conPT = !goles || filas.some(f => f.s.PT > 0);
+  const lineas = [["PT", "Porteros"], ["DF", "Defensas"], ["MC", "Medios"], ["DL", "Delanteros"]].filter(([k]) => k !== "PT" || conPT);
+  const n = v => `${v} ${v === 1 ? "gol" : "goles"}`;
+  // Debajo, quién tiene más goles de cada línea (si hay empate, se nombran todos)
+  const lider = k => { const top = Math.max(...filas.map(f => f.s[k])); if (top <= 0) return "";
+    const q = filas.filter(f => f.s[k] === top).map(f => `<b>${esc(f.m.name)}</b>`);
+    return `${q.length > 1 ? q.slice(0, -1).join(", ") + " y " + q[q.length - 1] : q[0]} (${n(top)})`; };
+  const resumen = goles ? lineas.filter(([k]) => k !== "PT").map(([k, t]) => { const l = lider(k); return l ? `<li>${t}: ${l}</li>` : ""; }).join("") : "";
+  const sinGoles = goles && filas.every(f => f.tot === 0);
+  cont.innerHTML = `<div class="gh"><h2>${goles ? "¿De dónde salen los goles?" : "¿De dónde salen los puntos?"}</h2></div>
+    <div class="seg seg2" role="group" aria-label="Qué contar"><button data-og="pts" class="${goles ? "" : "on"}" aria-pressed="${!goles}">Puntos</button><button data-og="gol" class="${goles ? "on" : ""}" aria-pressed="${goles}">Goles</button></div>
+    <p class="note" style="margin:0 0 10px">${periodo}: ${goles ? "goles que marcaron sus " + lineas.map(([, t]) => t.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " y $1") + " mientras los tenía en el once (los del banquillo no cuentan)." : "puntos de sus porteros, defensas, medios y delanteros, y el extra del capitán."}</p>
+    ${sinGoles ? `<p class="note">Todavía no ha marcado nadie en ${vista === "General" ? "la temporada" : "este periodo"}.</p>` : `
+    <div class="og-ley">${lineas.map(([k, t]) => `<span><i style="background:${POSC[k]}"></i>${t}</span>`).join("")}${goles ? "" : `<span><i class="og-cap"></i>Capitán</span>`}</div>
+    <ul class="og">${filas.map(f => `<li>${avatar(f.m, f.i)}<span class="pq"><b>${esc(f.m.name)}</b><span class="og-b">${lineas.map(([k, t]) => seg(f.s[k], POSC[k], t)).join("")}${goles ? "" : seg(f.s.CAP, "repeating-linear-gradient(45deg,var(--acc) 0 4px,transparent 4px 7px)", "Capitán")}</span>
+      <small>${lineas.map(([k]) => `${k} ${f.s[k]}`).join(" · ")}${goles ? "" : ` · capitán +${f.s.CAP}`}</small></span><span class="pp" style="font-size:16px">${f.tot}</span></li>`).join("")}</ul>
+    ${resumen ? `<p class="note" style="margin:12px 0 4px">Quién tiene más goles de cada línea:</p><ul class="og-res">${resumen}</ul>` : ""}`}`;
 }
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-og]"); if (!b || b.dataset.og === origenModo) return;
+  origenModo = b.dataset.og; pintarOrigen();
+  const nb = document.querySelector(`[data-og="${origenModo}"]`); if (nb) nb.focus();
+});
 
 /* ---------- Altibajos: cómo de regular es cada manager (puntos de cada jornada en una línea) ---------- */
 // Una fila por manager con un punto por jornada sobre la misma escala para todos, la mediana marcada y la mejor y la peor
@@ -8472,7 +8502,7 @@ function pintar() {
     ${htmlGrupo("cara", "⚔️ Cara a cara", [["duelo", "Duelo"], ["mat", "Todos contra todos"], ["ligad", "Liga de duelos"]])}
     <section class="card" id="comp"></section>
     ${htmlGrupo("capi", "🎖️ Capitanes", [["caps", "De la temporada"], ["sincap", "¿Y sin capitán?"]])}
-    ${htmlGrupo("juego", "🧩 Cómo juega cada uno", [["origen", "Puntos por línea"], ["clubes", "Clubes"], ["form", "Formaciones"], ["rota", "Rotación"], ["plan", "Plantones"]])}
+    ${htmlGrupo("juego", "🧩 Cómo juega cada uno", [["origen", "Por línea"], ["clubes", "Clubes"], ["form", "Formaciones"], ["rota", "Rotación"], ["plan", "Plantones"]])}
     ${htmlGrupo("recs", "🏆 Récords y premios", [["recs", "Récords"], ["premios", "Premios"], ["alti", "Altibajos"], ["rach", "Rachas"]])}`;
   cuentaPuntosFilas(); cuentaPodio(); pintarCinta(); if (!LIGAJ) setTimeout(cargarLigaJ, 1500);
   pintarPrevia();
