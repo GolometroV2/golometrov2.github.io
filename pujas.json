@@ -1,7 +1,19 @@
 {
-"updatedAt": "2026-12-03T04:03:58Z",
+"updatedAt": "2026-12-04T04:01:47Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-04T04:01:47Z",
+"playerId": "52189",
+"name": "Ayoze Pérez",
+"from": null,
+"to": "10303392",
+"tipo": "mercado",
+"valor": 5872000,
+"listado": 5923000,
+"precio": 5952000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-03T04:03:58Z",
 "playerId": "1751425",
