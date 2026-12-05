@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "05/12/2026 17:33",
-  "updatedAt": "2026-12-05T16:33:39Z",
+  "lastUpdated": "05/12/2026 17:35",
+  "updatedAt": "2026-12-05T16:35:32Z",
   "managers": [
     {
       "id": "8663482",
@@ -22395,7 +22395,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 59,
+            "minutes": 60,
             "goalsConceded": 0
           },
           {
@@ -22449,7 +22449,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 59,
+            "minutes": 60,
             "goalsConceded": 0
           },
           {
@@ -22831,7 +22831,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 59,
+            "minutes": 60,
             "goalsConceded": 2
           },
           {
@@ -23076,7 +23076,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 59,
+            "minutes": 60,
             "goalsConceded": 0
           },
           {
@@ -23429,7 +23429,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 59,
+            "minutes": 60,
             "goalsConceded": 2
           },
           {
@@ -23471,8 +23471,8 @@
         ]
       },
       "8663482": {
-        "points": 7,
-        "totalPoints": 811,
+        "points": 6,
+        "totalPoints": 810,
         "position": 6,
         "playersPlayed": 2,
         "squadValue": 110863000,
@@ -23674,7 +23674,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 59,
+            "minutes": 60,
             "goalsConceded": 2
           },
           {
@@ -24155,7 +24155,7 @@
       },
       "8663482": {
         "points": 28,
-        "totalPoints": 839,
+        "totalPoints": 838,
         "position": 2,
         "playersPlayed": 5,
         "squadValue": 109729000,
