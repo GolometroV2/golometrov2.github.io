@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "05/12/2026 21:04",
-  "updatedAt": "2026-12-05T20:04:57Z",
+  "lastUpdated": "05/12/2026 21:21",
+  "updatedAt": "2026-12-05T20:21:56Z",
   "managers": [
     {
       "id": "8663482",
@@ -22336,8 +22336,8 @@
     },
     "J15": {
       "13179902": {
-        "points": 42,
-        "totalPoints": 924,
+        "points": 45,
+        "totalPoints": 927,
         "position": 1,
         "playersPlayed": 6,
         "squadValue": 106424000,
@@ -22475,11 +22475,11 @@
             "name": "Pape Gueye",
             "teamId": 20,
             "pos": "MC",
-            "points": 9,
+            "points": 10,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 9,
+            "basePoints": 10,
             "goals": 0,
             "assists": 1,
             "yellowCards": 0,
@@ -22547,11 +22547,11 @@
             "name": "Georges Mikautadze",
             "teamId": 20,
             "pos": "DL",
-            "points": 10,
+            "points": 12,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 10,
+            "basePoints": 12,
             "goals": 1,
             "assists": 0,
             "yellowCards": 0,
@@ -22563,8 +22563,8 @@
         ]
       },
       "10303392": {
-        "points": 30,
-        "totalPoints": 974,
+        "points": 31,
+        "totalPoints": 975,
         "position": 2,
         "playersPlayed": 4,
         "squadValue": 99723000,
@@ -22774,11 +22774,11 @@
             "name": "Ayoze Pérez",
             "teamId": 20,
             "pos": "DL",
-            "points": 7,
+            "points": 8,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 7,
+            "basePoints": 8,
             "goals": 1,
             "assists": 0,
             "yellowCards": 0,
@@ -22790,10 +22790,10 @@
         ]
       },
       "8658507": {
-        "points": 25,
-        "totalPoints": 683,
+        "points": 30,
+        "totalPoints": 688,
         "position": 3,
-        "playersPlayed": 4,
+        "playersPlayed": 5,
         "squadValue": 69187000,
         "formation": "1-3-5-2",
         "goals": 1,
@@ -22875,11 +22875,11 @@
             "name": "Carlos Romero",
             "teamId": 20,
             "pos": "DF",
-            "points": 11,
+            "points": 13,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 11,
+            "basePoints": 13,
             "goals": 1,
             "assists": 0,
             "yellowCards": 0,
@@ -23017,10 +23017,10 @@
         ]
       },
       "8664919": {
-        "points": 21,
-        "totalPoints": 817,
+        "points": 26,
+        "totalPoints": 822,
         "position": 4,
-        "playersPlayed": 4,
+        "playersPlayed": 6,
         "squadValue": 111255000,
         "formation": "1-3-5-2",
         "goals": 1,
@@ -23244,10 +23244,10 @@
         ]
       },
       "8664914": {
-        "points": 19,
-        "totalPoints": 602,
+        "points": 21,
+        "totalPoints": 604,
         "position": 5,
-        "playersPlayed": 6,
+        "playersPlayed": 7,
         "squadValue": 57714000,
         "formation": "1-4-4-2",
         "goals": 0,
@@ -23471,10 +23471,10 @@
         ]
       },
       "8663482": {
-        "points": 12,
-        "totalPoints": 816,
+        "points": 14,
+        "totalPoints": 818,
         "position": 6,
-        "playersPlayed": 3,
+        "playersPlayed": 4,
         "squadValue": 110863000,
         "formation": "1-3-4-3",
         "goals": 0,
@@ -23928,7 +23928,7 @@
     "J23": {
       "10303392": {
         "points": 31,
-        "totalPoints": 1005,
+        "totalPoints": 1006,
         "position": 1,
         "playersPlayed": 4,
         "squadValue": 122070000,
@@ -24155,7 +24155,7 @@
       },
       "8663482": {
         "points": 28,
-        "totalPoints": 844,
+        "totalPoints": 846,
         "position": 2,
         "playersPlayed": 5,
         "squadValue": 109729000,
@@ -24609,7 +24609,7 @@
       },
       "8664919": {
         "points": 18,
-        "totalPoints": 835,
+        "totalPoints": 840,
         "position": 4,
         "playersPlayed": 3,
         "squadValue": 94807000,
@@ -24836,7 +24836,7 @@
       },
       "13179902": {
         "points": 13,
-        "totalPoints": 937,
+        "totalPoints": 940,
         "position": 5,
         "playersPlayed": 2,
         "squadValue": 105054000,
@@ -25063,7 +25063,7 @@
       },
       "8664914": {
         "points": 12,
-        "totalPoints": 614,
+        "totalPoints": 616,
         "position": 6,
         "playersPlayed": 1,
         "squadValue": 54329000,
@@ -25290,7 +25290,7 @@
       },
       "8658507": {
         "points": 4,
-        "totalPoints": 687,
+        "totalPoints": 692,
         "position": 7,
         "playersPlayed": 1,
         "squadValue": 51934000,
