@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "05/12/2026 16:08",
-  "updatedAt": "2026-12-05T15:08:29Z",
+  "lastUpdated": "05/12/2026 16:25",
+  "updatedAt": "2026-12-05T15:25:03Z",
   "managers": [
     {
       "id": "8663482",
@@ -22566,7 +22566,7 @@
         "points": 15,
         "totalPoints": 811,
         "position": 2,
-        "playersPlayed": 3,
+        "playersPlayed": 4,
         "squadValue": 111255000,
         "formation": "1-3-5-2",
         "goals": 1,
@@ -22658,7 +22658,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 96,
+            "minutes": 90,
             "goalsConceded": 2
           },
           {
@@ -22748,7 +22748,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 96,
+            "minutes": 90,
             "goalsConceded": 2
           },
           {
@@ -22766,7 +22766,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 96,
+            "minutes": 90,
             "goalsConceded": 2
           },
           {
@@ -22793,7 +22793,7 @@
         "points": 8,
         "totalPoints": 591,
         "position": 3,
-        "playersPlayed": 3,
+        "playersPlayed": 4,
         "squadValue": 57714000,
         "formation": "1-4-4-2",
         "goals": 0,
@@ -22885,7 +22885,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 96,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -23020,7 +23020,7 @@
         "points": 6,
         "totalPoints": 664,
         "position": 4,
-        "playersPlayed": 1,
+        "playersPlayed": 2,
         "squadValue": 69187000,
         "formation": "1-3-5-2",
         "goals": 0,
@@ -23247,7 +23247,7 @@
         "points": 3,
         "totalPoints": 947,
         "position": 5,
-        "playersPlayed": 1,
+        "playersPlayed": 3,
         "squadValue": 99723000,
         "formation": "1-3-5-2",
         "goals": 0,
@@ -23474,7 +23474,7 @@
         "points": 2,
         "totalPoints": 806,
         "position": 6,
-        "playersPlayed": 1,
+        "playersPlayed": 2,
         "squadValue": 110863000,
         "formation": "1-3-4-3",
         "goals": 0,
