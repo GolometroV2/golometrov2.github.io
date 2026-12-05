@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "05/12/2026 23:07",
-  "updatedAt": "2026-12-05T22:07:35Z",
+  "lastUpdated": "05/12/2026 23:24",
+  "updatedAt": "2026-12-05T22:24:25Z",
   "managers": [
     {
       "id": "8663482",
@@ -22521,7 +22521,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 37,
+            "minutes": 34,
             "goalsConceded": 1
           },
           {
@@ -22694,7 +22694,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 37,
+            "minutes": 34,
             "goalsConceded": 1
           },
           {
@@ -22712,7 +22712,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 21,
+            "minutes": 18,
             "goalsConceded": 1
           },
           {
@@ -22790,8 +22790,8 @@
         ]
       },
       "8664919": {
-        "points": 31,
-        "totalPoints": 827,
+        "points": 32,
+        "totalPoints": 828,
         "position": 3,
         "playersPlayed": 6,
         "squadValue": 111255000,
@@ -22893,11 +22893,11 @@
             "name": "Rodri Hernández",
             "teamId": 3,
             "pos": "MC",
-            "points": 5,
+            "points": 6,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 5,
+            "basePoints": 6,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -22939,7 +22939,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 93,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -23076,7 +23076,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 93,
+            "minutes": 90,
             "goalsConceded": 4
           },
           {
@@ -23512,7 +23512,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 93,
+            "minutes": 90,
             "goalsConceded": 4
           },
           {
@@ -24609,7 +24609,7 @@
       },
       "8664919": {
         "points": 18,
-        "totalPoints": 845,
+        "totalPoints": 846,
         "position": 4,
         "playersPlayed": 3,
         "squadValue": 94807000,
