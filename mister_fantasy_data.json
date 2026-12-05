@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "05/12/2026 17:16",
-  "updatedAt": "2026-12-05T16:16:55Z",
+  "lastUpdated": "05/12/2026 17:33",
+  "updatedAt": "2026-12-05T16:33:39Z",
   "managers": [
     {
       "id": "8663482",
@@ -22395,7 +22395,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
+            "minutes": 59,
             "goalsConceded": 0
           },
           {
@@ -22449,7 +22449,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
+            "minutes": 59,
             "goalsConceded": 0
           },
           {
@@ -22790,8 +22790,8 @@
         ]
       },
       "8664919": {
-        "points": 17,
-        "totalPoints": 813,
+        "points": 14,
+        "totalPoints": 810,
         "position": 3,
         "playersPlayed": 4,
         "squadValue": 111255000,
@@ -22804,7 +22804,7 @@
           "DL": 0
         },
         "redCards": 0,
-        "goalsConceded": 1,
+        "goalsConceded": 2,
         "captain": {
           "id": 27861,
           "name": "Pablo Martínez",
@@ -22831,8 +22831,8 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
-            "goalsConceded": 1
+            "minutes": 59,
+            "goalsConceded": 2
           },
           {
             "id": 17450,
@@ -23076,7 +23076,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
+            "minutes": 59,
             "goalsConceded": 0
           },
           {
@@ -23429,8 +23429,8 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
-            "goalsConceded": 1
+            "minutes": 59,
+            "goalsConceded": 2
           },
           {
             "id": 18004,
@@ -23674,8 +23674,8 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 47,
-            "goalsConceded": 1
+            "minutes": 59,
+            "goalsConceded": 2
           },
           {
             "id": 70638,
@@ -24609,7 +24609,7 @@
       },
       "8664919": {
         "points": 18,
-        "totalPoints": 831,
+        "totalPoints": 828,
         "position": 4,
         "playersPlayed": 3,
         "squadValue": 94807000,
