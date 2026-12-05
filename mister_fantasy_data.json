@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "05/12/2026 20:29",
-  "updatedAt": "2026-12-05T19:29:12Z",
+  "lastUpdated": "05/12/2026 20:46",
+  "updatedAt": "2026-12-05T19:46:07Z",
   "managers": [
     {
       "id": "8663482",
@@ -22485,7 +22485,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 95,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -22503,7 +22503,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 90,
+            "minutes": 89,
             "goalsConceded": 1
           },
           {
@@ -22885,7 +22885,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 95,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -23244,8 +23244,8 @@
         ]
       },
       "8664914": {
-        "points": 18,
-        "totalPoints": 601,
+        "points": 19,
+        "totalPoints": 602,
         "position": 5,
         "playersPlayed": 6,
         "squadValue": 57714000,
@@ -23411,7 +23411,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 95,
+            "minutes": 90,
             "goalsConceded": 3
           },
           {
@@ -23455,17 +23455,17 @@
             "name": "Orri Óskarsson",
             "teamId": 16,
             "pos": "DL",
-            "points": 1,
+            "points": 2,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 1,
+            "basePoints": 2,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 20,
+            "minutes": 15,
             "goalsConceded": 3
           }
         ]
@@ -23656,7 +23656,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 95,
+            "minutes": 90,
             "goalsConceded": 3
           },
           {
@@ -23739,7 +23739,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 95,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -23775,7 +23775,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 95,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -23883,7 +23883,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 90,
+            "minutes": 89,
             "goalsConceded": 3
           },
           {
@@ -25063,7 +25063,7 @@
       },
       "8664914": {
         "points": 12,
-        "totalPoints": 613,
+        "totalPoints": 614,
         "position": 6,
         "playersPlayed": 1,
         "squadValue": 54329000,
