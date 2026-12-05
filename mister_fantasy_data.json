@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "05/12/2026 15:16",
-  "updatedAt": "2026-12-05T14:16:42Z",
+  "lastUpdated": "05/12/2026 15:33",
+  "updatedAt": "2026-12-05T14:33:29Z",
   "managers": [
     {
       "id": "8663482",
@@ -22563,8 +22563,8 @@
         ]
       },
       "8664919": {
-        "points": 16,
-        "totalPoints": 812,
+        "points": 17,
+        "totalPoints": 813,
         "position": 2,
         "playersPlayed": 3,
         "squadValue": 111255000,
@@ -24609,7 +24609,7 @@
       },
       "8664919": {
         "points": 18,
-        "totalPoints": 830,
+        "totalPoints": 831,
         "position": 4,
         "playersPlayed": 3,
         "squadValue": 94807000,
