@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "06/12/2026 20:44",
-  "updatedAt": "2026-12-06T19:44:02Z",
+  "lastUpdated": "06/12/2026 20:45",
+  "updatedAt": "2026-12-06T19:45:53Z",
   "managers": [
     {
       "id": "8663482",
@@ -22336,8 +22336,8 @@
     },
     "J15": {
       "13179902": {
-        "points": 73,
-        "totalPoints": 955,
+        "points": 76,
+        "totalPoints": 958,
         "position": 1,
         "playersPlayed": 10,
         "squadValue": 106424000,
@@ -22357,9 +22357,9 @@
           "pos": "DF",
           "multiplier": 3,
           "played": true,
-          "points": 9,
-          "basePoints": 3,
-          "bonus": 6
+          "points": 12,
+          "basePoints": 4,
+          "bonus": 8
         },
         "players": [
           {
@@ -22385,11 +22385,11 @@
             "name": "César Tárrega",
             "teamId": 19,
             "pos": "DF",
-            "points": 9,
+            "points": 12,
             "captain": true,
             "captainMultiplier": 3,
             "played": true,
-            "basePoints": 3,
+            "basePoints": 4,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -24836,7 +24836,7 @@
       },
       "13179902": {
         "points": 13,
-        "totalPoints": 968,
+        "totalPoints": 971,
         "position": 5,
         "playersPlayed": 2,
         "squadValue": 105054000,
