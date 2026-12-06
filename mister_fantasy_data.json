@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "06/12/2026 16:36",
-  "updatedAt": "2026-12-06T15:36:39Z",
+  "lastUpdated": "06/12/2026 16:53",
+  "updatedAt": "2026-12-06T15:53:46Z",
   "managers": [
     {
       "id": "8663482",
@@ -22464,7 +22464,7 @@
             "basePoints": 2,
             "goals": 0,
             "assists": 0,
-            "yellowCards": 0,
+            "yellowCards": 1,
             "redCards": 0,
             "ownGoals": 0,
             "minutes": 59,
@@ -22563,8 +22563,8 @@
         ]
       },
       "10303392": {
-        "points": 57,
-        "totalPoints": 1001,
+        "points": 58,
+        "totalPoints": 1002,
         "position": 2,
         "playersPlayed": 10,
         "squadValue": 99723000,
@@ -22630,11 +22630,11 @@
             "name": "Victor Chust",
             "teamId": 23,
             "pos": "DF",
-            "points": 5,
+            "points": 6,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 5,
+            "basePoints": 6,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -22790,8 +22790,8 @@
         ]
       },
       "8658507": {
-        "points": 42,
-        "totalPoints": 700,
+        "points": 45,
+        "totalPoints": 703,
         "position": 3,
         "playersPlayed": 9,
         "squadValue": 69187000,
@@ -22821,11 +22821,11 @@
             "name": "Matías Dituro",
             "teamId": 23,
             "pos": "PT",
-            "points": 3,
+            "points": 4,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 3,
+            "basePoints": 4,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -22983,11 +22983,11 @@
             "name": "Ante Budimir",
             "teamId": 50,
             "pos": "DL",
-            "points": 7,
+            "points": 9,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 7,
+            "basePoints": 9,
             "goals": 1,
             "assists": 0,
             "yellowCards": 0,
@@ -23017,8 +23017,8 @@
         ]
       },
       "8663482": {
-        "points": 39,
-        "totalPoints": 843,
+        "points": 44,
+        "totalPoints": 848,
         "position": 4,
         "playersPlayed": 8,
         "squadValue": 110863000,
@@ -23038,9 +23038,9 @@
           "pos": "DF",
           "multiplier": 3,
           "played": true,
-          "points": 9,
-          "basePoints": 3,
-          "bonus": 6
+          "points": 12,
+          "basePoints": 4,
+          "bonus": 8
         },
         "players": [
           {
@@ -23102,11 +23102,11 @@
             "name": "Flavien Boyomo",
             "teamId": 50,
             "pos": "DF",
-            "points": 9,
+            "points": 12,
             "captain": true,
             "captainMultiplier": 3,
             "played": true,
-            "basePoints": 3,
+            "basePoints": 4,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -23244,8 +23244,8 @@
         ]
       },
       "8664919": {
-        "points": 37,
-        "totalPoints": 833,
+        "points": 38,
+        "totalPoints": 834,
         "position": 5,
         "playersPlayed": 7,
         "squadValue": 111255000,
@@ -23471,8 +23471,8 @@
         ]
       },
       "8664914": {
-        "points": 22,
-        "totalPoints": 605,
+        "points": 23,
+        "totalPoints": 606,
         "position": 6,
         "playersPlayed": 8,
         "squadValue": 57714000,
@@ -23698,8 +23698,8 @@
         ]
       },
       "8663449": {
-        "points": 12,
-        "totalPoints": 749,
+        "points": 13,
+        "totalPoints": 750,
         "position": 7,
         "playersPlayed": 4,
         "squadValue": 102893000,
@@ -23801,11 +23801,11 @@
             "name": "Rubén García",
             "teamId": 50,
             "pos": "MC",
-            "points": 2,
+            "points": 3,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 2,
+            "basePoints": 3,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -23928,7 +23928,7 @@
     "J23": {
       "10303392": {
         "points": 31,
-        "totalPoints": 1032,
+        "totalPoints": 1033,
         "position": 1,
         "playersPlayed": 4,
         "squadValue": 122070000,
@@ -24155,7 +24155,7 @@
       },
       "8663482": {
         "points": 28,
-        "totalPoints": 871,
+        "totalPoints": 876,
         "position": 2,
         "playersPlayed": 5,
         "squadValue": 109729000,
@@ -24382,7 +24382,7 @@
       },
       "8663449": {
         "points": 27,
-        "totalPoints": 776,
+        "totalPoints": 777,
         "position": 3,
         "playersPlayed": 6,
         "squadValue": 102625000,
@@ -24609,7 +24609,7 @@
       },
       "8664919": {
         "points": 18,
-        "totalPoints": 851,
+        "totalPoints": 852,
         "position": 4,
         "playersPlayed": 3,
         "squadValue": 94807000,
@@ -25063,7 +25063,7 @@
       },
       "8664914": {
         "points": 12,
-        "totalPoints": 617,
+        "totalPoints": 618,
         "position": 6,
         "playersPlayed": 1,
         "squadValue": 54329000,
@@ -25290,7 +25290,7 @@
       },
       "8658507": {
         "points": 4,
-        "totalPoints": 704,
+        "totalPoints": 707,
         "position": 7,
         "playersPlayed": 1,
         "squadValue": 51934000,
