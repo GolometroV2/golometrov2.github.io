@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "06/12/2026 20:26",
-  "updatedAt": "2026-12-06T19:26:58Z",
+  "lastUpdated": "06/12/2026 20:44",
+  "updatedAt": "2026-12-06T19:44:02Z",
   "managers": [
     {
       "id": "8663482",
@@ -23698,8 +23698,8 @@
         ]
       },
       "8663449": {
-        "points": 18,
-        "totalPoints": 755,
+        "points": 19,
+        "totalPoints": 756,
         "position": 7,
         "playersPlayed": 5,
         "squadValue": 102893000,
@@ -23837,11 +23837,11 @@
             "name": "Javi Guerra",
             "teamId": 19,
             "pos": "MC",
-            "points": 5,
+            "points": 6,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 5,
+            "basePoints": 6,
             "goals": 0,
             "assists": 2,
             "yellowCards": 0,
@@ -24382,7 +24382,7 @@
       },
       "8663449": {
         "points": 27,
-        "totalPoints": 782,
+        "totalPoints": 783,
         "position": 3,
         "playersPlayed": 6,
         "squadValue": 102625000,
