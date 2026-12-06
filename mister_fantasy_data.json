@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "06/12/2026 18:23",
-  "updatedAt": "2026-12-06T17:23:11Z",
+  "lastUpdated": "06/12/2026 18:40",
+  "updatedAt": "2026-12-06T17:40:23Z",
   "managers": [
     {
       "id": "8663482",
@@ -22339,7 +22339,7 @@
         "points": 63,
         "totalPoints": 945,
         "position": 1,
-        "playersPlayed": 9,
+        "playersPlayed": 10,
         "squadValue": 106424000,
         "formation": "1-3-4-3",
         "goals": 4,
@@ -22539,7 +22539,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 23,
+            "minutes": 19,
             "goalsConceded": 1
           },
           {
@@ -22604,7 +22604,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 94,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -22766,7 +22766,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 94,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -22921,7 +22921,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 94,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -23017,8 +23017,8 @@
         ]
       },
       "8663482": {
-        "points": 41,
-        "totalPoints": 845,
+        "points": 42,
+        "totalPoints": 846,
         "position": 4,
         "playersPlayed": 8,
         "squadValue": 110863000,
@@ -23138,17 +23138,17 @@
             "name": "Fede Valverde",
             "teamId": 15,
             "pos": "MC",
-            "points": 4,
+            "points": 5,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 4,
+            "basePoints": 5,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 94,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -23701,7 +23701,7 @@
         "points": 13,
         "totalPoints": 750,
         "position": 7,
-        "playersPlayed": 4,
+        "playersPlayed": 5,
         "squadValue": 102893000,
         "formation": "1-3-4-3",
         "goals": 0,
@@ -24155,7 +24155,7 @@
       },
       "8663482": {
         "points": 28,
-        "totalPoints": 873,
+        "totalPoints": 874,
         "position": 2,
         "playersPlayed": 5,
         "squadValue": 109729000,
