@@ -1,7 +1,31 @@
 {
-"updatedAt": "2026-12-05T04:00:47Z",
+"updatedAt": "2026-12-06T04:01:41Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-06T04:01:41Z",
+"playerId": "213",
+"name": "Stole Dimitrievski",
+"from": null,
+"to": "10303392",
+"tipo": "mercado",
+"valor": 7976000,
+"listado": 7881000,
+"precio": 8298000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-06T04:01:41Z",
+"playerId": "36410",
+"name": "Pierre-Emerick Aubameyang",
+"from": null,
+"to": "8664919",
+"tipo": "mercado",
+"valor": 12066000,
+"listado": 11928000,
+"precio": 17550000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-05T04:00:47Z",
 "playerId": "59371",
