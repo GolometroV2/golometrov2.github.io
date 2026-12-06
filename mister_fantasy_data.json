@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "06/12/2026 18:05",
-  "updatedAt": "2026-12-06T17:05:57Z",
+  "lastUpdated": "06/12/2026 18:23",
+  "updatedAt": "2026-12-06T17:23:11Z",
   "managers": [
     {
       "id": "8663482",
@@ -22529,18 +22529,18 @@
             "name": "Kylian Mbappé",
             "teamId": 15,
             "pos": "DL",
-            "points": null,
+            "points": 1,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 1,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 23,
+            "goalsConceded": 1
           },
           {
             "id": 65704,
@@ -22563,8 +22563,8 @@
         ]
       },
       "10303392": {
-        "points": 56,
-        "totalPoints": 1000,
+        "points": 55,
+        "totalPoints": 999,
         "position": 2,
         "playersPlayed": 10,
         "squadValue": 99723000,
@@ -22577,7 +22577,7 @@
           "DL": 1
         },
         "redCards": 0,
-        "goalsConceded": 0,
+        "goalsConceded": 1,
         "captain": {
           "id": 60872,
           "name": "Rubén Vargas",
@@ -22594,18 +22594,18 @@
             "name": "Thibaut Courtois",
             "teamId": 15,
             "pos": "PT",
-            "points": null,
+            "points": 4,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 4,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 94,
+            "goalsConceded": 1
           },
           {
             "id": 25621,
@@ -22756,18 +22756,18 @@
             "name": "Nico Williams",
             "teamId": 1,
             "pos": "DL",
-            "points": null,
+            "points": 1,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 1,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 94,
+            "goalsConceded": 1
           },
           {
             "id": 52189,
@@ -22790,8 +22790,8 @@
         ]
       },
       "8658507": {
-        "points": 48,
-        "totalPoints": 706,
+        "points": 46,
+        "totalPoints": 704,
         "position": 3,
         "playersPlayed": 9,
         "squadValue": 69187000,
@@ -22911,18 +22911,18 @@
             "name": "Jude Bellingham",
             "teamId": 15,
             "pos": "MC",
-            "points": null,
+            "points": 4,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 4,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 94,
+            "goalsConceded": 1
           },
           {
             "id": 71000,
@@ -23017,8 +23017,8 @@
         ]
       },
       "8663482": {
-        "points": 44,
-        "totalPoints": 848,
+        "points": 41,
+        "totalPoints": 845,
         "position": 4,
         "playersPlayed": 8,
         "squadValue": 110863000,
@@ -23066,18 +23066,18 @@
             "name": "Hugo Rincón",
             "teamId": 1,
             "pos": "DF",
-            "points": null,
+            "points": 1,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 1,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 76,
+            "goalsConceded": 1
           },
           {
             "id": 60858,
@@ -23138,36 +23138,36 @@
             "name": "Fede Valverde",
             "teamId": 15,
             "pos": "MC",
-            "points": null,
+            "points": 4,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 4,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 94,
+            "goalsConceded": 1
           },
           {
             "id": 54817,
             "name": "Arda Güler",
             "teamId": 15,
             "pos": "MC",
-            "points": null,
+            "points": 1,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 1,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 71,
+            "goalsConceded": 1
           },
           {
             "id": 22502,
@@ -23244,8 +23244,8 @@
         ]
       },
       "8664919": {
-        "points": 40,
-        "totalPoints": 836,
+        "points": 38,
+        "totalPoints": 834,
         "position": 5,
         "playersPlayed": 7,
         "squadValue": 111255000,
@@ -23455,24 +23455,24 @@
             "name": "Yan Diomande",
             "teamId": 15,
             "pos": "DL",
-            "points": null,
+            "points": 4,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 4,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 88,
+            "goalsConceded": 1
           }
         ]
       },
       "8664914": {
-        "points": 26,
-        "totalPoints": 609,
+        "points": 23,
+        "totalPoints": 606,
         "position": 6,
         "playersPlayed": 8,
         "squadValue": 57714000,
@@ -23664,18 +23664,18 @@
             "name": "Vinícius Júnior",
             "teamId": 15,
             "pos": "DL",
-            "points": null,
+            "points": 3,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 3,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 71,
+            "goalsConceded": 1
           },
           {
             "id": 59789,
@@ -23928,7 +23928,7 @@
     "J23": {
       "10303392": {
         "points": 31,
-        "totalPoints": 1031,
+        "totalPoints": 1030,
         "position": 1,
         "playersPlayed": 4,
         "squadValue": 122070000,
@@ -24155,7 +24155,7 @@
       },
       "8663482": {
         "points": 28,
-        "totalPoints": 876,
+        "totalPoints": 873,
         "position": 2,
         "playersPlayed": 5,
         "squadValue": 109729000,
@@ -24609,7 +24609,7 @@
       },
       "8664919": {
         "points": 18,
-        "totalPoints": 854,
+        "totalPoints": 852,
         "position": 4,
         "playersPlayed": 3,
         "squadValue": 94807000,
@@ -25063,7 +25063,7 @@
       },
       "8664914": {
         "points": 12,
-        "totalPoints": 621,
+        "totalPoints": 618,
         "position": 6,
         "playersPlayed": 1,
         "squadValue": 54329000,
@@ -25290,7 +25290,7 @@
       },
       "8658507": {
         "points": 4,
-        "totalPoints": 710,
+        "totalPoints": 708,
         "position": 7,
         "playersPlayed": 1,
         "squadValue": 51934000,
