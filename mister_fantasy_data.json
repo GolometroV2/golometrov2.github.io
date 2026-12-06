@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "06/12/2026 20:09",
-  "updatedAt": "2026-12-06T19:09:48Z",
+  "lastUpdated": "06/12/2026 20:26",
+  "updatedAt": "2026-12-06T19:26:58Z",
   "managers": [
     {
       "id": "8663482",
@@ -22336,8 +22336,8 @@
     },
     "J15": {
       "13179902": {
-        "points": 76,
-        "totalPoints": 958,
+        "points": 73,
+        "totalPoints": 955,
         "position": 1,
         "playersPlayed": 10,
         "squadValue": 106424000,
@@ -22356,10 +22356,10 @@
           "name": "César Tárrega",
           "pos": "DF",
           "multiplier": 3,
-          "played": false,
-          "points": 0,
-          "basePoints": 0,
-          "bonus": 0
+          "played": true,
+          "points": 9,
+          "basePoints": 3,
+          "bonus": 6
         },
         "players": [
           {
@@ -22385,17 +22385,17 @@
             "name": "César Tárrega",
             "teamId": 19,
             "pos": "DF",
-            "points": null,
+            "points": 9,
             "captain": true,
             "captainMultiplier": 3,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 3,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
+            "minutes": 90,
             "goalsConceded": 0
           },
           {
@@ -23698,8 +23698,8 @@
         ]
       },
       "8663449": {
-        "points": 19,
-        "totalPoints": 756,
+        "points": 18,
+        "totalPoints": 755,
         "position": 7,
         "playersPlayed": 5,
         "squadValue": 102893000,
@@ -23837,17 +23837,17 @@
             "name": "Javi Guerra",
             "teamId": 19,
             "pos": "MC",
-            "points": null,
+            "points": 5,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 5,
             "goals": 0,
-            "assists": 0,
+            "assists": 2,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
+            "minutes": 90,
             "goalsConceded": 0
           },
           {
@@ -24382,7 +24382,7 @@
       },
       "8663449": {
         "points": 27,
-        "totalPoints": 783,
+        "totalPoints": 782,
         "position": 3,
         "playersPlayed": 6,
         "squadValue": 102625000,
@@ -24836,7 +24836,7 @@
       },
       "13179902": {
         "points": 13,
-        "totalPoints": 971,
+        "totalPoints": 968,
         "position": 5,
         "playersPlayed": 2,
         "squadValue": 105054000,
