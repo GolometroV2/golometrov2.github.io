@@ -1711,6 +1711,7 @@ body.wr-abierto{overflow:hidden}
 .mu-q>b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mu-q small{font-size:11px;line-height:1.3;color:var(--mut)}
 .mu-bar{height:6px;border-radius:3px;background:var(--panel);overflow:hidden}.mu-bar i{display:block;height:100%;background:var(--c);transform-origin:0 50%;transform:scaleX(var(--w))}
+.mu-bar.neg i{background:var(--red)}
 .mu-d{flex:none;min-width:48px;text-align:right}.mu-d b{display:block;font-family:var(--f-disp);font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}.mu-d small{font-size:10px;color:var(--mut)}
 .mu-ad{display:flex;align-items:center;gap:6px}.mu-ad i{font-style:normal;color:var(--mut)}.mu-ad small{font-size:10.5px}.mu-ad3{flex-wrap:wrap}.mu-ad3 small{flex-basis:100%}
 .mu-m{min-width:34px;padding:1px 6px;border-radius:7px;text-align:center;font-family:var(--f-disp);font-weight:900;font-size:13px}
@@ -4149,7 +4150,16 @@ function muertoDatos() {
     Object.values(LIGAJ.jug).forEach(j => { if (j.pos !== P || !j.avg || !j.points) return; const n = Math.round(j.points / j.avg); if (n < 1) return; tp += j.points; tn += n; L.push([j.points, n]); });
     const mu = tn ? tp / tn : v.mu, niv = L.filter(([, n]) => n >= 3).map(([pt, n]) => (pt + v.k * mu) / (n + v.k)).sort((a, b) => a - b);
     const q = f => niv.length ? niv[Math.floor(f * (niv.length - 1))] : mu;
-    LIGA[P] = { mu, p25: q(.25), p50: q(.5) }; });
+    LIGA[P] = { mu, p25: q(.25), p50: q(.5), p75: q(.75) };
+    // El precio dice mucho del nivel (correlación 0,66-0,78 según la posición, medido el 06/12): recta puntos por partido ~
+    // log(precio) con todo LaLiga, pesada por partidos. Así a una estrella no se la compara con un jugador cualquiera.
+    const X = []; Object.values(LIGAJ.jug).forEach(j => { if (j.pos !== P || !j.avg || !j.points || !(j.value > 0)) return; const n = Math.round(j.points / j.avg); if (n >= 3) X.push([Math.log(j.value), j.points / n, n]); });
+    if (X.length >= 10) { const W = X.reduce((t, x) => t + x[2], 0), mx = X.reduce((t, x) => t + x[2] * x[0], 0) / W, my = X.reduce((t, x) => t + x[2] * x[1], 0) / W;
+      const sxx = X.reduce((t, x) => t + x[2] * (x[0] - mx) ** 2, 0), sxy = X.reduce((t, x) => t + x[2] * (x[0] - mx) * (x[1] - my), 0), syy = X.reduce((t, x) => t + x[2] * (x[1] - my) ** 2, 0);
+      if (sxx > 0 && syy > 0) LIGA[P].pre = { mx, my, b: sxy / sxx, r2: Math.min(0.8, Math.max(0, sxy * sxy / (sxx * syy))) }; } });
+  const iniJ = {}; (CAL && CAL.games || []).forEach(g => { if (g.ts && (!iniJ[g.gw] || g.ts < iniJ[g.gw])) iniJ[g.gw] = g.ts; });
+  const precioAntes = (pid, j) => { const t = iniJ[j], o = (LIGAJ.val || {})[String(pid)]; if (!t || !o) return null;
+    const d = new Date(t * 1000).toISOString().slice(0, 10), ks = Object.keys(o).filter(k => k < d).sort(); return ks.length ? o[ks[ks.length - 1]] : null; };
   const etapa = (m, pid, j0, j1, actual, origen) => {
     if (!j0 || j0 < 3 || j0 > j1) return;
     const f = F[pid] || {}, jj = LIGAJ.jug[pid] || {};
@@ -4194,13 +4204,16 @@ function muertoDatos() {
     const pre = (aN * mB + v.k * lg.mu) / (aN + v.k), est = pre < lg.p25 ? "muerto" : pre < lg.p50 ? "mediocre" : "vivo";
     // nivel que se esperaba de él lejos de este manager: lo de antes y, si ya se fue, lo de después, pesados por partidos y
     // corregidos hacia la media de los jugadores que se alinean en su posición (la que mejor predice, validado el 04/12)
-    const nP = mP == null ? 0 : post.length, prec = v.k + aN + nP, esper = (v.k * v.mu + aN * mB + (nP ? nP * mP : 0)) / prec;
+    const nP = mP == null ? 0 : post.length, pv = precioAntes(pid, j0), rc = lg.pre;
+    let mu0 = v.mu, k0 = v.k;
+    if (pv && rc) { mu0 = rc.my + rc.b * (Math.log(pv) - rc.mx) + (v.mu - rc.my); k0 = v.s2 / (v.t2 * (1 - rc.r2)); }
+    const prec = k0 + aN + nP, esper = (k0 * mu0 + aN * mB + (nP ? nP * mP : 0)) / prec;
     const tr = T.filter(t => String(t.playerId) === pid && String(t.to) === String(m.id)).sort((a, b) => String(b.ts).localeCompare(String(a.ts)))[0];
     const de = tr && tr.from ? E.managers.find(x => String(x.id) === String(tr.from)) : null;
     const clau = origen === "clause" || !!de;
     const q = jj.id ? jj : nombre[pid] || {};
     etapas.push({ m, i: idx[String(m.id)], pid, p: { id: pid, name: q.name || "?", teamId: q.teamId, pos: q.pos || jj.pos }, j0, j1, actual, mA, mR, mB, rN, prev: prev.slice().reverse(), mD, aN, dN, dPts, conM, est,
-      mP, nP, fuera: esper, pre, delta: mD - esper, extra: (mD - esper) * dN, ruido: v.s2 * (1 / dN + 1 / prec), clau, de, coste: tr && capNum(tr.value) ? tr.value : null });
+      mP, nP, fuera: esper, pre, top: lg.p75, delta: mD - esper, extra: (mD - esper) * dN, ruido: v.s2 * (1 / dN + 1 / prec), clau, de, coste: tr && capNum(tr.value) ? tr.value : null });
   };
   E.managers.forEach(m => {
     const mios = new Set();
@@ -4213,48 +4226,61 @@ function muertoDatos() {
   });
   // ¿Mérito o suerte? Cuánto cambia de verdad un jugador con un manager (más allá del ruido), medido en los fichajes con
   // 2 o más partidos con él; con eso, la probabilidad de que la mejora de cada uno sea real
+  // Revisión del 06/12 (el dueño: «no puede ser Make Madrid el mejor»): (1) a todos los managers les rinden sus fichajes algo
+  // más de lo esperado (+0,3 por partido): se resta esa media de la liga, así el saldo es frente a un manager normal;
+  // (2) de cada subida o bajada solo cuenta la parte que no es ruido (un partido suelto de 12 puntos casi no cuenta,
+  // 8 partidos seguidos sí): el saldo es la suma de esas partes, en puntos.
+  const sesgo = etapas.reduce((t, e) => t + e.delta * e.dN, 0) / Math.max(1, etapas.reduce((t, e) => t + e.dN, 0));
+  etapas.forEach(e => { e.neto = e.delta - sesgo; });
   const base = etapas.filter(e => e.dN >= MUERTO.MIN_CON), ef = base.length >= 5 ? base : etapas;
   let t2 = 0.5;
   for (let it = 0; it < 100 && ef.length > 1; it++) { const w = ef.map(e => 1 / (t2 + e.ruido)), sw = w.reduce((a, b) => a + b, 0);
-    const m = ef.reduce((t, e, k) => t + w[k] * e.delta, 0) / sw, Q = ef.reduce((t, e, k) => t + w[k] * (e.delta - m) ** 2, 0);
+    const m = ef.reduce((t, e, k) => t + w[k] * e.neto, 0) / sw, Q = ef.reduce((t, e, k) => t + w[k] * (e.neto - m) ** 2, 0);
     t2 = Math.max(0.05, t2 * Q / (ef.length - 1)); }
   etapas.forEach(e => { const f = t2 / (t2 + e.ruido), se = Math.sqrt(t2 * e.ruido / (t2 + e.ruido));
-    e.merito = muertoPhi(e.delta * f / se);
-    e.resucita = e.est !== "vivo" && e.delta > 0 && e.dN >= MUERTO.MIN_CON && e.merito >= MUERTO.SEGURO; });
-  const ranking = E.managers.map((m, i) => { const L = etapas.filter(e => e.m === m && e.resucita).sort((a, b) => b.extra - a.extra);
-    return { m, i, L, n: L.length, extra: L.reduce((t, e) => t + e.extra, 0) }; }).sort((a, b) => b.extra - a.extra || b.n - a.n);
+    e.merito = muertoPhi(e.neto * f / se); e.aporta = e.neto * f * e.dN;
+    // «Resucitado» solo en casos muy claros (pedido del dueño, 06/12: «puntuaba muy muy mal y de repente muy bien», como De
+    // Frutos): llegó muerto, con él rinde como el 25 % mejor de su posición, en 2+ partidos y con ≥ 75 % de que no sea suerte
+    e.resucita = e.est === "muerto" && e.mD >= e.top && e.neto > 0 && e.dN >= MUERTO.MIN_CON && e.merito >= MUERTO.SEGURO; });
+  // Ranking (pedido del dueño, 06/12): saldo de TODOS sus fichajes, lo que suben suma y lo que bajan resta:
+  // (media con él − nivel que traía) × partidos con él
+  const ranking = E.managers.map((m, i) => { const T = etapas.filter(e => e.m === m), L = T.filter(e => e.resucita).sort((a, b) => b.aporta - a.aporta);
+    const mejor = T.slice().sort((a, b) => b.aporta - a.aporta)[0];
+    return { m, i, L, n: L.length, T, nT: T.length, sube: T.filter(e => e.neto > 0).length, mejor, extra: T.reduce((t, e) => t + e.aporta, 0) }; })
+    .sort((a, b) => b.extra - a.extra || b.n - a.n);
   const claus = etapas.filter(e => e.clau && e.coste && e.coste <= 6e6).map(e => ({ ...e, porM: e.dPts / (e.coste / 1e6) })).sort((a, b) => b.porM - a.porM);
-  return { etapas, ranking, claus, ultJ, enJuego: ultJ > (LIGAJ.ultimaJornada || ultHist) };
+  return { etapas, ranking, claus, sesgo, ultJ, enJuego: ultJ > (LIGAJ.ultimaJornada || ultHist) };
 }
 function bloqueMuerto() {
   if (!LIGAJ || LIGAJ.cargando) { cargarLigaJ(); return ""; }
   const M = muertoDatos(); if (!M || !M.etapas.length) return "";
-  const r1 = M.ranking[0], mx = Math.max(1, ...M.ranking.map(r => r.extra));
+  const r1 = M.ranking[0], mx = Math.max(1, ...M.ranking.map(r => Math.abs(r.extra)));
+  const sgn = v => (v >= 0 ? "+" : "−") + (Math.abs(v) < 10 ? nf1.format(Math.abs(v)) : Math.round(Math.abs(v)));
   const sel = muertoSel && M.ranking.some(r => String(r.m.id) === muertoSel) ? muertoSel : null;
   const media = v => `<b class="mu-m mp-${tramoPts(v)}">${nf1.format(v)}</b>`;
   const fila = (e, quien) => `<li class="mu-f" data-ficha="${esc(e.p.id)}">${cara(e.p.id, e.p.name, e.p.teamId, 40)}
       <span class="mu-q"><b>${esc(e.p.name)}${e.p.pos ? ` <span class="jp-pos2" style="background:var(--${String(e.p.pos).toLowerCase()})">${esc(e.p.pos)}</span>` : ""}</b>
         <span class="mu-ad${e.mP != null ? " mu-ad3" : ""}">${media(e.mB)}<i>→</i>${media(e.mD)}${e.mP != null ? `<i>→</i>${media(e.mP)}` : ""}<small>${e.mP != null ? "antes · con él · después" : "pts por partido"}</small></span>
         <small>${quien ? `${esc(e.m.name)} · ` : ""}${e.est === "muerto" ? "💀 llegó muerto" : e.est === "mediocre" ? "😐 llegó del montón" : "ya rendía"}: ${nf1.format(e.mA)} de media en ${e.aN} partidos${e.rN ? ` y sus últimos ${e.rN}, ${e.prev.join(", ")}` : ""} · ${e.dN} con él${e.actual ? "" : e.mP == null ? " (ya vendido)" : ` · sin él, ${nf1.format(e.mP)} en ${e.nP}: ${e.mP <= (e.mB + e.mD) / 2 ? "⚰️ volvió a bajar" : "siguió rindiendo (cuenta menos)"}`}${e.de ? ` · cláusula a ${esc(e.de.name)}` : ""} · se esperaba ${nf1.format(e.fuera)}${e.dN >= MUERTO.MIN_CON ? ` · ${Math.round(e.merito * 100)} % de que no sea suerte` : " · un solo partido: puede ser suerte"}</small></span>
-      <span class="mu-d"><b class="${e.delta >= 0 ? "up" : "dn"}">${e.delta >= 0 ? "+" : "−"}${nf1.format(Math.abs(e.delta))}</b><small>por partido</small></span></li>`;
+      <span class="mu-d"><b class="${e.aporta >= 0 ? "up" : "dn"}">${e.aporta >= 0 ? "+" : "−"}${nf1.format(Math.abs(e.aporta))}</b><small>al saldo</small></span></li>`;
   const rank = M.ranking.map((r, k) => `<li class="mu-r${String(r.m.id) === sel ? " on" : ""}" data-muerto="${esc(r.m.id)}" style="--c:${col(r.i)}">
       <span class="mu-p">${k + 1}</span>${avatar(r.m, r.i)}<span class="mu-q"><b>${esc(r.m.name)}</b>
-        <span class="mu-bar"><i style="--w:${(Math.max(0, r.extra) / mx).toFixed(3)}"></i></span>
-        <small>${r.n ? `${r.n} ${r.n === 1 ? "resucitado" : "resucitados"} · el mejor, ${esc(r.L[0].p.name)} (${nf1.format(r.L[0].mB)} → ${nf1.format(r.L[0].mD)})` : "ningún resucitado todavía"}</small></span>
-      <span class="mu-d"><b>${r.extra > 0 ? "+" + Math.round(r.extra) : "0"}</b><small>pts</small></span></li>`).join("");
+        <span class="mu-bar${r.extra < 0 ? " neg" : ""}"><i style="--w:${(Math.abs(r.extra) / mx).toFixed(3)}"></i></span>
+        <small>${r.nT ? `mejoran ${r.sube} de ${r.nT} fichajes` : "sin fichajes que juzgar"}${r.n ? ` · 🧟 ${r.n === 1 ? "resucitó a" : r.n + " resucitados:"} ${r.L.map(e => esc(apellido(e.p.name))).join(", ")}` : r.mejor && r.mejor.delta > 0 ? ` · el que más subió, ${esc(apellido(r.mejor.p.name))} (${nf1.format(r.mejor.mB)} → ${nf1.format(r.mejor.mD)})` : ""}</small></span>
+      <span class="mu-d"><b class="${r.extra >= 0 ? "" : "dn"}">${r.nT ? sgn(r.extra) : "0"}</b><small>pts</small></span></li>`).join("");
   let lista;
-  if (sel) { const r = M.ranking.find(x => String(x.m.id) === sel), todas = M.etapas.filter(e => String(e.m.id) === sel && e.est !== "vivo").sort((a, b) => b.extra - a.extra).slice(0, 10);
-    lista = `<p class="ordlbl">Los fichajes de ${esc(r.m.name)} que llegaron muertos o del montón</p>${todas.length ? `<ul class="mu-l">${todas.map(e => fila(e, false)).join("")}</ul>` : `<p class="note">Todos sus fichajes ya rendían antes de llegar.</p>`}`; }
-  else { const top = M.etapas.filter(e => e.resucita).sort((a, b) => b.extra - a.extra).slice(0, 8);
-    lista = `<p class="ordlbl">Los mayores resucitados de la liga</p>${top.length ? `<ul class="mu-l">${top.map(e => fila(e, true)).join("")}</ul>` : `<p class="note">Todavía nadie ha resucitado a nadie.</p>`}`; }
+  if (sel) { const r = M.ranking.find(x => String(x.m.id) === sel), todas = r.T.slice().sort((a, b) => b.aporta - a.aporta);
+    lista = `<p class="ordlbl">Los fichajes de ${esc(r.m.name)}: cuánto suben o bajan con él (saldo ${sgn(r.extra)} pts)</p>${todas.length ? `<ul class="mu-l">${todas.map(e => fila(e, false)).join("")}</ul>` : `<p class="note">Todavía no tiene fichajes con partidos suficientes para juzgarlos.</p>`}`; }
+  else { const top = M.etapas.filter(e => e.resucita).sort((a, b) => b.aporta - a.aporta).slice(0, 8);
+    lista = `<p class="ordlbl">Los resucitados de la liga</p>${top.length ? `<ul class="mu-l">${top.map(e => fila(e, true)).join("")}</ul>` : `<p class="note">Todavía nadie ha resucitado a nadie: hace falta un jugador que llegara muerto y con él rinda como los mejores de su posición.</p>`}`; }
   const claus = M.claus.slice(0, 5).map(e => `<li class="mu-f" data-ficha="${esc(e.p.id)}">${cara(e.p.id, e.p.name, e.p.teamId, 40)}
       <span class="mu-q"><b>${esc(e.p.name)}</b><small>${esc(e.m.name)} se lo clausuló a ${esc(e.de ? e.de.name : "un rival")} por ${merEur(e.coste)}</small>
         <small>${e.dPts} pts en ${e.dN} ${e.dN === 1 ? "partido" : "partidos"} desde entonces · llegó con un nivel de ${nf1.format(e.mB)} por partido</small></span>
       <span class="mu-d"><b class="up">${nf1.format(e.porM)}</b><small>pts por M</small></span></li>`).join("");
-  return `<p class="note" style="margin:0 0 10px">¿Quién resucita jugadores? De cada fichaje se calcula el nivel que se podía esperar de él al llegar y se compara con lo que ha hecho en su once (solo los partidos que le alineó), en puntos por partido. Ese nivel mezcla a partes iguales su media de la temporada antes de ficharlo y su racha de sus últimos 4 partidos, corregido por los pocos partidos que suele haber: 3 o 4 partidos dicen poco, así que se acerca a lo normal en su posición (con esa corrección se acierta bastante más lo que hacen después). Si ya lo vendió o se lo clausularon, también cuenta lo que hizo después: si volvió a hundirse, vale más (solo rendía con él); si siguió rindiendo con otro, vale menos. «Llegó muerto» = estaba en el 25 % peor de su posición en LaLiga; «del montón» = en la mitad de abajo. Es un «resucitado» si con él rinde por encima de lo esperado, en ${MUERTO.MIN_CON} o más partidos, y hay al menos un ${Math.round(MUERTO.SEGURO * 100)} % de probabilidad de que no sea suerte (un partidazo suelto no basta). Solo se usan datos comprobados (los onces de cada jornada y el total de la temporada de Mister).${M.enJuego ? ` Incluye lo que llevan en la J${M.ultJ}, que se está jugando.` : ""}</p>
-    ${r1 && r1.extra > 0 ? `<div class="mu-top" style="--c:${col(r1.i)}"><span class="mu-cal" aria-hidden="true">💀</span><span><small>Rey de los muertos</small><b>${esc(r1.m.name)}</b><small>+${Math.round(r1.extra)} puntos de más con sus ${r1.n} resucitados</small></span>${avatar(r1.m, r1.i)}</div>` : ""}
+  return `<p class="note" style="margin:0 0 10px">¿A quién le rinden más los fichajes? De cada fichaje se calcula el nivel que se podía esperar de él al llegar y se compara con lo que ha hecho en su once (solo los partidos que le alineó), en puntos por partido. Ese nivel mezcla a partes iguales su media de la temporada antes de ficharlo y su racha de sus últimos 4 partidos, corregido por los pocos partidos que suele haber: 3 o 4 partidos dicen poco, así que se acerca a lo normal para un jugador de su posición y su precio el día que llegó (una estrella no se compara con uno cualquiera). Con esa corrección se acierta bastante más lo que hacen después. Si ya lo vendió o se lo clausularon, también cuenta lo que hizo después: si volvió a hundirse, vale más (solo rendía con él); si siguió rindiendo con otro, vale menos. «Llegó muerto» = estaba en el 25 % peor de su posición en LaLiga; «del montón» = en la mitad de abajo. La clasificación suma el saldo de todos sus fichajes: lo que suben con él suma y lo que bajan resta. «Resucitado» se reserva para los casos muy claros: llegó muerto y con él rinde como el 25 % mejor de su posición, en ${MUERTO.MIN_CON} o más partidos, con al menos un ${Math.round(MUERTO.SEGURO * 100)} % de probabilidad de que no sea suerte (un partidazo suelto no basta). Solo se usan datos comprobados (los onces de cada jornada y el total de la temporada de Mister).${M.enJuego ? ` Incluye lo que llevan en la J${M.ultJ}, que se está jugando.` : ""}</p>
+    ${r1 && r1.extra > 0 ? `<div class="mu-top" style="--c:${col(r1.i)}"><span class="mu-cal" aria-hidden="true">💀</span><span><small>Rey de los muertos</small><b>${esc(r1.m.name)}</b><small>${sgn(r1.extra)} puntos de saldo con sus fichajes${r1.n ? ` · ${r1.n} ${r1.n === 1 ? "resucitado" : "resucitados"}` : ""}</small></span>${avatar(r1.m, r1.i)}</div>` : ""}
     <ul class="mu-rk">${rank}</ul>
-    <p class="note" style="margin:4px 0 12px">«Pts» = puntos que han dado de más sus resucitados frente al nivel que se esperaba de ellos. Toca un manager para ver sus fichajes.</p>
+    <p class="note" style="margin:4px 0 12px">«Pts» = saldo de todos sus fichajes: lo que hicieron en su once menos el nivel que traían, partido a partido; los que mejoran suman y los que empeoran restan. Se compara con un manager normal (a todos les rinden los fichajes ${nf1.format(Math.abs(M.sesgo))} pts por partido ${M.sesgo >= 0 ? "más" : "menos"} de lo esperado) y solo cuenta la parte que no es suerte: un partidazo suelto casi no suma; varios partidos seguidos, sí. Toca un manager para ver sus fichajes.</p>
     ${lista}
     ${claus ? `<p class="ordlbl" style="margin-top:14px">Cláusulas baratas que rinden</p><ul class="mu-l">${claus}</ul><p class="note">Clausulazos de 6 M o menos desde el 10/11 (antes no se guardaba el precio), ordenados por puntos desde entonces por cada millón pagado.</p>` : ""}`;
 }
