@@ -1,7 +1,67 @@
 {
-"updatedAt": "2026-12-06T04:01:41Z",
+"updatedAt": "2026-12-07T04:03:31Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-07T04:03:31Z",
+"playerId": "71530",
+"name": "Daniel Requena",
+"from": null,
+"to": "8658507",
+"tipo": "mercado",
+"valor": 2470000,
+"listado": 2454000,
+"precio": 3289900,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-07T04:03:31Z",
+"playerId": "54832",
+"name": "Santiago Mouriño",
+"from": null,
+"to": "8663482",
+"tipo": "mercado",
+"valor": 2619000,
+"listado": 2536000,
+"precio": 2648000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-07T04:03:31Z",
+"playerId": "1762",
+"name": "Álex Berenguer",
+"from": null,
+"to": "13179902",
+"tipo": "mercado",
+"valor": 10454000,
+"listado": 10435000,
+"precio": 10835000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-07T04:03:31Z",
+"playerId": "27517",
+"name": "Isi Palazón",
+"from": null,
+"to": "8658507",
+"tipo": "mercado",
+"valor": 3970000,
+"listado": 3856000,
+"precio": 4128990,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-07T04:03:31Z",
+"playerId": "22527",
+"name": "Aimar Oroz",
+"from": null,
+"to": "8658507",
+"tipo": "mercado",
+"valor": 1123000,
+"listado": 1074000,
+"precio": 3289900,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-06T04:01:41Z",
 "playerId": "213",
