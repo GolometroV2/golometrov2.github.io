@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "06/12/2026 23:47",
-  "updatedAt": "2026-12-06T22:47:20Z",
+  "lastUpdated": "07/12/2026 06:32",
+  "updatedAt": "2026-12-07T05:32:05Z",
   "managers": [
     {
       "id": "8663482",
@@ -22563,8 +22563,8 @@
         ]
       },
       "8663449": {
-        "points": 59,
-        "totalPoints": 796,
+        "points": 60,
+        "totalPoints": 797,
         "position": 2,
         "playersPlayed": 10,
         "squadValue": 102893000,
@@ -22684,11 +22684,11 @@
             "name": "Giuliano Simeone",
             "teamId": 2,
             "pos": "MC",
-            "points": 8,
+            "points": 9,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 8,
+            "basePoints": 9,
             "goals": 1,
             "assists": 1,
             "yellowCards": 0,
@@ -22790,8 +22790,8 @@
         ]
       },
       "8658507": {
-        "points": 57,
-        "totalPoints": 715,
+        "points": 58,
+        "totalPoints": 716,
         "position": 3,
         "playersPlayed": 10,
         "squadValue": 69187000,
@@ -23001,11 +23001,11 @@
             "name": "Troy Parrott",
             "teamId": 4,
             "pos": "DL",
-            "points": 8,
+            "points": 9,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 8,
+            "basePoints": 9,
             "goals": 1,
             "assists": 0,
             "yellowCards": 0,
@@ -24382,7 +24382,7 @@
       },
       "8663449": {
         "points": 27,
-        "totalPoints": 823,
+        "totalPoints": 824,
         "position": 3,
         "playersPlayed": 6,
         "squadValue": 102625000,
@@ -25290,7 +25290,7 @@
       },
       "8658507": {
         "points": 4,
-        "totalPoints": 719,
+        "totalPoints": 720,
         "position": 7,
         "playersPlayed": 1,
         "squadValue": 51934000,
