@@ -1,7 +1,19 @@
 {
-"updatedAt": "2026-12-07T04:03:31Z",
+"updatedAt": "2026-12-08T05:09:35Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-08T05:09:35Z",
+"playerId": "31",
+"name": "Jan Oblak",
+"from": null,
+"to": "8664919",
+"tipo": "mercado",
+"valor": 10668000,
+"listado": 10686000,
+"precio": 10729000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-07T04:03:31Z",
 "playerId": "71530",
