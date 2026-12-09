@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "09/12/2026 20:01",
-  "updatedAt": "2026-12-09T19:01:21Z",
+  "lastUpdated": "09/12/2026 20:18",
+  "updatedAt": "2026-12-09T19:18:04Z",
   "managers": [
     {
       "id": "8663482",
@@ -11357,8 +11357,8 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 25,
-            "goalsConceded": 0
+            "minutes": 40,
+            "goalsConceded": 1
           },
           {
             "id": 53114,
@@ -11530,7 +11530,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 25,
+            "minutes": 40,
             "goalsConceded": 0
           },
           {
@@ -12003,7 +12003,7 @@
             "redCards": 0,
             "ownGoals": 0,
             "minutes": 25,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           {
             "id": 29223,
@@ -12349,11 +12349,11 @@
         "playersPlayed": 11,
         "squadValue": 40342000,
         "formation": "1-3-5-2",
-        "goals": 2,
+        "goals": 3,
         "goalsByPos": {
           "PT": 0,
           "DF": 0,
-          "MC": 1,
+          "MC": 2,
           "DL": 1
         },
         "redCards": 0,
@@ -12439,7 +12439,7 @@
             "redCards": 0,
             "ownGoals": 0,
             "minutes": 25,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           {
             "id": 27874,
@@ -12522,13 +12522,13 @@
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 2,
-            "goals": 0,
+            "basePoints": 9,
+            "goals": 1,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 25,
+            "minutes": 40,
             "goalsConceded": 0
           },
           {
@@ -12737,7 +12737,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 25,
+            "minutes": 43,
             "goalsConceded": 0
           },
           {
@@ -12773,8 +12773,8 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 25,
-            "goalsConceded": 0
+            "minutes": 43,
+            "goalsConceded": 1
           },
           {
             "id": 71616,
