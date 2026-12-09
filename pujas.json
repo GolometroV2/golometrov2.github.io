@@ -1,7 +1,19 @@
 {
-"updatedAt": "2026-12-08T05:09:35Z",
+"updatedAt": "2026-12-09T04:01:21Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-09T04:01:21Z",
+"playerId": "56926",
+"name": "Pau Cubarsi",
+"from": null,
+"to": "8663482",
+"tipo": "mercado",
+"valor": 15376000,
+"listado": 15376000,
+"precio": 15493000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-08T05:09:35Z",
 "playerId": "31",
