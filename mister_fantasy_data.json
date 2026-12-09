@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "09/12/2026 20:36",
-  "updatedAt": "2026-12-09T19:36:16Z",
+  "lastUpdated": "09/12/2026 20:52",
+  "updatedAt": "2026-12-09T19:52:47Z",
   "managers": [
     {
       "id": "8663482",
@@ -11357,7 +11357,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 58,
+            "minutes": 48,
             "goalsConceded": 2
           },
           {
@@ -11530,7 +11530,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 58,
+            "minutes": 48,
             "goalsConceded": 0
           },
           {
@@ -12528,7 +12528,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 58,
+            "minutes": 50,
             "goalsConceded": 0
           },
           {
@@ -12737,7 +12737,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 58,
+            "minutes": 50,
             "goalsConceded": 0
           },
           {
@@ -12773,7 +12773,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 58,
+            "minutes": 50,
             "goalsConceded": 2
           },
           {
