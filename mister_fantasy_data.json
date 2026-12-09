@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "09/12/2026 22:19",
-  "updatedAt": "2026-12-09T21:19:06Z",
+  "lastUpdated": "09/12/2026 22:35",
+  "updatedAt": "2026-12-09T21:35:29Z",
   "managers": [
     {
       "id": "8663482",
@@ -12727,11 +12727,11 @@
             "name": "Álex Berenguer",
             "teamId": 1,
             "pos": "MC",
-            "points": 10,
+            "points": 11,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 10,
+            "basePoints": 11,
             "goals": 1,
             "assists": 1,
             "yellowCards": 0,
