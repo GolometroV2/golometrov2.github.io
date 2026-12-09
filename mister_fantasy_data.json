@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "09/12/2026 20:52",
-  "updatedAt": "2026-12-09T19:52:47Z",
+  "lastUpdated": "09/12/2026 21:09",
+  "updatedAt": "2026-12-09T20:09:20Z",
   "managers": [
     {
       "id": "8663482",
@@ -11351,14 +11351,14 @@
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 1,
+            "basePoints": 2,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 48,
-            "goalsConceded": 2
+            "minutes": 65,
+            "goalsConceded": 3
           },
           {
             "id": 53114,
@@ -11530,7 +11530,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 48,
+            "minutes": 65,
             "goalsConceded": 0
           },
           {
@@ -12003,7 +12003,7 @@
             "redCards": 0,
             "ownGoals": 0,
             "minutes": 25,
-            "goalsConceded": 2
+            "goalsConceded": 3
           },
           {
             "id": 29223,
@@ -12439,7 +12439,7 @@
             "redCards": 0,
             "ownGoals": 0,
             "minutes": 25,
-            "goalsConceded": 2
+            "goalsConceded": 3
           },
           {
             "id": 27874,
@@ -12528,7 +12528,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 50,
+            "minutes": 60,
             "goalsConceded": 0
           },
           {
@@ -12737,7 +12737,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 50,
+            "minutes": 65,
             "goalsConceded": 0
           },
           {
@@ -12773,8 +12773,8 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 50,
-            "goalsConceded": 2
+            "minutes": 65,
+            "goalsConceded": 3
           },
           {
             "id": 71616,
