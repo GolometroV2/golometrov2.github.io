@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "09/12/2026 21:11",
-  "updatedAt": "2026-12-09T20:11:05Z",
+  "lastUpdated": "09/12/2026 21:27",
+  "updatedAt": "2026-12-09T20:27:46Z",
   "managers": [
     {
       "id": "8663482",
@@ -11357,8 +11357,8 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 67,
-            "goalsConceded": 3
+            "minutes": 75,
+            "goalsConceded": 4
           },
           {
             "id": 53114,
@@ -11524,13 +11524,13 @@
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 1,
+            "basePoints": 2,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 67,
+            "minutes": 83,
             "goalsConceded": 0
           },
           {
@@ -12002,8 +12002,8 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 25,
-            "goalsConceded": 3
+            "minutes": -58,
+            "goalsConceded": 4
           },
           {
             "id": 29223,
@@ -12439,7 +12439,7 @@
             "redCards": 0,
             "ownGoals": 0,
             "minutes": 25,
-            "goalsConceded": 3
+            "goalsConceded": 4
           },
           {
             "id": 27874,
@@ -12731,13 +12731,13 @@
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 1,
+            "basePoints": 4,
             "goals": 0,
-            "assists": 0,
+            "assists": 1,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 67,
+            "minutes": 83,
             "goalsConceded": 0
           },
           {
@@ -12767,14 +12767,14 @@
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 2,
+            "basePoints": 3,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 67,
-            "goalsConceded": 3
+            "minutes": 82,
+            "goalsConceded": 4
           },
           {
             "id": 71616,
