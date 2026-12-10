@@ -1993,6 +1993,8 @@ body{background:radial-gradient(130% 420px at 50% -120px,color-mix(in oklab,var(
 .head{padding:28px 16px 10px}
 .head .pag-t{font-family:var(--f-num)!important;font-weight:800;font-size:clamp(52px,16vw,76px);line-height:.88;letter-spacing:-.01em;text-transform:none}
 .head h1{font-size:13px!important;margin-top:6px!important}
+.head.es-liga .pag-t{display:none}
+.head.es-liga h1{font-family:var(--f-num)!important;font-weight:800!important;font-size:clamp(52px,16vw,76px)!important;line-height:.88!important;letter-spacing:-.01em!important;color:var(--txt)!important;margin:0!important;overflow-wrap:anywhere}
 
 /* «El marcador» */
 .mk{position:relative;overflow:hidden;margin:4px 0 20px;padding:18px 18px 8px;border-radius:28px;background:var(--panel);box-shadow:var(--sh-surface);isolation:isolate}
@@ -2066,7 +2068,7 @@ main{padding-bottom:calc(var(--dock-h) + 40px + env(safe-area-inset-bottom))!imp
 <div id="tv" class="tv" role="dialog" aria-modal="true" aria-label="Modo marcador" hidden></div>
 <a class="salta" href="#contenido">Saltar al contenido</a>
 <main id="contenido" tabindex="-1">
-  <div class="head"><p class="pag-t" id="pagT">Liga</p><h1 id="titulo">Mi liga</h1></div>
+  <div class="head es-liga"><p class="pag-t" id="pagT">Liga</p><h1 id="titulo">Mi liga</h1></div>
   <div id="mkTop"></div>
   <div id="aviso" aria-live="polite"></div>
   <nav class="tabs" id="nav" aria-label="Secciones"></nav>
@@ -9259,7 +9261,10 @@ Object.entries(CONT).forEach(([sec, id]) => {
   }).observe(el, { childList: true });
 });
 // al cambiar de pestaña se cierra la hoja; el título de la página es la pestaña
-{ const ir0 = ir; ir = function (sec) { if (HOJA) hojaCerrar(); ir0.apply(this, arguments); const t = $("#pagT"); if (t) t.textContent = PAG_T[sec] || ""; hojasPreparar(sec); }; }
+{ const ir0 = ir; ir = function (sec) { if (HOJA) hojaCerrar(); ir0.apply(this, arguments); const t = $("#pagT"); if (t) t.textContent = PAG_T[sec] || "";
+  // en la portada (Liga) el título grande es el nombre de la liga; «Liga» ya lo dice la barra de abajo (el dueño, 10/12)
+  const hd = document.querySelector("main > .head"); if (hd) hd.classList.toggle("es-liga", sec === "clas");
+  hojasPreparar(sec); }; }
 // dirección con #hoja al abrir la web (p. ej., un enlace compartido a #previa): se abre cuando la pestaña ya está pintada
 setTimeout(() => { const k = location.hash.slice(1); if (!k) return; const s = Object.keys(HOJAS).find(x => HOJAS[x].some(e => e.k === k && !e.pt));
   if (s && s === seccion) { history.replaceState({ hoja: s + ":" + k }, "", "#" + k); hojaAbrir(s, k, null, true); } }, 4000);
