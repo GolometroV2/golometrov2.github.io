@@ -2,6 +2,8 @@
 
 > 10/12/2026: la estructura del «Marcador» se mantiene y el aspecto pasa al lenguaje visual de **HeroUI v3**, hecho en CSS propio (sin React ni librerías). Valores tomados de `@heroui/styles` (`themes/default/variables.css` y `components/*.css`); el acento azul de HeroUI es verde aquí. Capa en `index.html`, bloque «Estilo HeroUI», al final de `<style>`.
 
+> **«Videomarcador» (10/12/2026, encima de todo):** lo futurista sale del videomarcador LED del estadio. **Doto** (matriz de puntos redondos, OFL, `fuentes/doto.woff2`, `font-variation-settings:"ROND" 100`, siempre a 900) para cifras de 22 px o más y títulos de pantalla (MONEYBALL, MANAGERS, MI EQUIPO); el resto en la letra del sistema (Barlow Condensed deja de usarse). El marcador es un panel LED con textura de puntos de 6 px; en oscuro las cifras grandes usan `--led` con brillo `--led-glow` (en claro, `--accFg` sin brillo). Única animación orquestada: al abrir la app el marcador se enciende con un parpadeo de 420 ms (opacidad) y los puntos del líder cuentan de 0 a la cifra real en 900 ms (`mkEncender`); con movimiento reducido aparece quieto.
+
 > **«Retransmisión» (10/12/2026, encima de lo anterior):** la liga como una retransmisión de noche.
 > - **Navegación:** tres destinos en una isla flotante: **Liga** (`clas`), **Managers** (`eq`) y **Mi equipo** (con PIN; junta Capitán y Mercado con el selector `#miSeg`, y la barra recuerda el último en `MI_ULT`).
 > - **«El marcador»** (`htmlMarcadorLiga`, en `#mkTop`): abre la Liga con el líder, sus puntos en letra condensada de 84-124 px, su ventaja y del 2.º al 4.º.
