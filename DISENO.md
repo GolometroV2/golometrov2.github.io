@@ -1,4 +1,6 @@
-# Especificación de diseño: Golómetro «Marcador»
+# Especificación de diseño: Golómetro «Marcador» con estilo HeroUI
+
+> 10/12/2026: la estructura del «Marcador» se mantiene y el aspecto pasa al lenguaje visual de **HeroUI v3**, hecho en CSS propio (sin React ni librerías). Valores tomados de `@heroui/styles` (`themes/default/variables.css` y `components/*.css`); el acento azul de HeroUI es verde aquí. Capa en `index.html`, bloque «Estilo HeroUI», al final de `<style>`.
 
 Guía para los agentes y para quien toque `index.html`. Describe la web tal como está desde el lavado de imagen del 29/11/2026: PR #39, rama `claude/rediseno-ux`, copia de prueba en `previa.html`.
 
@@ -53,17 +55,21 @@ Están definidos en `:root`, en el bloque «Marcador». No se escriben valores s
 
 | Token | Oscuro | Claro | Uso |
 |---|---|---|---|
-| `--bg` | `#0f1311` | `#f3f5f3` | Fondo de la página (L0, 60 %) |
-| `--panel` | `#161b18` | `#ffffff` | Tarjetas, tabla, «Más», cabecera, barra inferior (L1) |
-| `--panel2` | `#1f2521` | `#eef2ef` | Controles, pastillas, hover de filas (L2) |
-| `--line` | `#ffffff17` | `#1018141a` | Todos los bordes y separadores (1 px) |
-| `--txt` | `#eef1ee` | `#111a15` | Texto principal (15,3:1 / 17,8:1) |
-| `--mut` | `#9ba69f` | `#56635b` | Texto secundario (6,9:1 / 6,3:1) |
-| `--acc` | `#2fbf71` | `#0f7b45` | Único acento: botón activo, barra, pestaña activa (10 %) |
-| `--accTxt` | `#06140c` | `#ffffff` | Texto encima de `--acc` (7,9:1 / 5,3:1) |
-| `--accFg` | `#55d690` | `#0b6e3d` | Acento usado como texto o icono (9,5:1 / 6,3:1) |
-| `--pos` / `--posBg` | `#55d690` | `#0b7a40` | Subidas, cifras positivas |
-| `--red` / `--redBg` | `#ff7a6b` | `#c3362b` | Bajadas, en directo, errores |
+| `--bg` | `oklch(12% .005 285.8)` | `oklch(.9702 0 0)` | Fondo de la página |
+| `--panel` | `oklch(.2103 .0059 285.89)` | `oklch(1 0 0)` | Superficies (Card de HeroUI): tarjetas, tabla, «Más», barra inferior |
+| `--panel2` | `oklch(.257 .0037 286.14)` | `oklch(.9524 .0013 286.37)` | Superficie dentro de una tarjeta |
+| `--line` / `--sep` | `oklch(28% / 25% …)` | `oklch(90% / 92% …)` | Separadores de lista (las superficies no llevan borde: anillo `--sh-surface`) |
+| `--txt` | `oklch(.9911 0 0)` | `oklch(.2103 .0059 285.89)` | Texto principal (17,3:1 / 17,7:1 sobre `--panel`) |
+| `--mut` | `oklch(70.5% .015 286)` | `oklch(.50 .0138 285.94)` | Texto secundario (6,8:1 / 6,0:1 sobre `--panel`; 5,3:1 sobre `--panel2` en claro) |
+| `--acc` | `oklch(.72 .17 152)` | `oklch(.52 .14 152)` | Único acento: botón principal, barra de progreso, líder |
+| `--accTxt` | `oklch(.2103 …)` | `oklch(.9911 0 0)` | Texto encima de `--acc` (7,7:1 / 5,0:1) |
+| `--accFg` / `--accBg` | `oklch(.80 .15 152)` / acento al 14 % | `oklch(.46 .13 152)` / acento al 12 % | Acento como texto o icono; fondo suave de chips, pestaña activa de la barra y líder (5,2:1 mínimo) |
+| `--pos` / `--posBg` | = `--accFg` / `--accBg` | = `--accFg` / `--accBg` | Subidas, cifras positivas |
+| `--red` / `--redBg` | `oklch(.72 .17 25)` | `oklch(.55 .2 25)` | Bajadas, saldos negativos, en directo (≥ 4,7:1) |
+| `--fill` / `--fill-h` | texto al 9 % / 12 % | texto al 4,5 % / 7 % | Carril de pestañas, botones secundarios, hover |
+| `--segment` | `oklch(.3964 .01 285.93)` | blanco | Pestaña elegida dentro del carril |
+| `--sh-surface` | anillo blanco 10 % + 1 px de sombra | anillo negro 5 % + 1 px de sombra | Contorno de toda superficie (sustituye al borde) |
+| `--sh-overlay` | anillo interior + sombra de 28 px | tres sombras suaves | Hojas laterales |
 
 - No se usa amarillo como acento. Los colores de medalla, de posición (`--pt`, `--df`…) y de puntos de Mister (`mp-*`) son **datos**, no acento.
 
@@ -71,12 +77,12 @@ Están definidos en `:root`, en el bloque «Marcador». No se escriben valores s
 
 | Rol | Fuente | Tamaño / peso | Dónde |
 |---|---|---|---|
-| Título de página | Archivo (`--f-body`) | 30 px / 700, interlineado 1,1, tracking −0,6 px | `.pag-t` (nombre de la pestaña) |
-| Subtítulo de liga | Archivo | 13 px / 600, `--mut` | `#titulo` |
-| Título de bloque | Archivo | 17 px / 650 | `.gh h2`, cabecera de hoja |
-| Texto | Archivo | 15 px / 400, interlineado 1,5 | `body` |
-| Secundario y notas | Archivo | 13 px, nunca menos de 12 px | `small`, `.note`, `.mas-l small` |
-| Cifras | Barlow Condensed (`--f-disp`) | 700, `tabular-nums`; 26 px en tablas, 23 px a ≤400 px | `.pts b`, KPI, pujas |
+| Título de página | Sistema (`--f-body`: system-ui) | 32 px / 700, tracking −0,03 em | `.pag-t` (nombre de la pestaña) |
+| Subtítulo de liga | Sistema | 13 px / 600, `--mut` | `#titulo` |
+| Título de bloque | Sistema | 17 px / 650 | `.gh h2`, cabecera de hoja |
+| Texto | Sistema | 15 px / 400, interlineado 1,5 | `body` |
+| Secundario y notas | Sistema | 13 px, nunca menos de 12 px | `small`, `.note`, `.mas-l small` |
+| Cifras | Sistema (`--f-disp` = `--f-body`) | 700, `tabular-nums`, tracking −0,01 em; 26 px en tablas | `.pts b`, KPI, pujas |
 
 - Las fuentes están guardadas en `fuentes/` (`archivo.woff2`, `barlow-condensed-700/800.woff2`, licencia OFL) y no se cargan de internet.
 - Pesos permitidos: 400, 600/650 y 700/800 (este último solo en cifras).
@@ -85,10 +91,12 @@ Están definidos en `:root`, en el bloque «Marcador». No se escriben valores s
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--r-l` | 14 px | Tarjetas, tabla, «Más» |
-| `--r-m` | 12 px | Bloques interiores |
-| `--r-s` | 8 px | Chapas, celdas |
-| Pastillas | 999 px | Pastillas, segmentados, pestañas de grupo |
+| `--r-l` | 24 px | Tarjetas, tabla, «Más», hojas en escritorio (Card de HeroUI) |
+| `--r-m` | 16 px | Elementos sueltos medianos |
+| Dentro de una tarjeta | 8 px | Radio concéntrico: 24 − 16 de relleno |
+| `--r-s` | 12 px | Chapas, celdas |
+| Píldoras | 999 px (`--r-pill`) | Botones, chips, pestañas, cinta «Ahora», indicador de la barra inferior |
+| Carril de pestañas | 20 px, relleno de 4 px | `.g-tabs`, `.seg`, `.tabla-sel` |
 | Relleno de tarjeta | 16 px | `.card` |
 | Margen lateral | 16 px | `main`, `.head` |
 | Ancho máximo | 680 px | `main`, cabecera y barra inferior centradas |
@@ -112,28 +120,30 @@ Están definidos en `:root`, en el bloque «Marcador». No se escriben valores s
 
 | Componente | Clase / función | Medidas | Notas |
 |---|---|---|---|
-| Cabecera | `.nav` | L1, borde inferior de 1 px | Escudo de 28 px y «Golómetro V2»; acciones: modo TV, buscar y actualizar |
-| Botón de icono | `.acciones button` | 44 × 44 px, radio de 10 px, borde `--line` | «Actualizar» lleva texto («hace 2 h»), ancho automático y relleno de 12 px |
-| Cinta «Ahora» | `.cinta` | 34 px de alto, `--panel2` | Etiqueta en `--acc` y resaltados en `--txt`; se para al pasar el dedo y sin animaciones |
+| Cabecera | `.nav` | Fondo de la página, sin línea | Escudo de 28 px y «Golómetro V2»; acciones: modo TV, buscar y actualizar |
+| Botón de icono | `.acciones button` | 44 × 44 px, píldora, fondo `--fill` (hover `--fill-h`) | Botón secundario de HeroUI; «Actualizar» lleva texto |
+| Cinta «Ahora» | `.cinta` | 36 px, píldora, `--panel` con `--sh-surface`, dentro de los márgenes (16 px) | Etiqueta como chip verde suave; se para al pasar el dedo y sin animación con movimiento reducido |
 | Título de página | `.head` → `.pag-t` + `#titulo` | Relleno 20/16/8 px | El texto cambia en `ir()` (`PAG_T`) |
 | Estado de jornada | `.av-j.vivo` | Línea, punto de 10 px en `--red` con halo de 4 px | El punto late cada 2 s (excepción documentada) |
 | Selector de tabla | `.seg.tabla-sel` | Dos botones de 44 px de alto | «En directo · J#» / «General»; estado en `TABLA` y clase `body.tabla-vivo` |
-| Tabla de clasificación | `ul.rank` | Marco L1 de 14 px; filas de 60 px como mínimo con separador | Líder con fondo `--accBg` y cifra en `--accFg`; pulsar despliega el detalle (`.det`) |
+| Tabla de clasificación | `ul.rank` | Superficie de 24 px; filas de 60 px con separador `--sep` | Líder con fondo `--accBg` y cifra en `--accFg` |
 | Lista «Más» | `nav.mas` → `.mas-l` | Marco L1; filas de 60 px; icono de 36 px en `--panel2` | Fila con título de 15/600, descripción de 13 px y chevron; abre la hoja con `data-hoja="sec:k"` |
 | Hoja lateral | `#hoja`, `.hoja-cab`, `.hoja-cuerpo` | `min(100%, 560px)`, pantalla completa en el móvil y a la derecha en escritorio | Cabecera L1 con botón «Volver» de 44 px y título de 17/650; fondo `#0008` (`#0005` en claro) |
-| Tarjeta | `.card` | L1, borde de 1 px, radio de 14 px, relleno de 16 px | Sin sombra ni degradado; **nunca tarjeta dentro de tarjeta** |
-| Pastilla / segmentado | `.pill`, `.seg button`, `.g-tabs [role=tab]`, `.jsel-*` | L2, radio de 999 px | Activo: `--acc` con `--accTxt` |
-| Aviso | `.aviso` | `--panel2`, filo izquierdo de 3 px en `--acc`, 14 px | Versión plegable `.aviso-d` (resumen de 44 px con candado y chevron) |
-| Barra inferior | `#nav` | 64 px, L1, borde superior | Iconos de línea de 24 px (`ico()`) y etiqueta de 12/600; activo en `--accFg` con barra superior de 3 px |
+| Tarjeta | `.card` | `--panel`, sin borde, `--sh-surface`, radio de 24 px, relleno de 16 px | Dentro de una tarjeta: `--panel2`, sin sombra, radio de 8 px |
+| Pestañas / segmentado | `.g-tabs [role=tab]`, `.seg button`, `.tabla-sel button` | Carril `--fill` de 20 px con 4 px de relleno; segmentos en píldora de 36 px (44 px en táctil) | Elegido: `--segment` con sombra suave y texto `--txt`; resto `--mut` |
+| Chip / filtro | `.pill`, `.jsel-t`, `.tabs .tab` | Píldora `--fill`, 36 px (44 px en táctil) | Elegido: `--accBg` y texto `--accFg` (Chip de HeroUI) |
+| Botón | general | Píldora; encoge al 97 % al pulsar (sin movimiento reducido: no) | Principal en `--acc` con `--accTxt` |
+| Aviso | `.aviso` | Superficie con `--sh-surface`, radio de 24 px | Versión plegable `.aviso-d` (resumen de 44 px con candado y chevron) |
+| Barra inferior | `#nav` | 64 px, `--panel`, separador y sombra arriba | Iconos de 24 px; activo en `--accFg` con píldora `--accBg` de 56 × 30 px detrás del icono |
 | Iconos | `ICO`, `ico(nombre, clase)` | 24 × 24, trazo 1,8, `currentColor` | Al añadir uno, mismo estilo; nada de emojis como icono |
 
 ## 5. Estados e interacciones
 
 | Elemento | Estado | Comportamiento |
 |---|---|---|
-| Fila de tabla o de «Más» | Hover | Fondo `--panel2` (sin mover nada) |
+| Fila de tabla o de «Más» | Hover | Fondo `--fill` (solo con puntero que hace hover) |
 | Cualquier control | Foco con teclado | `:focus-visible`: contorno de 2 px en `--acc`, desplazado 2 px (−2 px dentro de pestañas y filas) |
-| Pastilla o pestaña | Activa | Fondo `--acc` y texto `--accTxt`; `aria-pressed` / `aria-selected` |
+| Pestaña / chip | Activo | Pestaña: segmento `--segment` con sombra; chip: `--accBg` y `--accFg`; `aria-pressed` / `aria-selected` |
 | Fila de «Más» | Pulsar | Abre la hoja, `history.pushState` con `#k` y el foco va a «Volver» |
 | Hoja | Cerrar | «Volver», Escape, el botón atrás del móvil o tocar el fondo. El bloque vuelve a la pestaña y el foco a la fila que la abrió |
 | Hoja | Repintado | El bloque nuevo sustituye al viejo dentro de la hoja; la lista «Más» no se rehace si no cambia (`_firma`) |

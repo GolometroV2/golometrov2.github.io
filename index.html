@@ -1841,6 +1841,142 @@ body.tabla-vivo #app>.rank,body.tabla-vivo #app>[role=group],body.tabla-vivo #ap
 .acciones button{width:44px!important;height:44px!important}
 .acciones .refresh{width:auto!important}
 .yo-b,.tuj-cambia{min-height:44px}
+
+/* ===== Estilo HeroUI (10/12, pedido del dueño: «nueva interfaz para toda la app» con HeroUI y las skills better-*) =====
+   Lenguaje visual de HeroUI v3 hecho en CSS propio (sin React ni librerías): fondo neutro, superficies sin borde con un
+   anillo de 1 px y 1 px de sombra, radios grandes (tarjetas 24 px, controles en píldora), pestañas como segmentos sobre
+   un carril translúcido, chips suaves y foco con anillo de 2 px separado 2 px. Valores tomados de
+   @heroui/styles (themes/default/variables.css, components/*.css); el acento azul de HeroUI pasa a verde (paleta del
+   dueño, sin amarillo). La estructura del «Marcador» (un patrón por pestaña, «Más» y hojas) no cambia. */
+:root{
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-disp:var(--f-body);
+  --bg:oklch(12% .005 285.8);--panel:oklch(.2103 .0059 285.89);--panel2:oklch(.257 .0037 286.14);--panel3:oklch(.2721 .0024 247.91);
+  --line:oklch(28% .006 286.03);--sep:oklch(25% .006 286.03);--txt:oklch(.9911 0 0);--mut:oklch(70.5% .015 286.07);
+  --acc:oklch(.72 .17 152);--accFg:oklch(.80 .15 152);--accTxt:oklch(.2103 .0059 285.89);
+  --accBg:color-mix(in oklab,var(--acc) 14%,transparent);--pos:var(--accFg);--posBg:var(--accBg);
+  --red:oklch(.72 .17 25);--redBg:color-mix(in oklab,oklch(.594 .1967 24.63) 15%,transparent);--cal:var(--acc);
+  --fill:color-mix(in oklab,var(--txt) 9%,transparent);--fill-h:color-mix(in oklab,var(--txt) 12%,transparent);
+  --segment:oklch(.3964 .01 285.93);--focus:var(--acc);
+  --sh-surface:0 0 0 1px rgba(255,255,255,.1),0 1px 2px 0 rgba(0,0,0,.4);
+  --sh-overlay:0 0 1px 0 rgba(255,255,255,.3) inset,0 14px 28px 0 rgba(0,0,0,.4);
+  --sh-segment:0 1px 2px rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.06);
+  --r-l:24px;--r-m:16px;--r-s:12px;--r-pill:999px;--tipBg:var(--panel);--ink:var(--bg);
+  --ease-smooth:cubic-bezier(.25,.1,.25,1)}
+@media (prefers-color-scheme:light){:root{
+  --bg:oklch(.9702 0 0);--panel:oklch(1 0 0);--panel2:oklch(.9524 .0013 286.37);--panel3:oklch(.9373 .0013 286.37);
+  --line:oklch(90% .004 286.32);--sep:oklch(92% .004 286.32);--txt:oklch(.2103 .0059 285.89);--mut:oklch(.50 .0138 285.94);
+  --acc:oklch(.52 .14 152);--accFg:oklch(.46 .13 152);--accTxt:oklch(.9911 0 0);
+  --accBg:color-mix(in oklab,var(--acc) 12%,transparent);
+  --red:oklch(.55 .2 25);--redBg:color-mix(in oklab,oklch(.6532 .2328 25.74) 13%,transparent);
+  --fill:color-mix(in oklab,var(--txt) 4.5%,transparent);--fill-h:color-mix(in oklab,var(--txt) 7%,transparent);
+  --segment:oklch(1 0 0);
+  --sh-surface:0 0 0 1px rgba(0,0,0,.05),0 1px 2px 0 rgba(0,0,0,.05);
+  --sh-overlay:0 2px 8px 0 rgba(0,0,0,.06),0 -6px 12px 0 rgba(0,0,0,.03),0 14px 28px 0 rgba(0,0,0,.08);
+  --sh-segment:0 1px 2px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.04)}}
+html{scrollbar-color:color-mix(in oklch,var(--txt) 15%,transparent) transparent;scrollbar-width:thin}
+body{background:var(--bg)!important;color:var(--txt);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+/* cifras en la misma letra, con números de ancho fijo y peso de marcador */
+.pts b,.ch-kpi b,.ct-n,.pp,.cr b,.mpuja b,.jp-pts,.jp-right b,.pdp,.du-mc b,.pl-tr b,.mu-d b,.mu-m{font-family:var(--f-body)!important;font-weight:700!important;font-stretch:100%!important;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.logo,.gh h2,h3.sec,.ordlbl,#nav .tab,.tabs .tab,.pill,.jsel-n,.jsel-t,.refresh,.cdet-card>summary.sumh,.cr-t{font-family:var(--f-body)!important}
+
+/* foco de HeroUI: anillo de 2 px del acento, separado 2 px del control */
+:where(a,button,summary,[role=button],[role=tab],[tabindex="0"],input,select,textarea):focus-visible{outline:2px solid var(--focus)!important;outline-offset:2px!important;box-shadow:none}
+.mas-l button:focus-visible,.rank .rowbtn:focus-visible{outline-offset:-2px!important}
+
+/* cabecera: fondo de la página, sin línea; acciones como botones redondos de HeroUI (secundarios) */
+.nav{background:var(--bg)!important;border-bottom:0!important;box-shadow:none!important}
+.logo{font-size:17px;font-weight:650;letter-spacing:-.02em}
+.acciones button{border:0!important;background:var(--fill)!important;border-radius:var(--r-pill)!important;color:var(--txt)!important}
+@media (hover:hover){.acciones button:hover{background:var(--fill-h)!important}}
+.acciones .refresh{font-size:13px;font-weight:600;padding:0 14px!important}
+.busc{border:0!important;background:var(--fill)!important;border-radius:var(--r-pill)!important}
+/* cinta «Ahora»: superficie con anillo, en píldora y dentro de los márgenes */
+.cinta{background:var(--panel)!important;border:0!important;box-shadow:var(--sh-surface);border-radius:var(--r-pill);margin:4px 16px 0;height:36px;max-width:calc(100% - 32px);color-scheme:normal}
+.cinta .ci-et{background:var(--accBg)!important;color:var(--accFg)!important;border-radius:var(--r-pill);margin:4px;padding:0 10px;font-weight:650}
+.cin-i::after{background:var(--line)!important}
+/* título de la pestaña */
+.head .pag-t{font-size:32px;font-weight:700;letter-spacing:-.03em}
+.head h1{color:var(--mut)!important;font-weight:500!important}
+
+/* superficies (Card de HeroUI): sin borde, anillo + sombra de 1 px, radio 24 */
+.card,.det,.mc,.ch,.mh,.tuj,.nov,ul.rank,.mas-l,.aviso,.aviso-d{background:var(--panel)!important;border:0!important;box-shadow:var(--sh-surface)!important;border-radius:var(--r-l)!important}
+.card{padding:16px}
+/* radios concéntricos: dentro de una tarjeta de 24 px con 16 px de margen, 24 − 16 = 8 px */
+.card .card,.card .mh,.card .ch,.card .det,.hoja-cuerpo .card .card{background:var(--panel2)!important;box-shadow:none!important;border-radius:8px!important}
+.gh h2{font-size:17px!important;font-weight:650!important;letter-spacing:-.01em}
+.ordlbl{font-size:13px;font-weight:600;color:var(--mut);letter-spacing:0;text-transform:none}
+.note{color:var(--mut)}
+/* separadores de lista (List de HeroUI): finos y sin llegar al borde */
+.rank .row{border-bottom:1px solid var(--sep)!important}
+.mas-l li+li{border-top:1px solid var(--sep)!important}
+.rank .row.lider{background:var(--accBg)!important}
+@media (hover:hover){.rank .rowbtn:hover,.mas-l button:hover{background:var(--fill)!important}}
+.rbar,.mu-bar{background:var(--fill)!important;border-radius:var(--r-pill)}
+.rbar i,.mu-bar i{border-radius:var(--r-pill)}
+.mas-i{background:var(--accBg)!important;color:var(--accFg)!important;border-radius:var(--r-pill)!important}
+
+/* pestañas y selectores (Tabs de HeroUI): carril translúcido con el segmento elegido en blanco/grafito */
+.g-tabs,.seg,.tabla-sel,.tabs.ord,.jsel-tabs{background:var(--fill)!important;border:0!important;border-radius:20px!important;padding:4px!important;gap:2px!important}
+.g-tabs [role=tab],.seg button,.tabla-sel button,.tabs.ord .tab{background:transparent!important;border:0!important;border-radius:var(--r-pill)!important;color:var(--mut)!important;font-weight:550!important;box-shadow:none!important;min-height:36px;transition:color 150ms var(--ease-smooth),background-color 150ms var(--ease-smooth),box-shadow 150ms var(--ease-out)}
+/* en pantallas táctiles, 44 px de alto (perfil de diseño, WCAG AA con margen) */
+@media (pointer:coarse){.g-tabs [role=tab],.seg button,.tabla-sel button,.tabs.ord .tab,.pill,.jsel-t,.tabs .tab{min-height:44px}}
+@media (hover:hover){.g-tabs [role=tab]:not(.on):hover,.seg button:not(.on):hover,.tabla-sel button:not(.on):hover,.tabs.ord .tab:not(.on):hover{color:var(--txt)!important}}
+.g-tabs [role=tab].on,.seg button.on,.tabla-sel button.on,.tabs.ord .tab.on{background:var(--segment)!important;color:var(--txt)!important;box-shadow:var(--sh-segment)!important}
+/* chips y filtros sueltos (Chip de HeroUI): píldora suave; el elegido, verde suave */
+.pill,.jsel-t,.jsel-j button,.tabs .tab{background:var(--fill)!important;border:0!important;border-radius:var(--r-pill)!important;color:var(--txt)!important;box-shadow:none!important;font-weight:550}
+.pill.on,.jsel-t.on,.jsel-j.on .jsel-n,.tabs .tab.on{background:var(--accBg)!important;color:var(--accFg)!important}
+.jp-pos2,.mu-m{border-radius:var(--r-pill)!important}
+
+/* botones (Button de HeroUI): píldora, 40 px, encoge al pulsar */
+button.prim,.btn-prim,.cta,.mer-cab button,.hoja-cab button,.tuj-cambia,.yo-b{border-radius:var(--r-pill)!important}
+.hoja-cab button{border:0!important;background:var(--fill)!important}
+@media (prefers-reduced-motion:no-preference){
+  button:active:not(:disabled),[role=button]:active,[role=tab]:active{transform:scale(.97);transition:transform 250ms var(--ease-smooth)}
+  .mas-l button:active,.rank .rowbtn:active,[data-muerto]:active{transform:none}}
+
+/* barra inferior: superficie flotante; la pestaña activa lleva una píldora verde suave detrás del icono */
+#nav{background:var(--panel)!important;border-top:0!important;box-shadow:0 -1px 0 var(--sep),0 -8px 24px rgba(0,0,0,.12)!important}
+#nav .tab{color:var(--mut)!important}
+#nav .tab.on{color:var(--accFg)!important}
+#nav .tab.on::before{display:none!important}
+#nav .tab .ti{display:grid;place-items:center;width:56px;height:30px;margin:0 auto 2px;border-radius:var(--r-pill);transition:background-color 150ms var(--ease-smooth)}
+#nav .tab.on .ti{background:var(--accBg)}
+#nav .tab .tl{font-weight:600}
+
+/* «Más» y hojas (Drawer de HeroUI): panel superpuesto con radio y sombra de capa */
+.hoja{background:var(--bg)!important;border-left:0!important;box-shadow:var(--sh-overlay)}
+@media (min-width:700px){.hoja{top:8px;bottom:8px;right:8px;border-radius:var(--r-l);overflow:hidden}}
+.hoja-cab{background:var(--bg)!important;border-bottom:0!important}
+.hoja-cab h2{font-size:18px;font-weight:650;letter-spacing:-.01em}
+.hoja-fondo{background:rgba(0,0,0,.5)!important}
+.hoja-cuerpo{overscroll-behavior:contain}
+
+/* avisos y plegables (Accordion de HeroUI) */
+.aviso-d>summary{min-height:48px;padding:0 16px}
+.aviso-d .aviso-chev{transition:transform 250ms var(--ease-smooth)}
+
+/* Muertómetro: ranking como botones y «Cómo se calcula» plegado */
+.mu-r{border-radius:4px;cursor:pointer}
+@media (hover:hover){.mu-r:hover{background:var(--fill)}}
+.mu-r.on{background:var(--accBg)}
+.mu-como{margin:0 0 12px}
+.mu-top{background:var(--accBg)!important;box-shadow:none!important;border-radius:8px!important;padding:14px 16px!important}
+.mu-top small{color:var(--mut)!important}.mu-top b{color:var(--txt);font-family:var(--f-body)!important;font-weight:700!important;letter-spacing:-.02em}
+.mu-cal{filter:none!important;font-size:30px}
+.mu-r{background:transparent!important;box-shadow:none!important}
+.mu-rk{background:var(--panel2);border-radius:8px;padding:4px}
+.mu-rk>.mu-r+.mu-r{box-shadow:0 -1px 0 var(--line)!important}
+.head h1{text-transform:none!important;letter-spacing:0!important}
+.mu-como>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:var(--r-pill);background:var(--fill);color:var(--txt);font-size:14px;font-weight:600;cursor:pointer;list-style:none}
+.mu-como>summary::-webkit-details-marker{display:none}
+.mu-como>summary svg{width:16px;height:16px;transition:transform 250ms var(--ease-smooth)}
+.mu-como[open]>summary svg{transform:rotate(90deg)}
+.mu-como>p{color:var(--mut);font-size:14px;line-height:1.55;margin:10px 4px 0;max-width:68ch;text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){.mu-como>summary svg,.aviso-d .aviso-chev,#nav .tab .ti,.g-tabs [role=tab],.seg button,.tabla-sel button{transition:none}}
+/* texto: los párrafos no dejan una palabra sola en la última línea y los títulos se equilibran */
+.note,.mas-l small,.mu-q small{text-wrap:pretty}
+.gh h2,.hoja-cab h2,.head .pag-t{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -2005,13 +2141,13 @@ function cargarDatos() {
 
 // Aviso de la próxima jornada: cuándo empieza (para poner once y capitán a tiempo) o cuántos partidos quedan
 // Novedades: se enseña una vez por versión (se puede cerrar); se guarda en este navegador
-const NOVEDADES_V = "2026-11-29a";
+const NOVEDADES_V = "2026-12-10a";
 function htmlNovedades() {
   let visto = false;
   try { visto = localStorage.getItem("novedades") === NOVEDADES_V; } catch (e) {}
   if (visto) return "";
   return `<div class="nov"><b>Novedades en el Golómetro</b>
-    <span>Nuevo aspecto: cada pestaña va al grano y lo demás está en «Más», que se abre en una hoja (con el botón atrás del móvil se cierra). Toca 📺 arriba para el <b>modo marcador</b> (la jornada a pantalla completa para la tele), 🖼️ para <b>compartir como imagen</b> la previa, la predicción o la crónica, y 📅 en la cuenta atrás para meter las jornadas en tu <b>calendario</b>. En Equipos, el <b>perfil de cada manager</b>.</span>
+    <span>Aspecto nuevo, más limpio y con botones y pestañas más fáciles de tocar. Cada pestaña va al grano y lo demás está en «Más» (se cierra con el botón atrás del móvil). Novedades: en Clasificación › «Por línea», <b>quién marcó cada gol</b>; en Equipos › Fichajes, el <b>Muertómetro</b> con el saldo de todos los fichajes de cada manager.</span>
     <button data-nov="1" aria-label="Cerrar novedades">Entendido</button></div>`;
 }
 // número de la jornada que se está jugando ahora mismo (algún partido empezado hace menos de 3 h), o null
@@ -4439,12 +4575,12 @@ function bloqueMuerto() {
   const fila = (e, quien) => `<li class="mu-f" data-ficha="${esc(e.p.id)}">${cara(e.p.id, e.p.name, e.p.teamId, 40)}
       <span class="mu-q"><b>${esc(e.p.name)}${e.p.pos ? ` <span class="jp-pos2" style="background:var(--${String(e.p.pos).toLowerCase()})">${esc(e.p.pos)}</span>` : ""}</b>
         <span class="mu-ad${e.mP != null ? " mu-ad3" : ""}">${media(e.mB)}<i>→</i>${media(e.mD)}${e.mP != null ? `<i>→</i>${media(e.mP)}` : ""}<small>${e.mP != null ? "antes · con él · después" : "pts por partido"}</small></span>
-        <small>${quien ? `${esc(e.m.name)} · ` : ""}${e.est === "muerto" ? "💀 llegó muerto" : e.est === "mediocre" ? "😐 llegó del montón" : "ya rendía"}: ${nf1.format(e.mA)} de media en ${e.aN} partidos${e.rN ? ` y sus últimos ${e.rN}, ${e.prev.join(", ")}` : ""} · ${e.dN} con él${e.actual ? "" : e.mP == null ? " (ya vendido)" : ` · sin él, ${nf1.format(e.mP)} en ${e.nP}: ${e.mP <= (e.mB + e.mD) / 2 ? "⚰️ volvió a bajar" : "siguió rindiendo (cuenta menos)"}`}${e.de ? ` · cláusula a ${esc(e.de.name)}` : ""} · se esperaba ${nf1.format(e.fuera)}${e.dN >= MUERTO.MIN_CON ? ` · ${Math.round(e.merito * 100)} % de que no sea suerte` : " · un solo partido: puede ser suerte"}</small></span>
+        <small>${quien ? `${esc(e.m.name)} · ` : ""}${e.est === "muerto" ? "💀 llegó muerto" : e.est === "mediocre" ? "😐 llegó del montón" : "ya rendía"}: ${nf1.format(e.mA)} de media en ${e.aN} partidos${e.rN ? ` y sus últimos ${e.rN}, ${e.prev.join(", ")}` : ""} · ${e.dN} con él${e.actual ? "" : e.mP == null ? " (ya vendido)" : ` · sin él, ${nf1.format(e.mP)} en ${e.nP}: ${e.mP <= (e.mB + e.mD) / 2 ? "⚰️ volvió a bajar" : "siguió rindiendo (cuenta menos)"}`}${e.de ? ` · cláusula a ${esc(e.de.name)}` : ""} · ${sgn(e.aporta / e.dN)} por partido sobre lo esperado (${nf1.format(e.fuera)})${e.resucita || e.merito >= MUERTO.SEGURO ? ` · ${Math.round(e.merito * 100)} % de que no sea suerte` : ""}</small></span>
       <span class="mu-d"><b class="${e.aporta >= 0 ? "up" : "dn"}">${e.aporta >= 0 ? "+" : "−"}${nf1.format(Math.abs(e.aporta))}</b><small>al saldo</small></span></li>`;
-  const rank = M.ranking.map((r, k) => `<li class="mu-r${String(r.m.id) === sel ? " on" : ""}" data-muerto="${esc(r.m.id)}" style="--c:${col(r.i)}">
+  const rank = M.ranking.map((r, k) => `<li class="mu-r${String(r.m.id) === sel ? " on" : ""}" data-muerto="${esc(r.m.id)}" role="button" tabindex="0" aria-pressed="${String(r.m.id) === sel}" style="--c:${col(r.i)}">
       <span class="mu-p">${k + 1}</span>${avatar(r.m, r.i)}<span class="mu-q"><b>${esc(r.m.name)}</b>
         <span class="mu-bar${r.extra < 0 ? " neg" : ""}"><i style="--w:${(Math.abs(r.extra) / mx).toFixed(3)}"></i></span>
-        <small>${r.nT ? `mejoran ${r.sube} de ${r.nT} fichajes` : "sin fichajes que juzgar"}${r.n ? ` · 🧟 ${r.n === 1 ? "resucitó a" : r.n + " resucitados:"} ${r.L.map(e => esc(apellido(e.p.name))).join(", ")}` : r.mejor && r.mejor.delta > 0 ? ` · el que más subió, ${esc(apellido(r.mejor.p.name))} (${nf1.format(r.mejor.mB)} → ${nf1.format(r.mejor.mD)})` : ""}</small></span>
+        <small>${r.nT ? `${r.sube === 1 ? "mejora" : "mejoran"} ${r.sube} de ${r.nT} ${r.nT === 1 ? "fichaje" : "fichajes"}` : "sin fichajes que juzgar"}${r.n ? ` · 🧟 ${r.n === 1 ? "resucitó a" : r.n + " resucitados:"} ${r.L.map(e => esc(apellido(e.p.name))).join(", ")}` : r.mejor && r.mejor.delta > 0 ? ` · el que más subió, ${esc(apellido(r.mejor.p.name))} (${nf1.format(r.mejor.mB)} → ${nf1.format(r.mejor.mD)})` : ""}</small></span>
       <span class="mu-d"><b class="${r.extra >= 0 ? "" : "dn"}">${r.nT ? sgn(r.extra) : "0"}</b><small>pts</small></span></li>`).join("");
   let lista;
   if (sel) { const r = M.ranking.find(x => String(x.m.id) === sel), todas = r.T.slice().sort((a, b) => b.aporta - a.aporta);
@@ -4455,14 +4591,19 @@ function bloqueMuerto() {
       <span class="mu-q"><b>${esc(e.p.name)}</b><small>${esc(e.m.name)} se lo clausuló a ${esc(e.de ? e.de.name : "un rival")} por ${merEur(e.coste)}</small>
         <small>${e.dPts} pts en ${e.dN} ${e.dN === 1 ? "partido" : "partidos"} desde entonces · llegó con un nivel de ${nf1.format(e.mB)} por partido</small></span>
       <span class="mu-d"><b class="up">${nf1.format(e.porM)}</b><small>pts por M</small></span></li>`).join("");
-  return `<p class="note" style="margin:0 0 10px">¿A quién le rinden más los fichajes? De cada fichaje se calcula el nivel que se podía esperar de él al llegar y se compara con lo que ha hecho en su once (solo los partidos que le alineó), en puntos por partido. Ese nivel mezcla a partes iguales su media de la temporada antes de ficharlo y su racha de sus últimos 4 partidos, corregido por los pocos partidos que suele haber: 3 o 4 partidos dicen poco, así que se acerca a lo normal para un jugador de su posición y su precio el día que llegó (una estrella no se compara con uno cualquiera). Con esa corrección se acierta bastante más lo que hacen después. Si ya lo vendió o se lo clausularon, también cuenta lo que hizo después: si volvió a hundirse, vale más (solo rendía con él); si siguió rindiendo con otro, vale menos. «Llegó muerto» = estaba en el 25 % peor de su posición en LaLiga; «del montón» = en la mitad de abajo. La clasificación suma el saldo de todos sus fichajes con ${MUERTO.MIN_CON} o más partidos en su once (uno suelto no dice nada): lo que suben con él suma y lo que bajan resta. Para que un partidazo suelto (un gol aislado) no lo infle, su mejor partido con él cuenta como el segundo mejor (y si baja, el peor como el segundo peor). «Resucitado» se reserva para los casos muy claros: llegó muerto y con él rinde como el 25 % mejor de su posición, en ${MUERTO.MIN_CON} o más partidos, con al menos un ${Math.round(MUERTO.SEGURO * 100)} % de probabilidad de que no sea suerte (un partidazo suelto no basta). Solo se usan datos comprobados (los onces de cada jornada y el total de la temporada de Mister).${M.enJuego ? ` Incluye lo que llevan en la J${M.ultJ}, que se está jugando.` : ""}</p>
-    ${r1 && r1.extra > 0 ? `<div class="mu-top" style="--c:${col(r1.i)}"><span class="mu-cal" aria-hidden="true">💀</span><span><small>Rey de los muertos</small><b>${esc(r1.m.name)}</b><small>${sgn(r1.extra)} puntos de saldo con sus fichajes${r1.n ? ` · ${r1.n} ${r1.n === 1 ? "resucitado" : "resucitados"}` : ""}</small></span>${avatar(r1.m, r1.i)}</div>` : ""}
+  return `<p class="note" style="margin:0 0 10px">¿A quién le rinden más los fichajes? Cada fichaje compara lo que hace en su once con lo que se esperaba de él al llegar. Toca un manager para ver los suyos.</p>
+    <details class="mu-como"><summary>${ico("chev")}Cómo se calcula</summary><p>¿A quién le rinden más los fichajes? De cada fichaje se calcula el nivel que se podía esperar de él al llegar y se compara con lo que ha hecho en su once (solo los partidos que le alineó), en puntos por partido. Ese nivel mezcla a partes iguales su media de la temporada antes de ficharlo y su racha de sus últimos 4 partidos, corregido por los pocos partidos que suele haber: 3 o 4 partidos dicen poco, así que se acerca a lo normal para un jugador de su posición y su precio el día que llegó (una estrella no se compara con uno cualquiera). Con esa corrección se acierta bastante más lo que hacen después. Si ya lo vendió o se lo clausularon, también cuenta lo que hizo después: si volvió a hundirse, vale más (solo rendía con él); si siguió rindiendo con otro, vale menos. «Llegó muerto» = estaba en el 25 % peor de su posición en LaLiga; «del montón» = en la mitad de abajo. La clasificación suma el saldo de todos sus fichajes con ${MUERTO.MIN_CON} o más partidos en su once (uno suelto no dice nada): lo que suben con él suma y lo que bajan resta. Para que un partidazo suelto (un gol aislado) no lo infle, su mejor partido con él cuenta como el segundo mejor (y si baja, el peor como el segundo peor). «Resucitado» se reserva para los casos muy claros: llegó muerto y con él rinde como el 25 % mejor de su posición, en ${MUERTO.MIN_CON} o más partidos, con al menos un ${Math.round(MUERTO.SEGURO * 100)} % de probabilidad de que no sea suerte (un partidazo suelto no basta). Solo se usan datos comprobados (los onces de cada jornada y el total de la temporada de Mister).${M.enJuego ? ` Incluye lo que llevan en la J${M.ultJ}, que se está jugando.` : ""}</p><p>«Pts» = saldo de todos sus fichajes: lo que hicieron en su once menos el nivel que traían, partido a partido; los que mejoran suman y los que empeoran restan. Se compara con un manager normal (a todos les rinden los fichajes ${nf1.format(Math.abs(M.sesgo))} pts por partido ${M.sesgo >= 0 ? "más" : "menos"} de lo esperado).</p></details>
+    ${r1 && r1.extra > 0 ? `<div class="mu-top" style="--c:${col(r1.i)}"><span class="mu-cal" aria-hidden="true">💀</span><span><small>${r1.n ? "Rey de los muertos" : "Mejor saldo con sus fichajes"}</small><b>${esc(r1.m.name)}</b><small>${sgn(r1.extra)} puntos de saldo con sus fichajes${r1.n ? ` · ${r1.n} ${r1.n === 1 ? "resucitado" : "resucitados"}` : ""}</small></span>${avatar(r1.m, r1.i)}</div>` : ""}
     <ul class="mu-rk">${rank}</ul>
-    <p class="note" style="margin:4px 0 12px">«Pts» = saldo de todos sus fichajes: lo que hicieron en su once menos el nivel que traían, partido a partido; los que mejoran suman y los que empeoran restan. Se compara con un manager normal (a todos les rinden los fichajes ${nf1.format(Math.abs(M.sesgo))} pts por partido ${M.sesgo >= 0 ? "más" : "menos"} de lo esperado). Toca un manager para ver sus fichajes.</p>
+
     ${lista}
     ${claus ? `<p class="ordlbl" style="margin-top:14px">Cláusulas baratas que rinden</p><ul class="mu-l">${claus}</ul><p class="note">Clausulazos de 6 M o menos desde el 10/11 (antes no se guardaba el precio), ordenados por puntos desde entonces por cada millón pagado.</p>` : ""}`;
 }
-document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-muerto]"); if (!b) return; muertoSel = muertoSel === b.dataset.muerto ? null : b.dataset.muerto; pintarEquipos(); });
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-muerto]"); if (!b) return; muertoSel = muertoSel === b.dataset.muerto ? null : b.dataset.muerto; pintarEquipos();
+  const id = b.dataset.muerto, vuelve = () => { const nb = document.querySelector(`[data-muerto="${CSS.escape(id)}"]`); if (nb && document.activeElement !== nb) nb.focus({ preventScroll: true }); };
+  vuelve(); setTimeout(vuelve, 60); });
+// las filas del ranking también se abren con el teclado (Intro o espacio), como un botón
+document.addEventListener("keydown", e => { if (e.key !== "Enter" && e.key !== " ") return; const b = e.target.closest && e.target.closest("[data-muerto]"); if (!b || b !== e.target) return; e.preventDefault(); b.click(); });
 // Disciplina: tarjetas y goles en propia que han sumado los onces de cada manager en la temporada (solo datos pasados)
 function disciplinaDatos() {
   if (!D || !D.managers || !D.matchdays) return null;
