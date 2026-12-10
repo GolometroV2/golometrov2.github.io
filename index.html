@@ -2098,6 +2098,40 @@ main{padding-bottom:calc(var(--dock-h) + 40px + env(safe-area-inset-bottom))!imp
 /* barra inferior: la pestaña activa se enciende */
 #nav .tab.on .ti svg{filter:drop-shadow(0 0 6px color-mix(in oklab,var(--acc) 60%,transparent))}
 @media (prefers-color-scheme:light){#nav .tab.on .ti svg{filter:none}}
+
+/* ===== Rediseño total · fase 1 (10/12): cromos LED y valla LED =====
+   El capitán recomendado y la jugada del día (`.ch`) son cromos de videomarcador: franja verde arriba, textura de
+   puntos, la foto grande con un halo de foco, el nombre en LED y las cifras como casillas del marcador. La cinta «Ahora»
+   es la valla LED que rodea el campo (siempre oscura, también en modo claro, como las de verdad). */
+.ch{position:relative;overflow:hidden;background-color:var(--panel)!important;background-image:radial-gradient(circle,var(--led-dot) 1px,transparent 1.3px)!important;background-size:6px 6px!important;border:0!important;box-shadow:var(--sh-surface)!important;border-radius:28px!important;padding:22px 18px 16px!important;isolation:isolate}
+.ch::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--acc)}
+.ch-top{gap:16px!important;align-items:center!important}
+.ch-top>.cara{--t:104px!important;flex:none;box-shadow:0 0 0 3px var(--panel),0 0 0 5px color-mix(in oklab,var(--acc) 70%,transparent),0 0 34px color-mix(in oklab,var(--acc) 35%,transparent);border-radius:50%}
+.ch-q small{font-size:13px!important;font-weight:600!important;color:var(--accFg)!important;letter-spacing:0}
+.ch-q b{font-family:var(--f-num)!important;font-variation-settings:"ROND" 100;font-weight:900!important;font-size:clamp(26px,8vw,34px)!important;line-height:1!important;letter-spacing:0!important;text-transform:uppercase;margin:4px 0 2px;flex-wrap:wrap}
+.ch-q b .st,.ch-q b .jp-pos2{font-family:var(--f-body);font-size:12px;text-transform:none}
+.ch-vs{font-size:13px;color:var(--mut)}
+/* casillas del marcador */
+.ch-kpi{gap:8px!important;margin:18px 0 12px!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+.ch-kpi>span{background:color-mix(in oklab,var(--bg) 70%,var(--panel))!important;border:0!important;border-radius:16px!important;padding:12px 10px 10px!important;box-shadow:inset 0 0 0 1px var(--sep)}
+.ch-kpi b{font-size:clamp(24px,7.4vw,32px)!important;line-height:1!important;display:block}
+.ch-kpi b.up,.ch-kpi>span:first-child b{color:var(--led)!important;text-shadow:var(--led-glow)}
+.ch-kpi small{font-size:12px!important;color:var(--mut)!important;line-height:1.25!important;display:block;margin-top:6px}
+.ch-por{font-size:15px;line-height:1.45;text-wrap:pretty}
+.ch-bar{background:var(--fill)!important;border-radius:var(--r-pill)!important}
+.ch-bar i{background:color-mix(in oklab,var(--acc) 45%,transparent)!important;border-radius:var(--r-pill)!important}
+.ch-bar b{background:var(--led)!important;box-shadow:0 0 10px var(--acc)}
+.cdet>summary{border-radius:var(--r-pill)}
+
+/* valla LED: oscura siempre, letra de puntos, el texto pasa como en el estadio */
+.cinta{background-color:#06100b!important;background-image:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1.3px)!important;background-size:5px 5px!important;color:oklch(.9 .17 152)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.18)!important;height:40px!important;color-scheme:dark}
+.cinta .ci-pista,.cinta .cin-i{font-family:var(--f-num);font-variation-settings:"ROND" 100;font-weight:900;font-size:17px;letter-spacing:.02em;text-transform:uppercase}
+.cinta .cin-i b,.cinta .cin-i strong{color:#fff!important;font-weight:900}
+.cinta .cin-i::after{background:rgba(255,255,255,.25)!important}
+.tuj-i{display:grid!important;place-items:center;width:40px!important;height:40px;border-radius:50%;background:var(--accBg);color:var(--accFg);font-size:18px!important}
+.tuj-i svg{width:20px;height:20px}
+.cinta .ci-et{font-family:var(--f-body)!important;background:oklch(.72 .17 152)!important;color:#06100b!important;font-weight:700;text-transform:none;letter-spacing:0}
+@media (prefers-color-scheme:dark){.cinta .ci-pista{text-shadow:0 0 8px rgba(80,255,150,.35)}}
 </style>
 </head>
 <body>
@@ -3028,7 +3062,10 @@ function copiarTexto(btn, txt, base) {
 
 /* ---------- Tu jornada: lo que te toca hacer antes de que empiece (capitán, opciones, alertas, valor y mercado) ---------- */
 let merPedidoTuj = false;
-const filaTuj = (ico, tit, txt, sec) => `<li><button class="tuj-f" ${sec ? `data-s="${sec}"` : ""}><span class="tuj-i">${ico}</span><span class="tuj-x"><small>${tit}</small><b>${txt}</b></span>${sec ? `<span class="tuj-a" aria-hidden="true">›</span>` : ""}</button></li>`;
+// «Tu jornada»: iconos de línea propios en vez de emojis (perfil de diseño: nada de emojis como iconos)
+const TUJ_ICO = { "⏱️": "reloj", "⏳": "reloj", "✅": "lista", "🔮": "curva", "🎖️": "capitan", "🎲": "dado", "📈": "barras", "📉": "barras", "💸": "mercado" };
+function tujIco(e) { return TUJ_ICO[e] ? ico(TUJ_ICO[e]) : e; }
+const filaTuj = (ico, tit, txt, sec) => `<li><button class="tuj-f" ${sec ? `data-s="${sec}"` : ""}><span class="tuj-i">${tujIco(ico)}</span><span class="tuj-x"><small>${tit}</small><b>${txt}</b></span>${sec ? `<span class="tuj-a" aria-hidden="true">›</span>` : ""}</button></li>`;
 // Con la jornada a medias: cómo vas, cuántos te faltan, cómo acabarías y qué te daba la previa
 function pintarTuJornadaVivo(cont) {
   const j = jornadas().slice(-1)[0]; if (!j) return false;
@@ -3066,7 +3103,7 @@ function pintarTuJornada() {
     return;
   }
   const filas = [];
-  const fila = (ico, tit, txt, sec) => `<li><button class="tuj-f" ${sec ? `data-s="${sec}"` : ""}><span class="tuj-i">${ico}</span><span class="tuj-x"><small>${tit}</small><b>${txt}</b></span>${sec ? `<span class="tuj-a" aria-hidden="true">›</span>` : ""}</button></li>`;
+  const fila = (ico, tit, txt, sec) => `<li><button class="tuj-f" ${sec ? `data-s="${sec}"` : ""}><span class="tuj-i">${tujIco(ico)}</span><span class="tuj-x"><small>${tit}</small><b>${txt}</b></span>${sec ? `<span class="tuj-a" aria-hidden="true">›</span>` : ""}</button></li>`;
   // capitán
   let rc = null; if (iaOk) try { rc = recomendarCapitanes({ cal: CAL, D, E, managerId: yo.m.id }); } catch (e) {}
   const cap = rc && (rc.candidatos || []).find(c => c.score > -Infinity);
