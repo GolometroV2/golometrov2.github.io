@@ -2,6 +2,13 @@
 
 > 10/12/2026: la estructura del «Marcador» se mantiene y el aspecto pasa al lenguaje visual de **HeroUI v3**, hecho en CSS propio (sin React ni librerías). Valores tomados de `@heroui/styles` (`themes/default/variables.css` y `components/*.css`); el acento azul de HeroUI es verde aquí. Capa en `index.html`, bloque «Estilo HeroUI», al final de `<style>`.
 
+> **«Retransmisión» (10/12/2026, encima de lo anterior):** la liga como una retransmisión de noche.
+> - **Navegación:** tres destinos en una isla flotante: **Liga** (`clas`), **Managers** (`eq`) y **Mi equipo** (con PIN; junta Capitán y Mercado con el selector `#miSeg`, y la barra recuerda el último en `MI_ULT`).
+> - **«El marcador»** (`htmlMarcadorLiga`, en `#mkTop`): abre la Liga con el líder, sus puntos en letra condensada de 84-124 px, su ventaja y del 2.º al 4.º.
+> - **Color de cada manager** (`--c` = `col(i)`): franja de 4 px a la izquierda y velo plano del 7 % (14 % el líder) en las filas de Liga y Managers.
+> - **Letra:** Barlow Condensed (`--f-num`, `fuentes/`) para títulos de pestaña (52-76 px), títulos de bloque y cifras grandes; texto en la del sistema.
+> - **Fondo:** único resplandor verde arriba de la página (los focos del estadio); ningún otro degradado.
+
 Guía para los agentes y para quien toque `index.html`. Describe la web tal como está desde el lavado de imagen del 29/11/2026: PR #39, rama `claude/rediseno-ux`, copia de prueba en `previa.html`.
 
 Las reglas de gusto están en `.ux-profile.md`: estilo Stripe, lo que está prohibido, nivel AA, tono e iconos. Este documento dice **cómo está construido** cada elemento. Si algo de aquí choca con `.ux-profile.md`, manda el perfil.
