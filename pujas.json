@@ -1,7 +1,19 @@
 {
-"updatedAt": "2026-12-10T04:01:10Z",
+"updatedAt": "2026-12-10T19:54:40Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-10T19:54:40Z",
+"playerId": "22527",
+"name": "Aimar Oroz",
+"from": "8658507",
+"to": "13179902",
+"tipo": "clausula",
+"valor": 1259000,
+"listado": null,
+"precio": 4934850,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-10T04:01:10Z",
 "playerId": "52117",
