@@ -1,7 +1,79 @@
 {
-"updatedAt": "2026-12-10T04:01:10Z",
+"updatedAt": "2026-12-11T04:02:20Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-11T04:02:20Z",
+"playerId": "49275",
+"name": "André Almeida",
+"from": null,
+"to": "8664914",
+"tipo": "mercado",
+"valor": 523000,
+"listado": 468000,
+"precio": 689999,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-11T04:02:20Z",
+"playerId": "59042",
+"name": "Peque Fernández",
+"from": null,
+"to": "8664914",
+"tipo": "mercado",
+"valor": 314000,
+"listado": 249000,
+"precio": null,
+"clausulaMinima": true
+},
+{
+"ts": "2026-12-11T04:02:20Z",
+"playerId": "18186",
+"name": "Jules Koundé",
+"from": null,
+"to": "8664914",
+"tipo": "mercado",
+"valor": 5925000,
+"listado": 5830000,
+"precio": 6896999,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-11T04:02:20Z",
+"playerId": "24",
+"name": "Unai López",
+"from": null,
+"to": "8663449",
+"tipo": "mercado",
+"valor": 9911000,
+"listado": 9837000,
+"precio": 9911000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-11T04:02:20Z",
+"playerId": "33053",
+"name": "Adrián de la Fuente",
+"from": null,
+"to": "10303392",
+"tipo": "mercado",
+"valor": 10209000,
+"listado": 10168000,
+"precio": 10302000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-10T19:54:40Z",
+"playerId": "22527",
+"name": "Aimar Oroz",
+"from": "8658507",
+"to": "13179902",
+"tipo": "clausula",
+"valor": 1259000,
+"listado": null,
+"precio": 4934850,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-10T04:01:10Z",
 "playerId": "52117",
