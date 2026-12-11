@@ -2051,87 +2051,31 @@ main{padding-bottom:calc(var(--dock-h) + 40px + env(safe-area-inset-bottom))!imp
 .eq-sel .av,.yo-av .av{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c,transparent)}
 @media (prefers-reduced-motion:reduce){.mk-vivo{animation:none}}
 
-/* ===== «Videomarcador» (10/12, el dueño: «quiero una aplicación futurista; puedes cambiar colores, fuentes, disposición
-   y crear animaciones») · Lo futurista sale del propio fútbol: el videomarcador LED del estadio. Cifras y títulos de
-   pantalla en Doto (matriz de puntos redondos, OFL, `fuentes/doto.woff2`), el marcador de la Liga como un panel LED que
-   se enciende al abrir la app y cuenta los puntos, y en modo oscuro las cifras brillan como LEDs. Texto en la letra del
-   sistema: dos familias en total (Barlow Condensed deja de usarse). */
-@font-face{font-family:"Doto";src:url("fuentes/doto.woff2") format("woff2");font-weight:100 900;font-display:swap}
-:root{--f-num:"Doto",ui-monospace,monospace;--led:oklch(.9 .17 152);--led-glow:0 0 14px color-mix(in oklab,var(--acc) 55%,transparent);--led-dot:rgba(255,255,255,.055)}
-@media (prefers-color-scheme:light){:root{--led:var(--accFg);--led-glow:none;--led-dot:rgba(0,0,0,.05)}}
-/* todo lo que va en LED: puntos redondos, cifras de ancho fijo */
-/* el LED solo a partir de ~22 px y siempre en su grosor máximo (por debajo los puntos no se leen) */
-.head .pag-t,.head.es-liga h1,.mk-pts b,.mk-sig em,.rank .pts b,.ch-kpi b,.ct-n,.mpuja b,.jp-pts,.pdp,.du-mc b,.mu-d b,.cr b,.led{font-family:var(--f-num)!important;font-variation-settings:"ROND" 100;font-weight:900!important;font-variant-numeric:tabular-nums;letter-spacing:0!important}
-.mk-et,.mk-dif,.mk-p,.rank .pos,.jp-right b{font-family:var(--f-body)!important;font-variation-settings:normal}
-/* títulos de bloque vuelven a la letra del sistema, en negrita (el LED se reserva para cifras y títulos de pantalla) */
-.gh h2,.hoja-cab h2,.mas-t,.ordlbl.big{font-family:var(--f-body)!important;font-weight:700!important;letter-spacing:-.01em!important}
-.gh h2{font-size:19px!important}.hoja-cab h2{font-size:20px!important}.mas-t{font-size:19px}
-
-/* título de pantalla en LED: MONEYBALL en la portada, Managers y Mi equipo en las demás */
-.head .pag-t,.head.es-liga h1{font-size:clamp(40px,12.5vw,64px)!important;line-height:1!important;text-transform:uppercase;color:var(--txt)!important}
-@media (prefers-color-scheme:dark){.head.es-liga h1{text-shadow:0 0 18px rgba(255,255,255,.18)}}
-
-/* el marcador, panel LED: textura de puntos de pantalla y cifras encendidas */
-.mk{background-color:var(--panel)!important;background-image:radial-gradient(circle,var(--led-dot) 1px,transparent 1.3px);background-size:6px 6px;background-position:3px 3px}
-.mk-et{font-weight:600;font-size:13px;color:var(--mut)}
-.mk-pts{flex-wrap:wrap}
-.mk-pts b{font-size:clamp(84px,25vw,140px)!important;line-height:.82!important;color:var(--led)!important;text-shadow:var(--led-glow)}
-.mk-pts span{font-family:var(--f-body)}
-.mk-dif{font-weight:700;font-size:15px;color:var(--accFg);margin:10px 0 16px!important}
-.mk-sig em{font-size:24px;color:var(--mut)}
-.mk-p{font-weight:700;font-size:17px}
-/* filas: puntos en LED; el líder encendido */
-.rank .pts b{font-size:28px!important}
-#eq .rank .pts b{font-size:22px!important}
-.rank .row.lider .pts b{color:var(--led)!important;text-shadow:var(--led-glow)}
-.rank .pos{font-weight:700;font-size:16px}
-
-/* encendido del marcador al abrir la app: el panel se enciende con un parpadeo corto de LED y las cifras cuentan
-   (una sola animación orquestada; sin movimiento reducido, aparece ya quieto) */
-@media (prefers-reduced-motion:no-preference){
-  .mk.enciende{animation:ledOn 420ms steps(1,end) both}
-  .mk.enciende .mk-sig li{animation:ledFila 300ms var(--ease-out) both}
-  .mk.enciende .mk-sig li:nth-child(2){animation-delay:80ms}.mk.enciende .mk-sig li:nth-child(3){animation-delay:160ms}
-  @keyframes ledOn{0%{opacity:0}20%{opacity:.85}30%{opacity:.2}45%{opacity:1}55%{opacity:.6}70%,100%{opacity:1}}
-  @keyframes ledFila{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
-}
-/* barra inferior: la pestaña activa se enciende */
-#nav .tab.on .ti svg{filter:drop-shadow(0 0 6px color-mix(in oklab,var(--acc) 60%,transparent))}
-@media (prefers-color-scheme:light){#nav .tab.on .ti svg{filter:none}}
-
-/* ===== Rediseño total · fase 1 (10/12): cromos LED y valla LED =====
-   El capitán recomendado y la jugada del día (`.ch`) son cromos de videomarcador: franja verde arriba, textura de
-   puntos, la foto grande con un halo de foco, el nombre en LED y las cifras como casillas del marcador. La cinta «Ahora»
-   es la valla LED que rodea el campo (siempre oscura, también en modo claro, como las de verdad). */
-.ch{position:relative;overflow:hidden;background-color:var(--panel)!important;background-image:radial-gradient(circle,var(--led-dot) 1px,transparent 1.3px)!important;background-size:6px 6px!important;border:0!important;box-shadow:var(--sh-surface)!important;border-radius:28px!important;padding:22px 18px 16px!important;isolation:isolate}
+/* ===== Rediseño total · fase 1 (10/12; sin letra LED desde el 11/12, el dueño: «la tipografía tipo LED es una
+   auténtica basura cutre»): el capitán recomendado y la jugada del día (`.ch`) son cromos: franja verde arriba, foto
+   grande con halo, nombre en la letra condensada del marcador y las cifras en casillas. «Tu jornada» con iconos de línea. */
+.ch{position:relative;overflow:hidden;background:var(--panel)!important;border:0!important;box-shadow:var(--sh-surface)!important;border-radius:28px!important;padding:22px 18px 16px!important;isolation:isolate}
 .ch::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--acc)}
 .ch-top{gap:16px!important;align-items:center!important}
-.ch-top>.cara{--t:104px!important;flex:none;box-shadow:0 0 0 3px var(--panel),0 0 0 5px color-mix(in oklab,var(--acc) 70%,transparent),0 0 34px color-mix(in oklab,var(--acc) 35%,transparent);border-radius:50%}
+.ch-top>.cara{--t:104px!important;flex:none;box-shadow:0 0 0 3px var(--panel),0 0 0 5px color-mix(in oklab,var(--acc) 70%,transparent),0 0 30px color-mix(in oklab,var(--acc) 28%,transparent);border-radius:50%}
 .ch-q small{font-size:13px!important;font-weight:600!important;color:var(--accFg)!important;letter-spacing:0}
-.ch-q b{font-family:var(--f-num)!important;font-variation-settings:"ROND" 100;font-weight:900!important;font-size:clamp(26px,8vw,34px)!important;line-height:1!important;letter-spacing:0!important;text-transform:uppercase;margin:4px 0 2px;flex-wrap:wrap}
-.ch-q b .st,.ch-q b .jp-pos2{font-family:var(--f-body);font-size:12px;text-transform:none}
+.ch-q b{font-family:var(--f-num)!important;font-weight:800!important;font-size:clamp(30px,9vw,38px)!important;line-height:1!important;letter-spacing:-.01em!important;margin:4px 0 2px;flex-wrap:wrap}
+.ch-q b .st,.ch-q b .jp-pos2{font-family:var(--f-body);font-size:12px}
 .ch-vs{font-size:13px;color:var(--mut)}
-/* casillas del marcador */
 .ch-kpi{gap:8px!important;margin:18px 0 12px!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
-.ch-kpi>span{background:color-mix(in oklab,var(--bg) 70%,var(--panel))!important;border:0!important;border-radius:16px!important;padding:12px 10px 10px!important;box-shadow:inset 0 0 0 1px var(--sep)}
-.ch-kpi b{font-size:clamp(24px,7.4vw,32px)!important;line-height:1!important;display:block}
-.ch-kpi b.up,.ch-kpi>span:first-child b{color:var(--led)!important;text-shadow:var(--led-glow)}
+.ch-kpi>span{background:var(--panel2)!important;border:0!important;border-radius:16px!important;padding:12px 10px 10px!important}
+.ch-kpi b{font-family:var(--f-num)!important;font-weight:800!important;font-size:clamp(28px,8vw,34px)!important;line-height:1!important;display:block;letter-spacing:-.01em}
+.ch-kpi b.up,.ch-kpi>span:first-child b{color:var(--accFg)!important}
 .ch-kpi small{font-size:12px!important;color:var(--mut)!important;line-height:1.25!important;display:block;margin-top:6px}
 .ch-por{font-size:15px;line-height:1.45;text-wrap:pretty}
 .ch-bar{background:var(--fill)!important;border-radius:var(--r-pill)!important}
 .ch-bar i{background:color-mix(in oklab,var(--acc) 45%,transparent)!important;border-radius:var(--r-pill)!important}
-.ch-bar b{background:var(--led)!important;box-shadow:0 0 10px var(--acc)}
+.ch-bar b{background:var(--accFg)!important}
 .cdet>summary{border-radius:var(--r-pill)}
-
-/* valla LED: oscura siempre, letra de puntos, el texto pasa como en el estadio */
-.cinta{background-color:#06100b!important;background-image:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1.3px)!important;background-size:5px 5px!important;color:oklch(.9 .17 152)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.18)!important;height:40px!important;color-scheme:dark}
-.cinta .ci-pista,.cinta .cin-i{font-family:var(--f-num);font-variation-settings:"ROND" 100;font-weight:900;font-size:17px;letter-spacing:.02em;text-transform:uppercase}
-.cinta .cin-i b,.cinta .cin-i strong{color:#fff!important;font-weight:900}
-.cinta .cin-i::after{background:rgba(255,255,255,.25)!important}
 .tuj-i{display:grid!important;place-items:center;width:40px!important;height:40px;border-radius:50%;background:var(--accBg);color:var(--accFg);font-size:18px!important}
 .tuj-i svg{width:20px;height:20px}
-.cinta .ci-et{font-family:var(--f-body)!important;background:oklch(.72 .17 152)!important;color:#06100b!important;font-weight:700;text-transform:none;letter-spacing:0}
-@media (prefers-color-scheme:dark){.cinta .ci-pista{text-shadow:0 0 8px rgba(80,255,150,.35)}}
+/* al abrir, el marcador aparece con un fundido corto mientras cuentan los puntos */
+@media (prefers-reduced-motion:no-preference){.mk.enciende{animation:mkEntra 300ms var(--ease-out) both}@keyframes mkEntra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style>
 </head>
 <body>
