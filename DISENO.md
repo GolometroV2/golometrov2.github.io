@@ -2,7 +2,9 @@
 
 > 10/12/2026: la estructura del «Marcador» se mantiene y el aspecto pasa al lenguaje visual de **HeroUI v3**, hecho en CSS propio (sin React ni librerías). Valores tomados de `@heroui/styles` (`themes/default/variables.css` y `components/*.css`); el acento azul de HeroUI es verde aquí. Capa en `index.html`, bloque «Estilo HeroUI», al final de `<style>`.
 
-> **«Videomarcador» (10/12/2026, encima de todo):** lo futurista sale del videomarcador LED del estadio. **Doto** (matriz de puntos redondos, OFL, `fuentes/doto.woff2`, `font-variation-settings:"ROND" 100`, siempre a 900) para cifras de 22 px o más y títulos de pantalla (MONEYBALL, MANAGERS, MI EQUIPO); el resto en la letra del sistema (Barlow Condensed deja de usarse). El marcador es un panel LED con textura de puntos de 6 px; en oscuro las cifras grandes usan `--led` con brillo `--led-glow` (en claro, `--accFg` sin brillo). Única animación orquestada: al abrir la app el marcador se enciende con un parpadeo de 420 ms (opacidad) y los puntos del líder cuentan de 0 a la cifra real en 900 ms (`mkEncender`); con movimiento reducido aparece quieto.
+> **Rediseño total, fase 1 (10/12; sin LED desde el 11/12):** el capitán recomendado y la jugada del día (`.ch`) son cromos: franja verde de 6 px, foto de 104 px con halo, nombre y cifras en Barlow Condensed 800, cifras en casillas `--panel2` (la primera en `--accFg`). «Tu jornada» usa iconos de línea (`tujIco`) en círculos `--accBg`.
+
+> **«Videomarcador» (10/12) retirado el 11/12** por decisión del dueño («la tipografía tipo LED es una auténtica basura cutre»): **no vuelvas a usar letras LED ni de matriz de puntos**, texturas de puntos ni brillos de LED. Cifras y títulos siguen en Barlow Condensed (`--f-num`). Del Videomarcador solo queda la cuenta de los puntos del líder al abrir (`mkEncender`, con un fundido de 300 ms).
 
 > **«Retransmisión» (10/12/2026, encima de lo anterior):** la liga como una retransmisión de noche.
 > - **Navegación:** tres destinos en una isla flotante: **Liga** (`clas`), **Managers** (`eq`) y **Mi equipo** (con PIN; junta Capitán y Mercado con el selector `#miSeg`, y la barra recuerda el último en `MI_ULT`).
