@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "12/12/2026 20:35",
-  "updatedAt": "2026-12-12T19:35:12Z",
+  "lastUpdated": "12/12/2026 20:51",
+  "updatedAt": "2026-12-12T19:51:28Z",
   "managers": [
     {
       "id": "8663482",
@@ -24094,7 +24094,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 91,
+            "minutes": 90,
             "goalsConceded": 0
           },
           {
