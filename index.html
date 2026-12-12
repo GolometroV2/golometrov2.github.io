@@ -2171,6 +2171,16 @@ function vacioHTML(titulo, texto) {
   return `<div class="vacio" role="status"><svg viewBox="0 0 72 72" aria-hidden="true" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="vl" d="M8 62h56M18 68h36"/><circle class="vb" cx="36" cy="32" r="20"/><path class="vl" style="stroke:var(--acc);opacity:.8" d="M36 22l9 6-3 11H30l-3-11zM36 22V12M45 28l10-4M42 39l7 8M30 39l-7 8M27 28l-10-4"/></svg><b>${esc(titulo)}</b><span>${texto}</span></div>`;
 }
 const jornadas = () => Object.keys(D.matchdays || {}).sort((a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1)));
+// La jornada en juego o la última jugada. Mister adelanta partidos sueltos de jornadas lejanas (la J23 de los equipos de la
+// Supercopa se jugó el 2-3/12): por número quedan las últimas y tapaban la jornada de verdad (sin Previa, sin directo y la
+// Crónica abría la J23). Vale la de número más alto con partidos ya empezados en el calendario; sin calendario, la última.
+function jornadaUlt() {
+  const js = jornadas(); if (!js.length) return null;
+  if (!CAL || !CAL.games) return js[js.length - 1];
+  const t = Date.now() / 1000, emp = new Set(CAL.games.filter(g => g.ts && g.ts <= t).map(g => g.gw));
+  const ok = js.filter(j => emp.has(+j.slice(1)));
+  return ok.length ? ok[ok.length - 1] : js[js.length - 1];
+}
 const col = i => `hsl(${Math.round((i * 360 / Math.max((D || E || { managers: [] }).managers.length, 1) + 200) % 360)} 70% 58%)`;
 const fondo = (m, i) => Number.isFinite(m.hue) ? `hsl(${m.hue} 50% 50%)` : col(i);
 const total = m => jornadas().reduce((t, j) => t + (((D.matchdays[j] || {})[m.id] || {}).points || 0), 0);
@@ -2186,7 +2196,7 @@ function cargar(obj) {
     alert("El JSON no tiene el formato esperado (faltan managers o matchdays).");
     return;
   }
-  D = obj; vista = "General"; abierto = null; modoG = "pos"; foco = null; cronJ = null;
+  D = obj; vista = "General"; abierto = null; modoG = "pos"; foco = null; cronJ = null; cronElegida = false;
   visibles = new Set(D.managers.map(m => m.id));
   D.hayCap = jornadas().some(j => Object.values(D.matchdays[j] || {}).some(x => x && x.captain));
   $("#titulo").textContent = !obj.leagueName || obj.leagueName === "Mi Liga Mister Fantasy" ? "Moneyball" : obj.leagueName;
@@ -2263,7 +2273,7 @@ function htmlNovedades() {
 // (capitán incluido). null si la jornada no está a medias.
 let PROY = { k: "", v: null };
 // la clasificación se pinta antes de tener calendario y plantillas: si hay jornada a medias, se repinta al llegar
-function repintarSiVivo() { if (seccion === "clas" && D && CAL && E && jornadas().length && proyeccionVivo(jornadas().slice(-1)[0])) { pintarAviso(); pintar(); } }
+function repintarSiVivo() { if (seccion === "clas" && D && CAL && E && jornadas().length && proyeccionVivo(jornadaUlt())) { pintarAviso(); pintar(); } }
 function proyeccionVivo(j) {
   if (!CAL || !CAL.games || !E) return null;
   const n = +j.slice(1), g = CAL.games.filter(x => x.gw === n), t = Date.now() / 1000;
@@ -2872,7 +2882,7 @@ function gwPrevia() {
   const js = jornadas();
   if (q && js.includes(q)) return q;
   // solo la última jornada con datos y solo mientras le queden partidos por jugar (no los aplazados de jornadas viejas)
-  const ult = js[js.length - 1]; if (!ult) return null;
+  const ult = jornadaUlt(); if (!ult) return null;
   const g = CAL.games.filter(x => x.gw === +ult.slice(1));
   if (!g.length || !g.some(x => !capNum(x.gh) && x.status !== "played")) return null;
   // los onces solo valen si se leyeron de Mister al menos 5 minutos después del primer partido de la jornada
@@ -3012,7 +3022,7 @@ function tujIco(e) { return TUJ_ICO[e] ? ico(TUJ_ICO[e]) : e; }
 const filaTuj = (ico, tit, txt, sec) => `<li><button class="tuj-f" ${sec ? `data-s="${sec}"` : ""}><span class="tuj-i">${tujIco(ico)}</span><span class="tuj-x"><small>${tit}</small><b>${txt}</b></span>${sec ? `<span class="tuj-a" aria-hidden="true">›</span>` : ""}</button></li>`;
 // Con la jornada a medias: cómo vas, cuántos te faltan, cómo acabarías y qué te daba la previa
 function pintarTuJornadaVivo(cont) {
-  const j = jornadas().slice(-1)[0]; if (!j) return false;
+  const j = jornadaUlt(); if (!j) return false;
   const v = proyeccionVivo(j); if (!v) return false;
   const md = D.matchdays[j] || {}, n = +j.slice(1);
   const L = D.managers.map((m, i) => ({ m, i, pts: (md[m.id] || {}).points || 0, v: v[m.id] || { n: 0, esp: 0 } })).filter(x => md[x.m.id]);
@@ -3211,7 +3221,7 @@ function pintarQuiniela() {
 }
 
 /* ---------- Crónica de la jornada ---------- */
-let cronJ = null;
+let cronJ = null, cronElegida = false;   // elegida: la tocó el usuario; si no, sigue a la jornada en juego (cambia al llegar el calendario)
 function htmlMapaCalor(filas) {
   const ord = { PT: 0, DF: 1, MC: 2, DL: 3 }, bp = p => p.basePoints ?? p.points ?? 0;
   const lin = filas.filter(f => (f.d.players || []).length).sort((a, b) => b.p - a.p);
@@ -3227,8 +3237,8 @@ function pintarCronica() {
   const S = serieLiga(), js = S.js;
   if (!js.length) { cont.innerHTML = ""; return; }
   cargarFotos();
-  if (vista !== "General" && js.includes(vista)) cronJ = vista;
-  if (!js.includes(cronJ)) cronJ = js[js.length - 1];
+  if (vista !== "General" && js.includes(vista)) { cronJ = vista; cronElegida = true; }
+  if (!js.includes(cronJ) || !cronElegida) cronJ = jornadaUlt();
   const k = js.indexOf(cronJ), md = D.matchdays[cronJ] || {};
   const filas = S.ms.map((o, x) => ({ ...o, x, d: md[o.m.id] || {}, p: S.pts[x][k] })).filter(f => f.d.points != null || f.p);
   if (!filas.length) { cont.innerHTML = ""; return; }
@@ -3254,13 +3264,13 @@ function pintarCronica() {
   const bqPerf = bqL.filter(x => x.b.perdidos === 0).map(x => x.f);
   // ¿Acertó la previa? Solo para la última jornada (la probabilidad se calcula con lo que se sabía antes de empezar)
   let prev = null;
-  if (cronJ === js[js.length - 1] && E && E.managers && CAL && CAL.games) { try {
+  if (cronJ === jornadaUlt() && E && E.managers && CAL && CAL.games) { try {
     const PJ = probJornada(+cronJ.slice(1)), fav = filas.filter(f => PJ.res[f.m.id]).sort((a, b) => PJ.res[b.m.id].pGana - PJ.res[a.m.id].pGana)[0];
     if (fav && PJ.res[gan.m.id]) prev = { fav, pf: PJ.res[fav.m.id].pGana, pg: PJ.res[gan.m.id].pGana };
   } catch (e) {} }
   // Jornada aún en juego (la última, con partidos sin terminar): todo es provisional, nada de «ganador» ni de juzgar la previa
   const cjG = CAL && CAL.games ? CAL.games.filter(g => "J" + g.gw === cronJ) : [];
-  const vivo = cronJ === js[js.length - 1] && cjG.some(g => g.status !== "played") ? { q: cjG.filter(g => g.status !== "played").length, t: cjG.length } : null;
+  const vivo = cronJ === jornadaUlt() && cjG.some(g => g.status !== "played") ? { q: cjG.filter(g => g.status !== "played").length, t: cjG.length } : null;
   const qTxt = vivo ? `quedan ${vivo.q} de ${vivo.t} partidos` : "";
   if (vivo) prev = null;
   const tile = (ico, tit, main, sub, extra = "") => `<div class="ct-t">${extra || `<span class="ct-ico">${ico}</span>`}<span class="ct-x"><small>${tit}</small><b>${main}</b><span>${sub}</span></span></div>`;
@@ -8731,7 +8741,7 @@ function ptJugadorHTML(p, k) {
     <span class="pt-base"></span><span class="pt-tk"><span class="pt-bu">${C3D_CAMISETA}<i class="pt-ini">${esc(iniciales(p.name))}</i>${foto ? `<img src="${esc(foto)}" alt="" draggable="false" referrerpolicy="no-referrer" onerror="this.closest('.pt-j').classList.add('sin');this.remove()">` : ""}${p.captain ? `<b class="pt-c">C</b>` : ""}<b class="pt-p"></b></span><span class="pt-n">${esc(apellido(p.name))}</span></span></div>`;
 }
 function ptAbrir(aId, bId, j) {
-  const js = jornadas(); j = j && js.includes(j) ? j : js[js.length - 1];
+  const js = jornadas(); j = j && js.includes(j) ? j : jornadaUlt();
   if (!LIGAJ) cargarLigaJ(); if (!FOTOS && typeof cargarFotos === "function") cargarFotos();
   let el = $("#pt3");
   if (!el) { el = document.createElement("div"); el.id = "pt3"; el.className = "pt"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); document.body.appendChild(el); }
@@ -8948,7 +8958,7 @@ function puntosOnce(jug, total) {
 }
 function pintarTV() {
   const tv = $("#tv"); if (!tv || !TV.abierto || !D) return;
-  const js = jornadas(), j = js[js.length - 1], n = j ? +j.slice(1) : null, md = (j && D.matchdays[j]) || {};
+  const j = jornadaUlt(), n = j ? +j.slice(1) : null, md = (j && D.matchdays[j]) || {};
   const ahora = Date.now() / 1000, hora = enMadrid(Date.now(), { hour: "2-digit", minute: "2-digit" });
   const Q = datosQuiniela();
   const vivo = j ? proyeccionVivo(j) : null;
@@ -9007,7 +9017,7 @@ function pintar() {
   const rank = estadisticas();
   const lider = rank.length ? rank[0][orden.k] : 0;
   // selector de jornada: «Total» o una jornada con flechas; al tocar el nombre se despliegan todas las jornadas
-  const js_ = jornadas(), kv = js_.indexOf(vista), enJ = kv >= 0, ultima = js_[js_.length - 1];
+  const js_ = jornadas(), kv = js_.indexOf(vista), enJ = kv >= 0, ultima = jornadaUlt();
   const ant = enJ ? js_[kv - 1] : null, sig_ = enJ ? js_[kv + 1] : null;
   const pills = `<div class="jsel">
       <button class="jsel-t ${vista === "General" ? "on" : ""}" data-v="General" aria-pressed="${vista === "General"}">Total</button>
@@ -9163,7 +9173,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (d.cpv) { capVista = d.cpv; pintarCapitanes(); return; }
-  if (d.cj) { const js = jornadas(), k = js.indexOf(cronJ) + (+d.cj); if (js[k]) { cronJ = js[k]; if (js.includes(vista)) { vista = cronJ; abierto = null; pintar(); } else pintarCronica(); } return; }
+  if (d.cj) { const js = jornadas(), k = js.indexOf(cronJ) + (+d.cj); if (js[k]) { cronJ = js[k]; cronElegida = true; if (js.includes(vista)) { vista = cronJ; abierto = null; pintar(); } else pintarCronica(); } return; }
   if (d.v) { vista = d.v; abierto = null; jselAbierto = false; }
   else if (d.o) { orden = orden.k === d.o ? { k: d.o, asc: !orden.asc } : { k: d.o, asc: false }; }
   else if (d.m) { abierto = abierto === d.m ? null : d.m; }
