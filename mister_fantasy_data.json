@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "13/12/2026 21:11",
-  "updatedAt": "2026-12-13T20:11:31Z",
+  "lastUpdated": "13/12/2026 21:28",
+  "updatedAt": "2026-12-13T20:28:14Z",
   "managers": [
     {
       "id": "8663482",
@@ -24381,8 +24381,8 @@
         ]
       },
       "13179902": {
-        "points": 56,
-        "totalPoints": 1035,
+        "points": 61,
+        "totalPoints": 1040,
         "position": 3,
         "playersPlayed": 9,
         "squadValue": 111123000,
@@ -24608,8 +24608,8 @@
         ]
       },
       "8663482": {
-        "points": 48,
-        "totalPoints": 912,
+        "points": 51,
+        "totalPoints": 915,
         "position": 4,
         "playersPlayed": 8,
         "squadValue": 97189000,
@@ -25062,8 +25062,8 @@
         ]
       },
       "8658507": {
-        "points": 27,
-        "totalPoints": 757,
+        "points": 29,
+        "totalPoints": 759,
         "position": 6,
         "playersPlayed": 10,
         "squadValue": 73889000,
@@ -25289,8 +25289,8 @@
         ]
       },
       "8664914": {
-        "points": 11,
-        "totalPoints": 614,
+        "points": 13,
+        "totalPoints": 616,
         "position": 7,
         "playersPlayed": 5,
         "squadValue": 68964000,
@@ -25746,7 +25746,7 @@
       },
       "8663482": {
         "points": 28,
-        "totalPoints": 940,
+        "totalPoints": 943,
         "position": 2,
         "playersPlayed": 5,
         "squadValue": 109729000,
@@ -26427,7 +26427,7 @@
       },
       "13179902": {
         "points": 13,
-        "totalPoints": 1048,
+        "totalPoints": 1053,
         "position": 5,
         "playersPlayed": 2,
         "squadValue": 105054000,
@@ -26654,7 +26654,7 @@
       },
       "8664914": {
         "points": 12,
-        "totalPoints": 626,
+        "totalPoints": 628,
         "position": 6,
         "playersPlayed": 1,
         "squadValue": 54329000,
@@ -26881,7 +26881,7 @@
       },
       "8658507": {
         "points": 4,
-        "totalPoints": 761,
+        "totalPoints": 763,
         "position": 7,
         "playersPlayed": 1,
         "squadValue": 51934000,
