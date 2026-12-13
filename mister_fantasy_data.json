@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "13/12/2026 21:46",
-  "updatedAt": "2026-12-13T20:46:50Z",
+  "lastUpdated": "13/12/2026 22:03",
+  "updatedAt": "2026-12-13T21:03:20Z",
   "managers": [
     {
       "id": "8663482",
@@ -24608,8 +24608,8 @@
         ]
       },
       "8663482": {
-        "points": 56,
-        "totalPoints": 920,
+        "points": 58,
+        "totalPoints": 922,
         "position": 4,
         "playersPlayed": 8,
         "squadValue": 97189000,
@@ -24783,11 +24783,11 @@
             "name": "Mikel Oyarzabal",
             "teamId": 16,
             "pos": "DL",
-            "points": 8,
+            "points": 10,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 8,
+            "basePoints": 10,
             "goals": 1,
             "assists": 0,
             "yellowCards": 0,
@@ -25062,8 +25062,8 @@
         ]
       },
       "8658507": {
-        "points": 28,
-        "totalPoints": 758,
+        "points": 29,
+        "totalPoints": 759,
         "position": 6,
         "playersPlayed": 10,
         "squadValue": 73889000,
@@ -25453,7 +25453,7 @@
             "basePoints": 0,
             "goals": 0,
             "assists": 0,
-            "yellowCards": 0,
+            "yellowCards": 1,
             "redCards": 0,
             "ownGoals": 0,
             "minutes": 1,
@@ -25746,7 +25746,7 @@
       },
       "8663482": {
         "points": 28,
-        "totalPoints": 948,
+        "totalPoints": 950,
         "position": 2,
         "playersPlayed": 5,
         "squadValue": 109729000,
@@ -26881,7 +26881,7 @@
       },
       "8658507": {
         "points": 4,
-        "totalPoints": 762,
+        "totalPoints": 763,
         "position": 7,
         "playersPlayed": 1,
         "squadValue": 51934000,
