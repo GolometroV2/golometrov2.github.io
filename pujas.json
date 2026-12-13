@@ -1,7 +1,19 @@
 {
-"updatedAt": "2026-12-13T04:00:56Z",
+"updatedAt": "2026-12-13T11:11:18Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-13T11:11:18Z",
+"playerId": "59581",
+"name": "Luiz Júnior",
+"from": "8664914",
+"to": "8663482",
+"tipo": "clausula",
+"valor": 258000,
+"listado": null,
+"precio": 1000000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-13T04:00:56Z",
 "playerId": "71574",
