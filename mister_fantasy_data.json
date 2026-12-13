@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "13/12/2026 16:39",
-  "updatedAt": "2026-12-13T15:39:38Z",
+  "lastUpdated": "13/12/2026 16:56",
+  "updatedAt": "2026-12-13T15:56:15Z",
   "managers": [
     {
       "id": "8663482",
@@ -24154,8 +24154,8 @@
         ]
       },
       "10303392": {
-        "points": 58,
-        "totalPoints": 1119,
+        "points": 57,
+        "totalPoints": 1118,
         "position": 2,
         "playersPlayed": 11,
         "squadValue": 89904000,
@@ -24430,7 +24430,7 @@
             "name": "César Tárrega",
             "teamId": 19,
             "pos": "DF",
-            "points": 4,
+            "points": 5,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
@@ -24835,8 +24835,8 @@
         ]
       },
       "8663449": {
-        "points": 29,
-        "totalPoints": 826,
+        "points": 30,
+        "totalPoints": 827,
         "position": 5,
         "playersPlayed": 7,
         "squadValue": 103894000,
@@ -25289,8 +25289,8 @@
         ]
       },
       "8664914": {
-        "points": 8,
-        "totalPoints": 611,
+        "points": 9,
+        "totalPoints": 612,
         "position": 7,
         "playersPlayed": 3,
         "squadValue": 68964000,
@@ -25519,7 +25519,7 @@
     "J23": {
       "10303392": {
         "points": 31,
-        "totalPoints": 1150,
+        "totalPoints": 1149,
         "position": 1,
         "playersPlayed": 4,
         "squadValue": 122070000,
@@ -25973,7 +25973,7 @@
       },
       "8663449": {
         "points": 27,
-        "totalPoints": 853,
+        "totalPoints": 854,
         "position": 3,
         "playersPlayed": 6,
         "squadValue": 102625000,
@@ -26654,7 +26654,7 @@
       },
       "8664914": {
         "points": 12,
-        "totalPoints": 623,
+        "totalPoints": 624,
         "position": 6,
         "playersPlayed": 1,
         "squadValue": 54329000,
