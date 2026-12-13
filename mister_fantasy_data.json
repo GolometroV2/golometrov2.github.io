@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "13/12/2026 18:38",
-  "updatedAt": "2026-12-13T17:38:27Z",
+  "lastUpdated": "13/12/2026 18:55",
+  "updatedAt": "2026-12-13T17:55:01Z",
   "managers": [
     {
       "id": "8663482",
@@ -23927,8 +23927,8 @@
     },
     "J16": {
       "8664919": {
-        "points": 77,
-        "totalPoints": 952,
+        "points": 79,
+        "totalPoints": 954,
         "position": 1,
         "playersPlayed": 10,
         "squadValue": 126066000,
@@ -24048,11 +24048,11 @@
             "name": "David Mella",
             "teamId": 6,
             "pos": "MC",
-            "points": 5,
+            "points": 6,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 5,
+            "basePoints": 6,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -24138,7 +24138,7 @@
             "name": "Pierre-Emerick Aubameyang",
             "teamId": 6,
             "pos": "DL",
-            "points": 1,
+            "points": 2,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
@@ -24154,8 +24154,8 @@
         ]
       },
       "10303392": {
-        "points": 58,
-        "totalPoints": 1119,
+        "points": 61,
+        "totalPoints": 1122,
         "position": 2,
         "playersPlayed": 11,
         "squadValue": 89904000,
@@ -24381,8 +24381,8 @@
         ]
       },
       "13179902": {
-        "points": 52,
-        "totalPoints": 1031,
+        "points": 53,
+        "totalPoints": 1032,
         "position": 3,
         "playersPlayed": 8,
         "squadValue": 111123000,
@@ -24608,8 +24608,8 @@
         ]
       },
       "8663482": {
-        "points": 34,
-        "totalPoints": 898,
+        "points": 37,
+        "totalPoints": 901,
         "position": 4,
         "playersPlayed": 5,
         "squadValue": 97189000,
@@ -25289,8 +25289,8 @@
         ]
       },
       "8664914": {
-        "points": 8,
-        "totalPoints": 611,
+        "points": 10,
+        "totalPoints": 613,
         "position": 7,
         "playersPlayed": 3,
         "squadValue": 68964000,
@@ -25519,7 +25519,7 @@
     "J23": {
       "10303392": {
         "points": 31,
-        "totalPoints": 1150,
+        "totalPoints": 1153,
         "position": 1,
         "playersPlayed": 4,
         "squadValue": 122070000,
@@ -25746,7 +25746,7 @@
       },
       "8663482": {
         "points": 28,
-        "totalPoints": 926,
+        "totalPoints": 929,
         "position": 2,
         "playersPlayed": 5,
         "squadValue": 109729000,
@@ -26200,7 +26200,7 @@
       },
       "8664919": {
         "points": 18,
-        "totalPoints": 970,
+        "totalPoints": 972,
         "position": 4,
         "playersPlayed": 3,
         "squadValue": 94807000,
@@ -26427,7 +26427,7 @@
       },
       "13179902": {
         "points": 13,
-        "totalPoints": 1044,
+        "totalPoints": 1045,
         "position": 5,
         "playersPlayed": 2,
         "squadValue": 105054000,
@@ -26654,7 +26654,7 @@
       },
       "8664914": {
         "points": 12,
-        "totalPoints": 623,
+        "totalPoints": 625,
         "position": 6,
         "playersPlayed": 1,
         "squadValue": 54329000,
