@@ -1,7 +1,55 @@
 {
-"updatedAt": "2026-12-11T04:02:20Z",
+"updatedAt": "2026-12-13T04:00:56Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-13T04:00:56Z",
+"playerId": "71574",
+"name": "Karim Adeyemi",
+"from": null,
+"to": "10303392",
+"tipo": "mercado",
+"valor": 12214000,
+"listado": 12214000,
+"precio": 13108000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-13T04:00:56Z",
+"playerId": "20141",
+"name": "Germán Valera",
+"from": null,
+"to": "13179902",
+"tipo": "mercado",
+"valor": 9887000,
+"listado": 9887000,
+"precio": 10027000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-13T04:00:56Z",
+"playerId": "6032",
+"name": "Alex Remiro",
+"from": null,
+"to": "8663449",
+"tipo": "mercado",
+"valor": 7663000,
+"listado": 7663000,
+"precio": 7763020,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-13T04:00:56Z",
+"playerId": "59593",
+"name": "Logan Costa",
+"from": null,
+"to": "13179902",
+"tipo": "mercado",
+"valor": 1736000,
+"listado": 1736000,
+"precio": 3036000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-11T04:02:20Z",
 "playerId": "49275",
