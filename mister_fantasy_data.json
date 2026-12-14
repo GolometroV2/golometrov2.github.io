@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "13/12/2026 23:48",
-  "updatedAt": "2026-12-13T22:48:31Z",
+  "lastUpdated": "14/12/2026 12:48",
+  "updatedAt": "2026-12-14T11:48:40Z",
   "managers": [
     {
       "id": "8663482",
@@ -24608,8 +24608,8 @@
         ]
       },
       "10303392": {
-        "points": 61,
-        "totalPoints": 1122,
+        "points": 60,
+        "totalPoints": 1121,
         "position": 4,
         "playersPlayed": 11,
         "squadValue": 89904000,
@@ -24711,11 +24711,11 @@
             "name": "Miguel Loureiro",
             "teamId": 6,
             "pos": "DF",
-            "points": 6,
+            "points": 5,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 6,
+            "basePoints": 5,
             "goals": 0,
             "assists": 1,
             "yellowCards": 0,
@@ -25519,7 +25519,7 @@
     "J23": {
       "10303392": {
         "points": 31,
-        "totalPoints": 1153,
+        "totalPoints": 1152,
         "position": 1,
         "playersPlayed": 4,
         "squadValue": 122070000,
