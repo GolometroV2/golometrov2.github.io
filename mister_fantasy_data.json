@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "14/12/2026 23:12",
-  "updatedAt": "2026-12-14T22:12:44Z",
+  "lastUpdated": "14/12/2026 23:29",
+  "updatedAt": "2026-12-14T22:29:14Z",
   "managers": [
     {
       "id": "8663482",
@@ -24195,7 +24195,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 99,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -24231,7 +24231,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 99,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -24835,8 +24835,8 @@
         ]
       },
       "8658507": {
-        "points": 32,
-        "totalPoints": 762,
+        "points": 33,
+        "totalPoints": 763,
         "position": 5,
         "playersPlayed": 11,
         "squadValue": 73889000,
@@ -24884,17 +24884,17 @@
             "name": "Sergio Carreira",
             "teamId": 5,
             "pos": "DF",
-            "points": 2,
+            "points": 3,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 2,
+            "basePoints": 3,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 37,
+            "minutes": 28,
             "goalsConceded": 1
           },
           {
@@ -25289,8 +25289,8 @@
         ]
       },
       "8664914": {
-        "points": 29,
-        "totalPoints": 632,
+        "points": 25,
+        "totalPoints": 628,
         "position": 7,
         "playersPlayed": 7,
         "squadValue": 68964000,
@@ -25320,17 +25320,17 @@
             "name": "Ionuț Radu",
             "teamId": 5,
             "pos": "PT",
-            "points": 7,
+            "points": 5,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 7,
+            "basePoints": 5,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 99,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -25500,11 +25500,11 @@
             "name": "Javi Puado",
             "teamId": 8,
             "pos": "DL",
-            "points": 0,
+            "points": -2,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 0,
+            "basePoints": -2,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -26654,7 +26654,7 @@
       },
       "8664914": {
         "points": 12,
-        "totalPoints": 644,
+        "totalPoints": 640,
         "position": 6,
         "playersPlayed": 1,
         "squadValue": 54329000,
@@ -26881,7 +26881,7 @@
       },
       "8658507": {
         "points": 4,
-        "totalPoints": 766,
+        "totalPoints": 767,
         "position": 7,
         "playersPlayed": 1,
         "squadValue": 51934000,
