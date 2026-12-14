@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "14/12/2026 22:56",
-  "updatedAt": "2026-12-14T21:56:12Z",
+  "lastUpdated": "14/12/2026 23:12",
+  "updatedAt": "2026-12-14T22:12:44Z",
   "managers": [
     {
       "id": "8663482",
@@ -24154,8 +24154,8 @@
         ]
       },
       "13179902": {
-        "points": 69,
-        "totalPoints": 1048,
+        "points": 70,
+        "totalPoints": 1049,
         "position": 2,
         "playersPlayed": 11,
         "squadValue": 111123000,
@@ -24168,7 +24168,7 @@
           "DL": 2
         },
         "redCards": 0,
-        "goalsConceded": 0,
+        "goalsConceded": 1,
         "captain": {
           "id": 64524,
           "name": "Martim Neto",
@@ -24185,18 +24185,18 @@
             "name": "Ángel Fortuño",
             "teamId": 8,
             "pos": "PT",
-            "points": null,
+            "points": 3,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 3,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 99,
+            "goalsConceded": 1
           },
           {
             "id": 55738,
@@ -24221,18 +24221,18 @@
             "name": "Clemens Riedel",
             "teamId": 8,
             "pos": "DF",
-            "points": null,
+            "points": 4,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 4,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 99,
+            "goalsConceded": 1
           },
           {
             "id": 1751425,
@@ -24835,8 +24835,8 @@
         ]
       },
       "8658507": {
-        "points": 34,
-        "totalPoints": 764,
+        "points": 32,
+        "totalPoints": 762,
         "position": 5,
         "playersPlayed": 11,
         "squadValue": 73889000,
@@ -24884,18 +24884,18 @@
             "name": "Sergio Carreira",
             "teamId": 5,
             "pos": "DF",
-            "points": null,
+            "points": 2,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 2,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 37,
+            "goalsConceded": 1
           },
           {
             "id": 4836165,
@@ -25289,8 +25289,8 @@
         ]
       },
       "8664914": {
-        "points": 26,
-        "totalPoints": 629,
+        "points": 29,
+        "totalPoints": 632,
         "position": 7,
         "playersPlayed": 7,
         "squadValue": 68964000,
@@ -25303,7 +25303,7 @@
           "DL": 1
         },
         "redCards": 0,
-        "goalsConceded": 0,
+        "goalsConceded": 1,
         "captain": {
           "id": 208,
           "name": "Moi Gómez",
@@ -25320,18 +25320,18 @@
             "name": "Ionuț Radu",
             "teamId": 5,
             "pos": "PT",
-            "points": null,
+            "points": 7,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 7,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 99,
+            "goalsConceded": 1
           },
           {
             "id": 1713,
@@ -25500,18 +25500,18 @@
             "name": "Javi Puado",
             "teamId": 8,
             "pos": "DL",
-            "points": null,
+            "points": 0,
             "captain": false,
             "captainMultiplier": null,
-            "played": false,
-            "basePoints": null,
+            "played": true,
+            "basePoints": 0,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 0,
-            "goalsConceded": 0
+            "minutes": 10,
+            "goalsConceded": 1
           }
         ]
       }
@@ -26427,7 +26427,7 @@
       },
       "13179902": {
         "points": 13,
-        "totalPoints": 1061,
+        "totalPoints": 1062,
         "position": 5,
         "playersPlayed": 2,
         "squadValue": 105054000,
@@ -26654,7 +26654,7 @@
       },
       "8664914": {
         "points": 12,
-        "totalPoints": 641,
+        "totalPoints": 644,
         "position": 6,
         "playersPlayed": 1,
         "squadValue": 54329000,
@@ -26881,7 +26881,7 @@
       },
       "8658507": {
         "points": 4,
-        "totalPoints": 768,
+        "totalPoints": 766,
         "position": 7,
         "playersPlayed": 1,
         "squadValue": 51934000,
