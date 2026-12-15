@@ -2076,6 +2076,15 @@ main{padding-bottom:calc(var(--dock-h) + 40px + env(safe-area-inset-bottom))!imp
 .tuj-i svg{width:20px;height:20px}
 /* al abrir, el marcador aparece con un fundido corto mientras cuentan los puntos */
 @media (prefers-reduced-motion:no-preference){.mk.enciende{animation:mkEntra 300ms var(--ease-out) both}@keyframes mkEntra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+/* ===== Filas deslizables con ratón (15/12, pedido del dueño: «en el ordenador no me deja deslizar entre los jugadores») =====
+   En el móvil se deslizan con el dedo y la barra va escondida. Con ratón se ve una barra fina y se pueden arrastrar (ver `arrastreH`). */
+@media (hover:hover) and (pointer:fine){
+  .pills,.tabs,.indice,.msel,.sp-sel,.est-c,.wr-avs,.ms-ls,.rx-capas,.rx-ban,.g-tabs{scrollbar-width:thin;scrollbar-color:color-mix(in oklab,var(--mut) 45%,transparent) transparent;padding-bottom:6px}
+  :is(.pills,.tabs,.indice,.msel,.sp-sel,.est-c,.wr-avs,.ms-ls,.rx-capas,.rx-ban,.g-tabs)::-webkit-scrollbar{display:block;height:6px}
+  :is(.pills,.tabs,.indice,.msel,.sp-sel,.est-c,.wr-avs,.ms-ls,.rx-capas,.rx-ban,.g-tabs)::-webkit-scrollbar-thumb{background:color-mix(in oklab,var(--mut) 45%,transparent);border-radius:999px}
+  .arrastra-h{cursor:grab}
+  .arrastrando,.arrastrando *{cursor:grabbing!important;user-select:none!important;scroll-snap-type:none!important}
+}
 </style>
 </head>
 <body>
@@ -9324,6 +9333,36 @@ Object.entries(CONT).forEach(([sec, id]) => {
 setTimeout(() => { const k = location.hash.slice(1); if (!k) return; const s = Object.keys(HOJAS).find(x => HOJAS[x].some(e => e.k === k && !e.pt));
   if (s && s === seccion) { history.replaceState({ hoja: s + ":" + k }, "", "#" + k); hojaAbrir(s, k, null, true); } }, 4000);
 
+/* Arrastrar con el ratón cualquier fila que se desliza a lo ancho (tarjetas de jugadores, pestañas, «Más»...).
+   Solo ratón: el dedo ya desliza solo. Si se ha arrastrado, el clic del final no cuenta (no abre la ficha ni pulsa la tarjeta). */
+(function arrastreH() {
+  if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  const desliza = el => { for (; el && el !== document.body; el = el.parentElement) { if (el.scrollWidth > el.clientWidth + 1) { const o = getComputedStyle(el).overflowX; if (o === "auto" || o === "scroll") return el; } } return null; };
+  let A = null;
+  document.addEventListener("pointerover", e => { if (e.pointerType !== "mouse") return; const el = desliza(e.target); if (el) el.classList.add("arrastra-h"); });
+  document.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("input,select,textarea,[contenteditable]")) return;
+    const el = desliza(e.target); if (el) A = { el, x: e.clientX, x0: el.scrollLeft, mov: false };
+  });
+  addEventListener("pointermove", e => {
+    if (!A) return;
+    const dx = e.clientX - A.x;
+    if (!A.mov && Math.abs(dx) < 6) return;
+    if (!A.mov) { A.mov = true; A.el.classList.add("arrastrando"); }
+    A.el.scrollLeft = A.x0 - dx;
+  });
+  const fin = () => {
+    if (!A) return;
+    const { el, mov } = A; A = null;
+    if (!mov) return;
+    el.classList.remove("arrastrando");
+    const para = ev => { ev.stopPropagation(); ev.preventDefault(); };
+    addEventListener("click", para, { capture: true, once: true });
+    setTimeout(() => removeEventListener("click", para, { capture: true }), 0);
+  };
+  addEventListener("pointerup", fin); addEventListener("pointercancel", fin);
+  document.addEventListener("dragstart", e => { if (A) e.preventDefault(); });
+})();
 </script>
 </body>
 </html>
