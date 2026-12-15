@@ -1,7 +1,31 @@
 {
-"updatedAt": "2026-12-14T04:04:37Z",
+"updatedAt": "2026-12-15T04:03:29Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-15T04:03:29Z",
+"playerId": "31484",
+"name": "Eduardo Camavinga",
+"from": null,
+"to": "8664919",
+"tipo": "mercado",
+"valor": 6214000,
+"listado": 6087000,
+"precio": 6697000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-15T04:03:29Z",
+"playerId": "42",
+"name": "Koke",
+"from": null,
+"to": "8663449",
+"tipo": "mercado",
+"valor": 10683000,
+"listado": 10706000,
+"precio": 10806000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-14T04:04:37Z",
 "playerId": "10",
