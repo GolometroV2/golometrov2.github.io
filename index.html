@@ -2076,12 +2076,9 @@ main{padding-bottom:calc(var(--dock-h) + 40px + env(safe-area-inset-bottom))!imp
 .tuj-i svg{width:20px;height:20px}
 /* al abrir, el marcador aparece con un fundido corto mientras cuentan los puntos */
 @media (prefers-reduced-motion:no-preference){.mk.enciende{animation:mkEntra 300ms var(--ease-out) both}@keyframes mkEntra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
-/* ===== Filas deslizables con ratón (15/12, pedido del dueño: «en el ordenador no me deja deslizar entre los jugadores») =====
-   En el móvil se deslizan con el dedo y la barra va escondida. Con ratón se ve una barra fina y se pueden arrastrar (ver `arrastreH`). */
+/* ===== Filas deslizables con ratón (15/12, pedido del dueño: «en el ordenador no me deja deslizar entre los jugadores»)
+   Se arrastran desde cualquier parte (nombre, texto, foto), sin barra visible: lo prefiere el dueño (ver `arrastreH`). */
 @media (hover:hover) and (pointer:fine){
-  .pills,.tabs,.indice,.msel,.sp-sel,.est-c,.wr-avs,.ms-ls,.rx-capas,.rx-ban,.g-tabs{scrollbar-width:thin;scrollbar-color:color-mix(in oklab,var(--mut) 45%,transparent) transparent;padding-bottom:6px}
-  :is(.pills,.tabs,.indice,.msel,.sp-sel,.est-c,.wr-avs,.ms-ls,.rx-capas,.rx-ban,.g-tabs)::-webkit-scrollbar{display:block;height:6px}
-  :is(.pills,.tabs,.indice,.msel,.sp-sel,.est-c,.wr-avs,.ms-ls,.rx-capas,.rx-ban,.g-tabs)::-webkit-scrollbar-thumb{background:color-mix(in oklab,var(--mut) 45%,transparent);border-radius:999px}
   .arrastra-h{cursor:grab}
   .arrastrando,.arrastrando *{cursor:grabbing!important;user-select:none!important;scroll-snap-type:none!important}
 }
