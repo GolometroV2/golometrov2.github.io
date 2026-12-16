@@ -1,7 +1,31 @@
 {
-"updatedAt": "2026-12-15T04:03:29Z",
+"updatedAt": "2026-12-16T04:04:53Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-16T04:04:53Z",
+"playerId": "28774",
+"name": "Julen Agirrezabala",
+"from": null,
+"to": "8663482",
+"tipo": "mercado",
+"valor": 6909000,
+"listado": 6811000,
+"precio": 6909000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-16T04:04:53Z",
+"playerId": "22495",
+"name": "Giorgi Kochorashvili",
+"from": null,
+"to": "8663482",
+"tipo": "mercado",
+"valor": 588000,
+"listado": 548000,
+"precio": 856000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-15T04:03:29Z",
 "playerId": "31484",
