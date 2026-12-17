@@ -1,7 +1,19 @@
 {
-"updatedAt": "2026-12-17T04:04:06Z",
+"updatedAt": "2026-12-17T22:07:54Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-17T22:07:54Z",
+"playerId": "59593",
+"name": "Logan Costa",
+"from": "13179902",
+"to": "8663449",
+"tipo": "clausula",
+"valor": 2175000,
+"listado": null,
+"precio": 4554000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-17T04:04:06Z",
 "playerId": "31226",
