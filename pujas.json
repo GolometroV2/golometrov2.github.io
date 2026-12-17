@@ -1,7 +1,31 @@
 {
-"updatedAt": "2026-12-16T04:04:53Z",
+"updatedAt": "2026-12-17T04:04:06Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-17T04:04:06Z",
+"playerId": "31226",
+"name": "Arnaut Danjuma",
+"from": null,
+"to": "8663482",
+"tipo": "mercado",
+"valor": 4941000,
+"listado": 4731000,
+"precio": 4941000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-17T04:04:06Z",
+"playerId": "4947931",
+"name": "Petar Ratkov",
+"from": null,
+"to": "10303392",
+"tipo": "mercado",
+"valor": 521000,
+"listado": 444000,
+"precio": 1208111,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-16T04:04:53Z",
 "playerId": "28774",
