@@ -1,7 +1,31 @@
 {
-"updatedAt": "2026-12-17T22:07:54Z",
+"updatedAt": "2026-12-18T04:05:09Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-18T04:05:09Z",
+"playerId": "59382",
+"name": "Nicolas Pépé",
+"from": null,
+"to": "13179902",
+"tipo": "mercado",
+"valor": 8333000,
+"listado": 8197000,
+"precio": 8597000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-18T04:05:09Z",
+"playerId": "51135",
+"name": "Pablo Barrios",
+"from": null,
+"to": "8663449",
+"tipo": "mercado",
+"valor": 13418000,
+"listado": 13445000,
+"precio": 13545000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-17T22:07:54Z",
 "playerId": "59593",
