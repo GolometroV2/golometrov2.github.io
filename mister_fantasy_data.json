@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "19/12/2026 20:54",
-  "updatedAt": "2026-12-19T19:54:07Z",
+  "lastUpdated": "19/12/2026 21:00",
+  "updatedAt": "2026-12-19T20:00:41Z",
   "managers": [
     {
       "id": "8663482",
@@ -25518,8 +25518,8 @@
     },
     "J17": {
       "13179902": {
-        "points": 59,
-        "totalPoints": 1112,
+        "points": 60,
+        "totalPoints": 1113,
         "position": 1,
         "playersPlayed": 7,
         "squadValue": 114527000,
@@ -25657,11 +25657,11 @@
             "name": "Pape Gueye",
             "teamId": 20,
             "pos": "MC",
-            "points": 7,
+            "points": 8,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 7,
+            "basePoints": 8,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -28018,7 +28018,7 @@
       },
       "13179902": {
         "points": 13,
-        "totalPoints": 1125,
+        "totalPoints": 1126,
         "position": 5,
         "playersPlayed": 2,
         "squadValue": 105054000,
