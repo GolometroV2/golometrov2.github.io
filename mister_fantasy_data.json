@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "19/12/2026 16:02",
-  "updatedAt": "2026-12-19T15:02:38Z",
+  "lastUpdated": "19/12/2026 16:18",
+  "updatedAt": "2026-12-19T15:18:53Z",
   "managers": [
     {
       "id": "8663482",
@@ -25685,7 +25685,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 20,
+            "minutes": 17,
             "goalsConceded": 0
           },
           {
@@ -25745,8 +25745,8 @@
         ]
       },
       "8664919": {
-        "points": 11,
-        "totalPoints": 965,
+        "points": 12,
+        "totalPoints": 966,
         "position": 2,
         "playersPlayed": 4,
         "squadValue": 136810000,
@@ -25804,7 +25804,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 93,
+            "minutes": 90,
             "goalsConceded": 4
           },
           {
@@ -25822,7 +25822,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 93,
+            "minutes": 90,
             "goalsConceded": 0
           },
           {
@@ -25866,17 +25866,17 @@
             "name": "Youssouf Fofana",
             "teamId": 17,
             "pos": "MC",
-            "points": 6,
+            "points": 7,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 6,
+            "basePoints": 7,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 93,
+            "minutes": 90,
             "goalsConceded": 0
           },
           {
@@ -26157,7 +26157,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 93,
+            "minutes": 90,
             "goalsConceded": 4
           },
           {
@@ -26593,7 +26593,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 18,
+            "minutes": 15,
             "goalsConceded": 4
           },
           {
@@ -27791,7 +27791,7 @@
       },
       "8664919": {
         "points": 18,
-        "totalPoints": 983,
+        "totalPoints": 984,
         "position": 4,
         "playersPlayed": 3,
         "squadValue": 94807000,
