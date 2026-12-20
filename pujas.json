@@ -1,7 +1,19 @@
 {
-"updatedAt": "2026-12-20T20:45:54Z",
+"updatedAt": "2026-12-20T22:34:57Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-20T22:34:57Z",
+"playerId": "70953",
+"name": "Miguel Loureiro",
+"from": "10303392",
+"to": "13179902",
+"tipo": "clausula",
+"valor": 1706000,
+"listado": null,
+"precio": 2559000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-20T20:45:54Z",
 "playerId": "54832",
