@@ -1,7 +1,19 @@
 {
-"updatedAt": "2026-12-20T04:00:53Z",
+"updatedAt": "2026-12-20T20:45:54Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-20T20:45:54Z",
+"playerId": "54832",
+"name": "Santiago Mouriño",
+"from": "8663482",
+"to": "8664914",
+"tipo": "clausula",
+"valor": 4269000,
+"listado": null,
+"precio": 6403500,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-20T04:00:53Z",
 "playerId": "15653",
