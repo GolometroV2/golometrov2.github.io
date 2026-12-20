@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "20/12/2026 04:01",
-  "updatedAt": "2026-12-20T03:01:13Z",
+  "lastUpdated": "20/12/2026 14:02",
+  "updatedAt": "2026-12-20T13:02:51Z",
   "managers": [
     {
       "id": "8663482",
@@ -25518,8 +25518,8 @@
     },
     "J17": {
       "13179902": {
-        "points": 77,
-        "totalPoints": 1130,
+        "points": 79,
+        "totalPoints": 1132,
         "position": 1,
         "playersPlayed": 8,
         "squadValue": 114527000,
@@ -25567,11 +25567,11 @@
             "name": "César Tárrega",
             "teamId": 19,
             "pos": "DF",
-            "points": 1,
+            "points": 2,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 1,
+            "basePoints": 2,
             "goals": 0,
             "assists": 0,
             "yellowCards": 1,
@@ -25603,11 +25603,11 @@
             "name": "Quilindschy Hartman",
             "teamId": 8,
             "pos": "DF",
-            "points": 3,
+            "points": 4,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 3,
+            "basePoints": 4,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -28018,7 +28018,7 @@
       },
       "13179902": {
         "points": 13,
-        "totalPoints": 1143,
+        "totalPoints": 1145,
         "position": 5,
         "playersPlayed": 2,
         "squadValue": 105054000,
