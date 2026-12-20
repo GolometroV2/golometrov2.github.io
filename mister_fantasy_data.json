@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "20/12/2026 20:38",
-  "updatedAt": "2026-12-20T19:38:44Z",
+  "lastUpdated": "20/12/2026 20:55",
+  "updatedAt": "2026-12-20T19:55:19Z",
   "managers": [
     {
       "id": "8663482",
@@ -26049,7 +26049,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 95,
+            "minutes": 90,
             "goalsConceded": 2
           },
           {
@@ -26402,7 +26402,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 94,
+            "minutes": 89,
             "goalsConceded": 1
           },
           {
@@ -26467,7 +26467,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 100,
+            "minutes": 90,
             "goalsConceded": 1
           },
           {
@@ -26694,7 +26694,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 95,
+            "minutes": 90,
             "goalsConceded": 2
           },
           {
@@ -26730,7 +26730,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 95,
+            "minutes": 90,
             "goalsConceded": 2
           },
           {
@@ -26880,8 +26880,8 @@
         ]
       },
       "8664914": {
-        "points": 34,
-        "totalPoints": 665,
+        "points": 33,
+        "totalPoints": 664,
         "position": 7,
         "playersPlayed": 7,
         "squadValue": 63079000,
@@ -26983,11 +26983,11 @@
             "name": "Jonny Otto",
             "teamId": 48,
             "pos": "DF",
-            "points": 5,
+            "points": 4,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 5,
+            "basePoints": 4,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -27047,7 +27047,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 95,
+            "minutes": 90,
             "goalsConceded": 0
           },
           {
@@ -28245,7 +28245,7 @@
       },
       "8664914": {
         "points": 12,
-        "totalPoints": 677,
+        "totalPoints": 676,
         "position": 6,
         "playersPlayed": 1,
         "squadValue": 54329000,
