@@ -1,7 +1,19 @@
 {
-"updatedAt": "2026-12-21T19:45:43Z",
+"updatedAt": "2026-12-21T22:53:59Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-21T22:53:59Z",
+"playerId": "18186",
+"name": "Jules Koundé",
+"from": "8664914",
+"to": "13179902",
+"tipo": "clausula",
+"valor": 7096000,
+"listado": null,
+"precio": 10644000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-21T19:45:43Z",
 "playerId": "27852",
