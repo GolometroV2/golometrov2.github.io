@@ -1,7 +1,67 @@
 {
-"updatedAt": "2026-12-22T04:00:48Z",
+"updatedAt": "2026-12-23T04:03:03Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-23T04:03:03Z",
+"playerId": "69889",
+"name": "Xavi Espart",
+"from": null,
+"to": "10303392",
+"tipo": "mercado",
+"valor": 6165000,
+"listado": 6048000,
+"precio": 6487000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-23T04:03:03Z",
+"playerId": "14911",
+"name": "Álvaro García",
+"from": null,
+"to": "13179902",
+"tipo": "mercado",
+"valor": 7716000,
+"listado": 7605000,
+"precio": 7716000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-23T04:03:03Z",
+"playerId": "65179",
+"name": "Andrés Castrín",
+"from": null,
+"to": "8664914",
+"tipo": "mercado",
+"valor": 6162000,
+"listado": 6052000,
+"precio": 6498888,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-23T04:03:03Z",
+"playerId": "4764213",
+"name": "Gabriel Jesus",
+"from": null,
+"to": "8663482",
+"tipo": "mercado",
+"valor": 8289000,
+"listado": 8241000,
+"precio": 8289000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-23T04:03:03Z",
+"playerId": "70950",
+"name": "Giacomo Quagliata",
+"from": null,
+"to": "8663449",
+"tipo": "mercado",
+"valor": 3040000,
+"listado": 2938000,
+"precio": 3040000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-22T04:00:48Z",
 "playerId": "12915",
