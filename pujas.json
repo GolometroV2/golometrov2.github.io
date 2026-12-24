@@ -1,7 +1,67 @@
 {
-"updatedAt": "2026-12-23T04:03:03Z",
+"updatedAt": "2026-12-24T04:02:55Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-24T04:02:55Z",
+"playerId": "68498",
+"name": "Zaid Romero",
+"from": null,
+"to": "8663482",
+"tipo": "mercado",
+"valor": 1962000,
+"listado": 1908000,
+"precio": 1963000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-24T04:02:55Z",
+"playerId": "40147",
+"name": "Antonio Rüdiger",
+"from": null,
+"to": "8664919",
+"tipo": "mercado",
+"valor": 6129000,
+"listado": 6015000,
+"precio": 6399000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-24T04:02:55Z",
+"playerId": "68652",
+"name": "Ville Koski",
+"from": null,
+"to": "13179902",
+"tipo": "mercado",
+"valor": 4405000,
+"listado": 4258000,
+"precio": 4405000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-24T04:02:55Z",
+"playerId": "56628",
+"name": "Lucien Agoumé",
+"from": null,
+"to": "8663482",
+"tipo": "mercado",
+"valor": 11849000,
+"listado": 11811000,
+"precio": 11963000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-24T04:02:55Z",
+"playerId": "11697",
+"name": "Lucas Boyé",
+"from": null,
+"to": "8664914",
+"tipo": "mercado",
+"valor": 10304000,
+"listado": 10227000,
+"precio": 11235555,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-23T04:03:03Z",
 "playerId": "69889",
