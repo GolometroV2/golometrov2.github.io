@@ -1,7 +1,55 @@
 {
-"updatedAt": "2026-12-25T04:03:25Z",
+"updatedAt": "2026-12-26T04:04:26Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-26T04:04:26Z",
+"playerId": "68676",
+"name": "Ademola Lookman",
+"from": null,
+"to": "8663449",
+"tipo": "mercado",
+"valor": 981000,
+"listado": 994000,
+"precio": 1294000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-26T04:04:26Z",
+"playerId": "1396108",
+"name": "Arnau Ortiz",
+"from": null,
+"to": "8663449",
+"tipo": "mercado",
+"valor": 599000,
+"listado": 566000,
+"precio": 1066000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-26T04:04:26Z",
+"playerId": "63",
+"name": "Marc Bartra",
+"from": null,
+"to": "10303392",
+"tipo": "mercado",
+"valor": 11877000,
+"listado": 11822000,
+"precio": 11952000,
+"clausulaMinima": false
+},
+{
+"ts": "2026-12-26T04:04:26Z",
+"playerId": "15107",
+"name": "Marc Cucurella",
+"from": null,
+"to": "10303392",
+"tipo": "mercado",
+"valor": 11722000,
+"listado": 11687000,
+"precio": 11802000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-25T04:03:25Z",
 "playerId": "14670",
