@@ -1,7 +1,19 @@
 {
-"updatedAt": "2026-12-28T04:00:26Z",
+"updatedAt": "2026-12-29T04:02:06Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2026-12-29T04:02:06Z",
+"playerId": "27520",
+"name": "Fran García",
+"from": null,
+"to": "10303392",
+"tipo": "mercado",
+"valor": 9653000,
+"listado": 9579000,
+"precio": 9758000,
+"clausulaMinima": false
+},
 {
 "ts": "2026-12-28T04:00:26Z",
 "playerId": "19562",
