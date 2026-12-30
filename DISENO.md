@@ -127,6 +127,19 @@ Están definidos en `:root`, en el bloque «Marcador». No se escriben valores s
 - Solo se animan `transform` y `opacity`.
 - Las excepciones están en `.ux-profile.md`.
 
+#### Movimiento premium (30/12, skill `movimiento-ui` y open-ui; módulo `movimiento()` al final del script)
+
+| Efecto | Dónde | Cómo |
+|---|---|---|
+| Marca que se desliza | `#nav`, `.mi-seg`, `.g-tabs`, `.seg`, `.tabla-sel`, `.tabs.ord` | Un `span.marca` detrás de los botones hace de fondo del elegido (`.con-marca`). Muelle sin rebote (rigidez 500, freno 40 → ~275 ms, curva `linear()`), solo `transform`: ancho y alto ya son los del destino y la escala sale del tamaño de antes. Al tocar, la marca sale en ese instante y la pestaña se pinta dos fotogramas después (cuenta el último toque). Si el selector se redibuja a mitad, sigue con retraso negativo. Referencia open-ui 1601041007 |
+| Cifras que ruedan | Marcador (`mk|<id>`) y puntos de la clasificación (`rk|vista|orden|id`), atributos `data-rueda` y `data-v` | Solo si el valor cambia respecto al último pintado con la misma clave (directo, recargas). Una columna por cifra que cambia, 600 ms, `cubic-bezier(.23,1,.32,1)`; el valor final queda en `.rd-sr` para lectores de pantalla. En el marcador, un «+N» sube y se desvanece en 1,5 s. Referencia 1788546003 |
+| Clasificación que se recoloca | `#app ul.rank` | FLIP: cada fila viene desde donde estaba cuando cambia el orden o se abre un detalle, con el mismo muelle. Referencia 1182241089 |
+| Entrada escalonada | Al cambiar de pestaña (`.tab-entra`, `.entra-sola` en `#mkTop`) | Los 14 primeros bloques suben 12 px y aparecen en 300 ms, 32 ms uno tras otro; se quita a los 900 ms. Sustituye al fundido de View Transitions |
+| Desplegables | Todos los `details` | `interpolate-size` y transición de `::details-content` (200 ms). En navegadores sin soporte se abren de golpe |
+| Pulsar | `button`, `[role=button]`, `summary`, `.pill` | Escala .97 con la propiedad `scale` (se suma a la transformación que ya tengan); no en historias, TV, partido 3D ni estudio |
+
+No se animan elementos que no estén a la vista ni con la pestaña del navegador en segundo plano. Con «reducir movimiento», todo se coloca al momento.
+
 ## 4. Componentes
 
 | Componente | Clase / función | Medidas | Notas |
