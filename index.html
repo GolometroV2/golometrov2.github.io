@@ -2082,6 +2082,40 @@ main{padding-bottom:calc(var(--dock-h) + 40px + env(safe-area-inset-bottom))!imp
   .arrastra-h{cursor:grab}
   .arrastrando,.arrastrando *{cursor:grabbing!important;user-select:none!important;scroll-snap-type:none!important}
 }
+/* ===== Movimiento premium (30/12, skill «movimiento-ui» y referencias de open-ui, pedido del dueño: «una aplicación más premium») =====
+   Una marca que se desliza en cada selector (open-ui 1601041007), cifras que ruedan al cambiar (1788546003), la clasificación que
+   se recoloca (1182241089), desplegables que se abren suaves, botones que se hunden al pulsar y entrada escalonada al cambiar de
+   pestaña. Código en `movimiento()`. Todo se apaga con «reducir movimiento». */
+.con-marca{position:relative;isolation:isolate}
+#nav.con-marca{position:fixed}
+.con-marca>.marca{position:absolute;left:0;top:0;z-index:-1;border-radius:var(--r-pill);pointer-events:none;background:var(--segment);box-shadow:var(--sh-segment);will-change:transform}
+#nav.con-marca>.marca{background:var(--accBg);box-shadow:none}
+.g-tabs.con-marca>[role=tab].on,.seg.con-marca>button.on,.tabla-sel.con-marca>button.on,.tabs.ord.con-marca>.tab.on,.mi-seg.con-marca>button.on,#nav.con-marca>.tab.on{background:transparent!important;box-shadow:none!important}
+/* cifras que ruedan: una columna por cifra que cambia; el valor final queda en un texto para lectores de pantalla */
+.rd{display:inline-flex;font-variant-numeric:tabular-nums}
+.rd,.rd span,.rd i{font:inherit!important;color:inherit!important;letter-spacing:inherit!important;margin:0!important;padding:0!important}
+.rd-c{display:inline-block;overflow:hidden;height:var(--lh);vertical-align:top}
+.rd-c>span{display:flex;flex-direction:column}
+.rd-c>span>i{font-style:normal;height:var(--lh);line-height:var(--lh);text-align:center}
+.rd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rd-mas{position:absolute;right:0;bottom:100%;font:700 15px/1 var(--f-num,inherit)!important;letter-spacing:0!important;color:var(--accFg);pointer-events:none;white-space:nowrap}
+/* entrada escalonada al cambiar de pestaña: cada bloque sube 12 px, 32 ms después del anterior (14 como mucho) */
+@keyframes cascada{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .tab-entra{animation:none}
+  .tab-entra>*{animation:cascada 300ms var(--ease-out) both;animation-delay:calc(var(--i) * 32ms)}
+  .tab-entra>:nth-child(n+15){animation:none}
+  .tab-entra>:nth-child(1){--i:1}.tab-entra>:nth-child(2){--i:2}.tab-entra>:nth-child(3){--i:3}.tab-entra>:nth-child(4){--i:4}.tab-entra>:nth-child(5){--i:5}.tab-entra>:nth-child(6){--i:6}.tab-entra>:nth-child(7){--i:7}.tab-entra>:nth-child(8){--i:8}.tab-entra>:nth-child(9){--i:9}.tab-entra>:nth-child(10){--i:10}.tab-entra>:nth-child(11){--i:11}.tab-entra>:nth-child(12){--i:12}.tab-entra>:nth-child(13){--i:13}.tab-entra>:nth-child(14){--i:14}
+  .entra-sola{animation:cascada 300ms var(--ease-out) both}
+  /* botones y filas que se hunden al pulsar (escala .97); se suma a la transformación que ya tengan */
+  :where(button,[role=button],summary,.pill):not(:disabled):not(.wr *,#tv *,.pt *,.est *):active{scale:.97;transition:scale 100ms var(--ease-out)}
+}
+/* desplegables que se abren suaves (Chrome y Edge; en el resto se abren de golpe, sin fallar) */
+@supports (interpolate-size:allow-keywords){@media (prefers-reduced-motion:no-preference){
+  details{interpolate-size:allow-keywords}
+  details::details-content{height:0;overflow:clip;overflow-clip-margin:12px;transition:height 200ms var(--ease-out),content-visibility 200ms allow-discrete}
+  details[open]::details-content{height:auto}
+}}
 </style>
 </head>
 <body>
@@ -2250,6 +2284,10 @@ function ir(sec) {
   marcaFrescura();
   if (sec === "cap") { cargarEquipos(); cargarCalendario(); pintarCapitan(); }
   if (sec === "mer") { cargarMercado(); cargarCalendario(); cargarEquipos(); pintarMercado(); }
+  // entrada escalonada (movimiento premium, 30/12): la hace el CSS de .tab-entra, también con lo que se pinte al llegar los datos;
+  // se quita a los 900 ms para que los repintados de después (directo, recargas) no vuelvan a entrar
+  if (mkT && sec === "clas") { mkT.classList.remove("entra-sola"); void mkT.offsetWidth; mkT.classList.add("entra-sola"); }
+  clearTimeout(ir._ca); ir._ca = setTimeout(() => { document.querySelectorAll(".tab-entra,.entra-sola").forEach(x => x.classList.remove("tab-entra", "entra-sola")); }, 900);
 }
 
 function cargarDatos() {
@@ -8313,7 +8351,7 @@ function htmlMarcadorLiga(rank) {
   return `<section class="mk" style="--c:${col(l.idx)}" aria-label="Marcador de la liga">
     <p class="mk-et">${vj ? `<i class="mk-vivo" aria-hidden="true"></i>Jornada ${vj} en juego` : `Líder tras ${n} ${n === 1 ? "jornada" : "jornadas"}`}</p>
     <div class="mk-l">${avatar(l, l.idx)}<b class="mk-nom">${esc(l.name)}</b></div>
-    <p class="mk-pts" aria-label="${f(l.points)} puntos"><b aria-hidden="true" data-n="${l.points}">${f(l.points)}</b><span aria-hidden="true">puntos</span></p>
+    <p class="mk-pts" aria-label="${f(l.points)} puntos"><b aria-hidden="true" data-n="${l.points}" data-rueda="mk|${esc(l.id)}" data-v="${f(l.points)}">${f(l.points)}</b><span aria-hidden="true">puntos</span></p>
     <p class="mk-dif">${l.points > rank[1].points ? `+${f(l.points - rank[1].points)} sobre ${esc(rank[1].name)}` : `Empatado con ${esc(rank[1].name)}`}</p>
     <ol class="mk-sig" start="2">${rank.slice(1, 4).map((m, k) => `<li style="--c:${col(m.idx)}"><span class="mk-p">${k + 2}</span>${avatar(m, m.idx)}<b>${esc(m.name)}</b><em>−${f(l.points - m.points)}</em></li>`).join("")}</ol>
   </section>`;
@@ -9063,7 +9101,7 @@ function pintar() {
           ${vivo && vivo[m.id] && vivo[m.id].n ? `<span class="sub vivo-p">⏳ ${vivo[m.id].n} por jugar${iaOk ? ` · ≈ <b>${Math.round(m.points + vivo[m.id].esp)}</b>` : ""}</span>` : ""}
           ${forma[m.id] ? `<span class="sub forma" aria-label="Puesto en las últimas jornadas">${forma[m.id]}<em>${m.goals ? `⚽${m.goals}` : ""}</em></span>` : `<span class="sub">${z("⚽", m.goals)}${z("👟", m.assists)}${z("🟨", m.yellow)}${z("🟥", m.redCards)}${z("🥅", m.goalsConceded)}</span>`}
           ${!orden.asc && lider > 0 ? `<span class="rbar" aria-hidden="true"><i style="width:${Math.max(0, Math.min(100, m[orden.k] / lider * 100)).toFixed(1)}%"></i></span>` : ""}</span>
-        <span class="pts"><b>${m[orden.k]}</b><small>${meta[2]}</small>${["points", "sinCap", "cap"].includes(orden.k) && !orden.asc && m[orden.k] !== lider ? `<em>${m[orden.k] - lider}</em>` : ""}</span>
+        <span class="pts"><b data-rueda="rk|${esc(vista)}|${orden.k}|${esc(m.id)}" data-v="${m[orden.k]}">${m[orden.k]}</b><small>${meta[2]}</small>${["points", "sinCap", "cap"].includes(orden.k) && !orden.asc && m[orden.k] !== lider ? `<em>${m[orden.k] - lider}</em>` : ""}</span>
       </button>
       ${abierto === m.id ? `<div class="det">${detalle(m)}</div>` : ""}
     </li>`).join("");
@@ -9150,9 +9188,9 @@ document.addEventListener("click", e => {
   if (!t) return;
   const d = t.dataset;
   if (d.s) {
-    // cambio de pestaña con un fundido corto si el navegador lo permite (y sin movimiento si se ha pedido así)
-    if (document.startViewTransition && d.s !== seccion && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(() => ir(d.s));
-    else ir(d.s);
+    // cambio de pestaña: la marca de la barra se desliza y los bloques entran escalonados (movimiento premium, 30/12). Antes era un
+    // fundido de toda la página (View Transitions), que congelaba la pantalla y tapaba ese movimiento.
+    ir(d.s);
     return;
   }
   if (d.e !== undefined) { eqSel = d.e; pintarEquipos(); return; }
@@ -9359,6 +9397,131 @@ setTimeout(() => { const k = location.hash.slice(1); if (!k) return; const s = O
   };
   addEventListener("pointerup", fin); addEventListener("pointercancel", fin);
   document.addEventListener("dragstart", e => { if (A) e.preventDefault(); });
+})();
+/* ===== Movimiento premium (30/12, skill «movimiento-ui»): marca deslizante, cifras que ruedan y clasificación que se recoloca =====
+   La web se redibuja entera a menudo (innerHTML), así que cada efecto recuerda el estado anterior por una clave estable y anima desde
+   ahí. Lo vigila un MutationObserver agrupado por fotograma. Con «reducir movimiento» todo se coloca al momento. */
+(function movimiento() {
+  const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.visibilityState !== "visible";
+  // muelle sin rebote (rigidez 500, freno 40) muestreado como curva linear(); dura lo que tarda en quedarse a menos del 0,4 %
+  const MUELLE = (() => { const w = Math.sqrt(500), z = 40 / (2 * w), wd = w * Math.sqrt(1 - z * z);
+    const x = t => 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t));
+    let T = 0; while (T < 1 && Math.abs(1 - x(T)) > 0.004) T += 0.004;
+    const p = []; for (let i = 0; i <= 32; i++) p.push(+x(T * i / 32).toFixed(4));
+    return { ms: Math.round(T * 1000), curva: `linear(${p.join(",")})`, x: t => t >= T ? 1 : x(t) }; })();
+  const clave = el => { if (el.id) return "#" + el.id; const a = el.parentElement && el.parentElement.closest("[id]"), sel = el.classList[0] || el.tagName;
+    const her = a ? [...a.querySelectorAll("." + CSS.escape(sel))] : []; return (a ? a.id : "") + "|" + sel + "|" + her.indexOf(el) + "|" + [...el.children].filter(x => !x.classList.contains("marca")).length; };
+
+  /* 1. Marca que se desliza bajo el elegido (pestañas de los grupos, selectores, barra inferior, Capitán | Mercado) */
+  const SEL = "#nav,.mi-seg,.g-tabs,.seg,.tabla-sel,.tabs.ord", PREV = {};
+  // solo transform (va en el hilo del compositor y sigue fluido aunque la página esté pintando): ancho y alto ya son los del destino
+  // y la escala sale del tamaño de antes; el origen en la esquina mantiene la posición exacta
+  function pon(m, de, r, retraso) {
+    m.style.width = r.w + "px"; m.style.height = r.h + "px"; m.style.transformOrigin = "0 0";
+    const fin = `translate(${r.x}px,${r.y}px)`;
+    if (!de) { m.style.transition = "none"; m.style.transform = fin; return; }
+    m.style.transition = "none"; m.style.transform = `translate(${de.x}px,${de.y}px) scale(${de.w / r.w},${de.h / r.h})`; void m.offsetWidth;
+    m.style.transition = `transform ${MUELLE.ms}ms ${MUELLE.curva} ${retraso || 0}ms`; m.style.transform = fin;
+  }
+  const enCurso = (P, ahora) => { const f = Math.min(1, MUELLE.x((ahora - P.t0) / 1000)), L = (a, b) => a + (b - a) * f;
+    return { x: L(P.de.x, P.r.x), y: L(P.de.y, P.r.y), w: L(P.de.w, P.r.w), h: L(P.de.h, P.r.h) }; };
+  const rect = b => ({ x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight });
+  const igual = (q, t) => q && Math.abs(q.x - t.x) < .5 && Math.abs(q.y - t.y) < .5 && Math.abs(q.w - t.w) < .5 && Math.abs(q.h - t.h) < .5;
+  function marcaDe(c) { let m = c.querySelector(":scope > .marca");
+    if (!m) { m = document.createElement("span"); m.className = "marca"; m.setAttribute("aria-hidden", "true"); c.prepend(m); c.classList.add("con-marca"); m._nueva = true; }
+    return m; }
+  // mueve la marca de un selector hacia r, desde donde esté de verdad (también si la redibujaron a mitad de camino)
+  function hacia(c, r, sinAnimar) {
+    const k = clave(c), P = PREV[k], ahora = performance.now(), m = marcaDe(c), nueva = m._nueva; m._nueva = false;
+    m.style.opacity = "1";
+    const vuelve = c._oculta; c._oculta = false;
+    if (!P || vuelve || sinAnimar || quieto()) { pon(m, null, r); PREV[k] = { de: r, r, t0: ahora - 1e4 }; return; }
+    if (igual(P.r, r)) { if (nueva) { const ya = ahora - P.t0; pon(m, ya < MUELLE.ms ? P.de : null, r, -ya); } return; }
+    const de = enCurso(P, ahora); pon(m, de, r); PREV[k] = { de, r, t0: ahora };
+  }
+  function marcas(sinAnimar) {
+    document.querySelectorAll(SEL).forEach(c => {
+      const on = c.querySelector(":scope > .on");
+      if (!on || !c.offsetWidth || !on.offsetWidth) { const m = c.querySelector(":scope > .marca"); if (m) m.style.opacity = "0"; c._oculta = true; return; }
+      hacia(c, rect(on), sinAnimar);
+    });
+  }
+  // al tocar otra opción, la marca sale en ese mismo instante y la pestaña se pinta un fotograma después
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("button,[role=tab]"), c = b && b.parentElement;
+    if (!c || !c.matches(SEL) || b.classList.contains("on") || b.disabled || quieto()) return;
+    if (b._dejar) { b._dejar = false; return; }
+    if (!c.querySelector(":scope > .marca") || !b.offsetWidth) return;
+    hacia(c, rect(b));
+    e.stopImmediatePropagation(); e.preventDefault();
+    // cuenta el último toque; si el selector se redibujó entretanto, se busca el mismo botón en el nuevo
+    const k = clave(c), i = [...c.children].filter(x => !x.classList.contains("marca")).indexOf(b), yo = ++toque;
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (yo !== toque) return;
+      let x = b;
+      if (!x.isConnected) { const c2 = [...document.querySelectorAll(SEL)].find(n => clave(n) === k); x = c2 && [...c2.children].filter(y => !y.classList.contains("marca"))[i]; }
+      if (x && x.isConnected && !x.classList.contains("on")) { x._dejar = true; x.click(); } }));
+  }, true);
+  let toque = 0;
+
+  /* 2. Cifras que ruedan: elementos con data-rueda; si su valor cambia respecto al último pintado, cada cifra pasa por las intermedias */
+  const VAL = {}, VISTOS = new WeakSet();
+  function rodar(el, de, a) {
+    const n = s => parseInt(String(s).replace(/\D/g, ""), 10) * (/^\s*[−-]/.test(s) ? -1 : 1), sube = n(a) >= n(de);
+    const cs = getComputedStyle(el), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.15;
+    const A = [...a], B = [...de].slice(-A.length), off = A.length - B.length;
+    const cols = A.map((ch, i) => { const o = B[i - off];
+      if (!/\d/.test(ch) || o === ch) return `<span>${ch}</span>`;
+      const d0 = /\d/.test(o) ? +o : sube ? 0 : 9, d1 = +ch, pasos = [];
+      for (let d = d0, k = 0; k < 11; k++) { pasos.push(d); if (d === d1) break; d = (d + (sube ? 1 : 9)) % 10; }
+      const lista = sube ? pasos : pasos.slice().reverse();
+      return `<span class="rd-c"><span data-k="${pasos.length - 1}" data-s="${sube ? 1 : 0}">${lista.map(d => `<i>${d}</i>`).join("")}</span></span>`; });
+    el.style.setProperty("--lh", lh + "px");
+    el.innerHTML = `<span class="rd" aria-hidden="true">${cols.join("")}</span><span class="rd-sr">${a}</span>`;
+    let quedan = 0;
+    el.querySelectorAll(".rd-c>span").forEach(c => { const k = +c.dataset.k, y = -k * lh, up = c.dataset.s === "1"; quedan++;
+      c.animate([{ transform: `translateY(${up ? 0 : y}px)` }, { transform: `translateY(${up ? y : 0}px)` }], { duration: 600, easing: "cubic-bezier(.23,1,.32,1)", fill: "forwards" })
+        .finished.then(() => { if (--quedan === 0 && el.isConnected) el.textContent = a; }, () => {}); });
+    if (!quedan) el.textContent = a;
+    // ganancia: un «+N» que sube y se desvanece sobre la cifra (solo si sube)
+    const dif = n(a) - n(de);
+    if (dif > 0 && el.dataset.rueda.startsWith("mk")) {
+      if (getComputedStyle(el).position === "static") el.style.position = "relative";
+      const g = document.createElement("span"); g.className = "rd-mas"; g.setAttribute("aria-hidden", "true"); g.textContent = "+" + dif.toLocaleString("es-ES");
+      el.appendChild(g);
+      g.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "translateY(-6px)", offset: .2 }, { opacity: 0, transform: "translateY(-18px)" }], { duration: 1500, easing: "ease-out", fill: "forwards" }).finished.then(() => g.remove(), () => g.remove());
+    }
+  }
+  function ruedas() {
+    document.querySelectorAll("[data-rueda]").forEach(el => {
+      if (VISTOS.has(el)) return; VISTOS.add(el);
+      const k = el.dataset.rueda, t = (el.dataset.v || el.textContent).trim(), ant = VAL[k]; VAL[k] = t;
+      const r = el.getBoundingClientRect(), visible = r.bottom > 0 && r.top < innerHeight && r.width > 0;
+      if (ant && ant !== t && /\d/.test(t) && visible && !quieto()) rodar(el, ant, t);
+    });
+  }
+
+  /* 3. La clasificación se recoloca: cada fila viene desde donde estaba (FLIP) cuando cambia el orden o se abre un detalle */
+  const POS = {};
+  function recoloca() {
+    document.querySelectorAll("#app ul.rank").forEach(ul => {
+      const top0 = ul.getBoundingClientRect().top, ahora = {};
+      ul.querySelectorAll(":scope > li > .rowbtn[data-m]").forEach(b => { ahora[b.dataset.m] = b.parentElement.getBoundingClientRect().top - top0; });
+      const ks = Object.keys(ahora).sort().join(), ant = POS[ks];
+      POS[ks] = ahora;
+      if (!ant || VISTOS.has(ul) || quieto()) { VISTOS.add(ul); return; }
+      VISTOS.add(ul);
+      ul.querySelectorAll(":scope > li > .rowbtn[data-m]").forEach(b => { const dy = ant[b.dataset.m] - ahora[b.dataset.m];
+        if (Math.abs(dy) > 2) b.parentElement.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: MUELLE.ms, easing: MUELLE.curva }); });
+    });
+  }
+
+  let pend = 0;
+  const pasada = () => { pend = 0; try { recoloca(); ruedas(); marcas(); } catch (e) { /* el movimiento nunca debe romper la página */ } };
+  const pide = () => { if (!pend) pend = requestAnimationFrame(pasada); };
+  new MutationObserver(pide).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "hidden", "aria-pressed", "aria-selected"] });
+  addEventListener("resize", () => marcas(true));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => marcas(true));
+  pide();
 })();
 </script>
 </body>
