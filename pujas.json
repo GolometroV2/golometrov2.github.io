@@ -1,7 +1,19 @@
 {
-"updatedAt": "2027-01-01T04:04:36Z",
+"updatedAt": "2027-01-02T04:05:18Z",
 "nota": "precio = cláusula inicial / 1,5 (regla de Mister). Si la cláusula es la mínima (1.000.000) solo se sabe que se pagó 666.667 € o menos.",
 "compras": [
+{
+"ts": "2027-01-02T04:05:18Z",
+"playerId": "12915",
+"name": "Cucho Hernández",
+"from": null,
+"to": "8658507",
+"tipo": "mercado",
+"valor": 9805000,
+"listado": 9790000,
+"precio": 10732000,
+"clausulaMinima": false
+},
 {
 "ts": "2027-01-01T04:04:36Z",
 "playerId": "64459",
