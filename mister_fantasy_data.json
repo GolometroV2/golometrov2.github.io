@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "02/01/2027 18:54",
-  "updatedAt": "2027-01-02T17:54:22Z",
+  "lastUpdated": "02/01/2027 19:10",
+  "updatedAt": "2027-01-02T18:10:40Z",
   "managers": [
     {
       "id": "8663482",
@@ -27150,7 +27150,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 21,
+            "minutes": 38,
             "goalsConceded": 1
           },
           {
@@ -27336,8 +27336,8 @@
         ]
       },
       "8658507": {
-        "points": 16,
-        "totalPoints": 838,
+        "points": 17,
+        "totalPoints": 839,
         "position": 2,
         "playersPlayed": 3,
         "squadValue": 71546000,
@@ -27539,7 +27539,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 21,
+            "minutes": 38,
             "goalsConceded": 0
           },
           {
@@ -28017,8 +28017,8 @@
         ]
       },
       "13179902": {
-        "points": 6,
-        "totalPoints": 1153,
+        "points": 9,
+        "totalPoints": 1156,
         "position": 5,
         "playersPlayed": 1,
         "squadValue": 127945000,
@@ -28148,7 +28148,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 21,
+            "minutes": 38,
             "goalsConceded": 0
           },
           {
@@ -28244,8 +28244,8 @@
         ]
       },
       "8663482": {
-        "points": 5,
-        "totalPoints": 998,
+        "points": 6,
+        "totalPoints": 999,
         "position": 6,
         "playersPlayed": 2,
         "squadValue": 107650000,
@@ -28429,7 +28429,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 21,
+            "minutes": 38,
             "goalsConceded": 1
           },
           {
@@ -28602,7 +28602,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 21,
+            "minutes": 38,
             "goalsConceded": 1
           },
           {
@@ -28928,7 +28928,7 @@
       },
       "8663482": {
         "points": 28,
-        "totalPoints": 1026,
+        "totalPoints": 1027,
         "position": 2,
         "playersPlayed": 5,
         "squadValue": 109729000,
@@ -29609,7 +29609,7 @@
       },
       "13179902": {
         "points": 13,
-        "totalPoints": 1166,
+        "totalPoints": 1169,
         "position": 5,
         "playersPlayed": 2,
         "squadValue": 105054000,
@@ -30063,7 +30063,7 @@
       },
       "8658507": {
         "points": 4,
-        "totalPoints": 842,
+        "totalPoints": 843,
         "position": 7,
         "playersPlayed": 1,
         "squadValue": 51934000,
