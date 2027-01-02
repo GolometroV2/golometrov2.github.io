@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "02/01/2027 19:10",
-  "updatedAt": "2027-01-02T18:10:40Z",
+  "lastUpdated": "02/01/2027 19:27",
+  "updatedAt": "2027-01-02T18:27:03Z",
   "managers": [
     {
       "id": "8663482",
@@ -27109,8 +27109,8 @@
     },
     "J18": {
       "8663449": {
-        "points": 49,
-        "totalPoints": 941,
+        "points": 51,
+        "totalPoints": 943,
         "position": 1,
         "playersPlayed": 10,
         "squadValue": 114721000,
@@ -27150,7 +27150,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 38,
+            "minutes": 47,
             "goalsConceded": 1
           },
           {
@@ -27248,11 +27248,11 @@
             "name": "Javi Guerra",
             "teamId": 19,
             "pos": "MC",
-            "points": 3,
+            "points": 5,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 3,
+            "basePoints": 5,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -27518,7 +27518,7 @@
             "basePoints": 3,
             "goals": 0,
             "assists": 0,
-            "yellowCards": 0,
+            "yellowCards": 1,
             "redCards": 0,
             "ownGoals": 0,
             "minutes": 90,
@@ -27533,13 +27533,13 @@
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 1,
+            "basePoints": 2,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 38,
+            "minutes": 47,
             "goalsConceded": 0
           },
           {
@@ -27563,8 +27563,8 @@
         ]
       },
       "10303392": {
-        "points": 16,
-        "totalPoints": 1212,
+        "points": 17,
+        "totalPoints": 1213,
         "position": 3,
         "playersPlayed": 3,
         "squadValue": 134967000,
@@ -27594,11 +27594,11 @@
             "name": "Stole Dimitrievski",
             "teamId": 19,
             "pos": "PT",
-            "points": 8,
+            "points": 9,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 8,
+            "basePoints": 9,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -27790,8 +27790,8 @@
         ]
       },
       "8664919": {
-        "points": 13,
-        "totalPoints": 1024,
+        "points": 14,
+        "totalPoints": 1025,
         "position": 4,
         "playersPlayed": 2,
         "squadValue": 137784000,
@@ -27821,11 +27821,11 @@
             "name": "Mathew Ryan",
             "teamId": 12,
             "pos": "PT",
-            "points": 7,
+            "points": 8,
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 7,
+            "basePoints": 8,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -28148,7 +28148,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 38,
+            "minutes": 47,
             "goalsConceded": 0
           },
           {
@@ -28429,7 +28429,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 38,
+            "minutes": 47,
             "goalsConceded": 1
           },
           {
@@ -28471,8 +28471,8 @@
         ]
       },
       "8664914": {
-        "points": 2,
-        "totalPoints": 674,
+        "points": 1,
+        "totalPoints": 673,
         "position": 7,
         "playersPlayed": 1,
         "squadValue": 81006000,
@@ -28602,7 +28602,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "ownGoals": 0,
-            "minutes": 38,
+            "minutes": 47,
             "goalsConceded": 1
           },
           {
@@ -28701,7 +28701,7 @@
     "J23": {
       "10303392": {
         "points": 31,
-        "totalPoints": 1243,
+        "totalPoints": 1244,
         "position": 1,
         "playersPlayed": 4,
         "squadValue": 122070000,
@@ -29155,7 +29155,7 @@
       },
       "8663449": {
         "points": 27,
-        "totalPoints": 968,
+        "totalPoints": 970,
         "position": 3,
         "playersPlayed": 7,
         "squadValue": 102625000,
@@ -29382,7 +29382,7 @@
       },
       "8664919": {
         "points": 18,
-        "totalPoints": 1042,
+        "totalPoints": 1043,
         "position": 4,
         "playersPlayed": 3,
         "squadValue": 94807000,
@@ -29836,7 +29836,7 @@
       },
       "8664914": {
         "points": 12,
-        "totalPoints": 686,
+        "totalPoints": 685,
         "position": 6,
         "playersPlayed": 2,
         "squadValue": 54329000,
