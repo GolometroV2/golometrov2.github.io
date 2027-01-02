@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "02/01/2027 16:30",
-  "updatedAt": "2027-01-02T15:30:05Z",
+  "lastUpdated": "02/01/2027 16:46",
+  "updatedAt": "2027-01-02T15:46:14Z",
   "managers": [
     {
       "id": "8663482",
@@ -27109,8 +27109,8 @@
     },
     "J18": {
       "8663449": {
-        "points": 47,
-        "totalPoints": 939,
+        "points": 48,
+        "totalPoints": 940,
         "position": 1,
         "playersPlayed": 9,
         "squadValue": 114721000,
@@ -27563,8 +27563,8 @@
         ]
       },
       "10303392": {
-        "points": 10,
-        "totalPoints": 1206,
+        "points": 11,
+        "totalPoints": 1207,
         "position": 3,
         "playersPlayed": 3,
         "squadValue": 134967000,
@@ -27790,8 +27790,8 @@
         ]
       },
       "8664919": {
-        "points": 8,
-        "totalPoints": 1019,
+        "points": 9,
+        "totalPoints": 1020,
         "position": 4,
         "playersPlayed": 2,
         "squadValue": 137784000,
@@ -28701,7 +28701,7 @@
     "J23": {
       "10303392": {
         "points": 31,
-        "totalPoints": 1237,
+        "totalPoints": 1238,
         "position": 1,
         "playersPlayed": 4,
         "squadValue": 122070000,
@@ -29155,7 +29155,7 @@
       },
       "8663449": {
         "points": 27,
-        "totalPoints": 966,
+        "totalPoints": 967,
         "position": 3,
         "playersPlayed": 7,
         "squadValue": 102625000,
@@ -29382,7 +29382,7 @@
       },
       "8664919": {
         "points": 18,
-        "totalPoints": 1037,
+        "totalPoints": 1038,
         "position": 4,
         "playersPlayed": 3,
         "squadValue": 94807000,
