@@ -1,8 +1,8 @@
 {
   "leagueName": "MONEYBALL",
   "season": "2026/2027",
-  "lastUpdated": "02/01/2027 17:08",
-  "updatedAt": "2027-01-02T16:08:51Z",
+  "lastUpdated": "02/01/2027 17:25",
+  "updatedAt": "2027-01-02T16:25:11Z",
   "managers": [
     {
       "id": "8663482",
@@ -27109,8 +27109,8 @@
     },
     "J18": {
       "8663449": {
-        "points": 50,
-        "totalPoints": 942,
+        "points": 51,
+        "totalPoints": 943,
         "position": 1,
         "playersPlayed": 9,
         "squadValue": 114721000,
@@ -27336,8 +27336,8 @@
         ]
       },
       "10303392": {
-        "points": 15,
-        "totalPoints": 1211,
+        "points": 16,
+        "totalPoints": 1212,
         "position": 2,
         "playersPlayed": 3,
         "squadValue": 134967000,
@@ -27371,7 +27371,7 @@
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 2,
+            "basePoints": 4,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -27425,7 +27425,7 @@
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 2,
+            "basePoints": 3,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -27598,7 +27598,7 @@
             "captain": false,
             "captainMultiplier": null,
             "played": true,
-            "basePoints": 2,
+            "basePoints": 4,
             "goals": 0,
             "assists": 0,
             "yellowCards": 0,
@@ -28701,7 +28701,7 @@
     "J23": {
       "10303392": {
         "points": 31,
-        "totalPoints": 1242,
+        "totalPoints": 1243,
         "position": 1,
         "playersPlayed": 4,
         "squadValue": 122070000,
@@ -29155,7 +29155,7 @@
       },
       "8663449": {
         "points": 27,
-        "totalPoints": 969,
+        "totalPoints": 970,
         "position": 3,
         "playersPlayed": 7,
         "squadValue": 102625000,
